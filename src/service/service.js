@@ -1,6 +1,7 @@
 import axios from 'axios'
 import router from '@/router'
 import store from '@/store'
+import messageBusSocket from '@/service/messageBusSocket.js'
 // import { ToastProgrammatic as Toast } from 'buefy'
 
 
@@ -77,6 +78,7 @@ instance.interceptors.response.use(
 					if (tokenRes.data.success == 200) {
 						localStorage.setItem("access_token", tokenRes.data.data.access_token);
 						localStorage.setItem("refresh_token", tokenRes.data.data.refresh_token);
+						messageBusSocket.connect()
 						localStorage.setItem("expires_at", tokenRes.data.data.expires_at);
 
 						store.commit("SET_ACCESS_TOKEN", tokenRes.data.data.access_token);

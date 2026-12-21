@@ -35,3 +35,8 @@ unused-files.json
 .turbo
 
 /packages/icewhale*
+
+# release artifacts
+/release/*.tar.gz
+/release/*.sha256
+.pnpm-store
