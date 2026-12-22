@@ -420,6 +420,8 @@
   "{image}: newer version tag {latest} exists (running {current})": "{image}: newer version tag {latest} exists (running {current})",
   "Pinned version tags are not changed by the update button.": "Pinned version tags are not changed by the update button.",
   "Updated {title}": "Updated {title}",
+  "This compose file cannot be shown in the form, so it cannot be saved: {message}": "This compose file cannot be shown in the form, so it cannot be saved: {message}",
+  "{title} was saved, but its image could not be pulled: the local image is used.": "{title} was saved, but its image could not be pulled: the local image is used.",
   "Update failed for {title}: {message}": "Update failed for {title}: {message}",
   "Updating...": "Updating...",
   "The system is restarting, this takes about 2-3 minutes. Do not close this window.": "The system is restarting, this takes about 2-3 minutes. Do not close this window.",
