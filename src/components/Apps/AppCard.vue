@@ -748,7 +748,7 @@ export default {
             }}
           </b-button>
 
-          <b-button v-if="isV2App && !item.is_uncontrolled" expanded type="is-text" @click="checkAppVersion(item.name)">
+          <b-button v-if="isV2App && (!item.is_uncontrolled || imageUpdate)" expanded type="is-text" @click="checkAppVersion(item.name)">
             {{
               $t('Check then update')
             }}
