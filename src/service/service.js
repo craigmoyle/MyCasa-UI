@@ -2,6 +2,7 @@ import axios from 'axios'
 import router from '@/router'
 import store from '@/store'
 import messageBusSocket from '@/service/messageBusSocket.js'
+import {updateSession} from '@/utils/updateMonitor.js'
 // import { ToastProgrammatic as Toast } from 'buefy'
 
 
@@ -67,8 +68,18 @@ instance.interceptors.response.use(
 	async (error) => {
 		const originalConfig = error?.config;
 		const refresh_token = localStorage.getItem("refresh_token")
-		if (originalConfig.url !== "/users/register" && error?.response?.status === 401) {
+		// The refresh request itself is never queued: it would wait for itself and isRefreshing would stick.
+		const passThrough = ["/users/register", "/v1/users/refresh"].includes(originalConfig.url) || updateSession.active
+		if (!passThrough && error?.response?.status === 401) {
 			// Access Token was expired
+			const retried = new Promise((resolve, reject) => {
+				requests.push((token) => {
+					if (!token) return reject(error)
+					originalConfig.headers = {}
+					originalConfig.headers.Authorization = token
+					resolve(instance(originalConfig))
+				})
+			})
 			if (!isRefreshing) {
 				isRefreshing = true
 
@@ -83,31 +94,21 @@ instance.interceptors.response.use(
 
 						store.commit("SET_ACCESS_TOKEN", tokenRes.data.data.access_token);
 						store.commit("SET_REFRESH_TOKEN", tokenRes.data.data.refresh_token);
-						originalConfig.headers.Authorization = tokenRes.data.data.access_token
 						instance.defaults.headers.Authorization = tokenRes.data.data.access_token
-						isRefreshing = false
 						return tokenRes.data.data.access_token
-					} else {
-						logout()
 					}
-				}).then(token => {
-					requests.forEach(cb => cb(token))
-					requests = []
+					logout()
 				}).catch(error => {
 					logout()
 					console.log(error);
+				}).then(token => {
+					isRefreshing = false
+					requests.forEach(cb => cb(token))
+					requests = []
 				})
 
-			} else if (originalConfig.url === "/v1/users/refresh" && error?.response?.status === 401) {
-				logout()
 			}
-			return new Promise(resolve => {
-				requests.push((token) => {
-					originalConfig.headers = {}
-					originalConfig.headers.Authorization = token
-					resolve(instance(originalConfig))
-				})
-			})
+			return retried
 		}
 		return Promise.reject(error)
 

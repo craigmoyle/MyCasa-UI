@@ -63,6 +63,11 @@ export default {
 	},
 	mounted() {
 		document.querySelector('.modal.is-active ')?.remove();
+		// set by the update dialog before it reloads the page
+		if (sessionStorage.getItem('update_finished')) {
+			sessionStorage.removeItem('update_finished')
+			this.$buefy.snackbar.open({message: this.$t('Update finished. Please sign in again.'), type: 'is-success', indefinite: true})
+		}
 	},
 
 	methods: {

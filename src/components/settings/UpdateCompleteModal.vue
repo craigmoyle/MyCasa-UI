@@ -46,8 +46,6 @@ export default {
 	},
 	data() {
 		return {
-			timer: 0,
-			updateTimer: 0,
 			markdown: ``,
 			githubUrl: `https://github.com/IceWhaleTech/CasaOS`,
 			shareTitle: `I'm using CasaOS, a simple, easy-to-use, elegant open-source home cloud system, try it like me.`,
@@ -62,64 +60,7 @@ export default {
 		markdownToHtml() {
 			return marked.parse(this.changeLog);
 		}
-	},
-	methods: {
-		/**
-		 * @description: Update System Version and check update state
-		 * @return {*} void
-		 */
-		async updateSystem() {
-			this.isUpdating = true;
-			await this.$api.sys.updateCasaOS();
-			// this.checkUpdateState();
-			this.getUpdateLogs()
-		},
-
-		/**
-		 * @description: Get update logs
-		 * @return {*} void
-		 */
-		getUpdateLogs() {
-			this.updateTimer = setInterval(() => {
-				this.$api.file.getContent(`/var/log/casaos/upgrade.log`).then(res => {
-
-					this.updateLogs = res.data.data;
-					if (this.updateLogs.includes(`CasaOS upgrade successfully`)) {
-						clearInterval(this.updateTimer);
-						setTimeout(() => {
-							location.reload();
-						}, 1000);
-					} else if (this.updateLogs.includes(`CasaOS upgrade failed`)) {
-						this.$buefy.toast.open({
-							message: this.$t(`There seems to be a problem with the upgrade process, please try again!`),
-							type: 'is-danger'
-						})
-						clearInterval(this.updateTimer);
-						setTimeout(() => {
-							this.isUpdating = false;
-						}, 1000);
-
-					}
-				})
-			}, 200);
-		},
-		/**
-		 * @description: check update state if is_need is false then reload page
-		 * @return {*} void
-		 */
-		checkUpdateState() {
-			this.timer = setInterval(() => {
-				this.$api.sys.getVersion().then(res => {
-					if (res.data.success == 200) {
-						if (!res.data.data.is_need) {
-							clearInterval(this.timer);
-							location.reload();
-						}
-					}
-				})
-			}, 3000)
-		},
-	},
+	}
 }
 </script>
 

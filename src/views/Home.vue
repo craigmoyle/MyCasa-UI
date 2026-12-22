@@ -183,6 +183,15 @@ export default {
       await this.$api.users.getLinkAppDetail()
       const versionRes = await this.$api.sys.getVersion()
       if (versionRes.data.success == 200) {
+        // The update dialog signs out when the services restart, which a rolled back update does too.
+        if (versionRes.data.data.need_update) {
+          this.$buefy.snackbar.open({
+            message: this.$t('The update did not complete. Details are in /var/log/casaos-update.log on the server.'),
+            type: 'is-danger',
+            indefinite: true,
+          })
+          return
+        }
         this.$buefy.modal.open({
           parent: this,
           component: UpdateCompleteModal,
