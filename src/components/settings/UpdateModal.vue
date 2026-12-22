@@ -18,9 +18,13 @@
 		<!-- Modal-Card Body End -->
 		<!-- Modal-Card Footer Start-->
 		<footer class="modal-card-foot is-flex is-align-items-center">
-			<div class="is-flex-grow-1"></div>
+			<div class="is-flex-grow-1 is-size-7 mr-3 update-status">
+				<span role="status">{{ statusText }}</span>
+				<span v-if="phase === 'running' || phase === 'restarting'" aria-hidden="true">&nbsp;({{ elapsedText }})</span>
+			</div>
 			<div>
-				<b-button :label="$t('Upgrade Now')" :loading="isUpdating" expaned rounded type="is-primary"
+				<b-button v-if="phase === 'timeout'" :label="$t('Reload')" rounded type="is-primary" @click="reload"/>
+				<b-button v-else :label="$t('Upgrade Now')" :loading="isUpdating" expaned rounded type="is-primary"
 						  @click="updateSystem"/>
 			</div>
 		</footer>
@@ -30,6 +34,15 @@
 
 <script>
 import {marked} from 'marked'
+import {formatElapsed, monitorUpdate} from '@/utils/updateMonitor.js'
+
+const STATUS = {
+	running: 'Updating...',
+	restarting: 'The system is restarting, this takes about 2-3 minutes. Do not close this window.',
+	success: 'Update finished. Please sign in again.',
+	restarted: 'Update finished. Please sign in again.',
+	timeout: 'The update is taking longer than expected. The system may still be restarting: reload this page in a minute.',
+}
 
 export default {
 	props: {
@@ -40,10 +53,9 @@ export default {
 	},
 	data() {
 		return {
-			timer: 0,
-			updateTimer: 0,
 			isUpdating: false,
-			markdown: ``,
+			phase: '',
+			elapsed: 0,
 			updateLogs: ``
 		};
 	},
@@ -54,66 +66,68 @@ export default {
 		updateMarkdownHtml() {
 
 			return marked.parse(this.updateLogs);
+		},
+		statusText() {
+			return STATUS[this.phase] ? this.$t(STATUS[this.phase]) : ''
+		},
+		elapsedText() {
+			return formatElapsed(this.elapsed)
+		},
+	},
+	beforeDestroy() {
+		this.stopMonitor?.()
+		// Closed after the update finished: the sessions are dead, do not stay on the dashboard.
+		if (this.reloadTimer) {
+			clearTimeout(this.reloadTimer)
+			this.reload()
 		}
 	},
 	methods: {
 		/**
-		 * @description: Update System Version and check update state
+		 * @description: Update System Version and follow it until it has an outcome
 		 * @return {*} void
 		 */
 		async updateSystem() {
 			this.isUpdating = true;
-			await this.$api.sys.updateCasaOS();
-			// this.checkUpdateState();
-			this.getUpdateLogs()
+			this.phase = 'running';
+			this.elapsed = 0;
+			this.updateLogs = '';
+			try {
+				const res = await this.$api.sys.updateCasaOS();
+				if (res.data.message === 'Already up to date') return this.updateStopped(res.data.message, 'is-info')
+			} catch (error) {
+				// 409: an update is already running (dialog closed and opened again): follow that one.
+				if (error.response?.status !== 409) return this.updateStopped(error.response?.data?.message)
+			}
+			if (this._isDestroyed) return
+			this.stopMonitor = monitorUpdate({onState: this.onUpdateState})
 		},
-
-		/**
-		 * @description: Get update logs
-		 * @return {*} void
-		 */
-		getUpdateLogs() {
-			this.updateTimer = setInterval(() => {
-				this.$api.file.getContent(`/var/log/casaos/upgrade.log`).then(res => {
-
-					this.updateLogs = res.data.data;
-					if (this.updateLogs.includes(`CasaOS upgrade successfully`)) {
-						localStorage.setItem('is_update', 'true')
-						clearInterval(this.updateTimer);
-						setTimeout(() => {
-							this.$router.replace({
-								path: '/logout'
-							})
-						}, 1000);
-					} else if (this.updateLogs.includes(`CasaOS upgrade failed`)) {
-						this.$buefy.toast.open({
-							message: this.$t(`There seems to be a problem with the upgrade process, please try again!`),
-							type: 'is-danger'
-						})
-						clearInterval(this.updateTimer);
-						setTimeout(() => {
-							this.isUpdating = false;
-						}, 1000);
-
-					}
-				})
-			}, 200);
+		onUpdateState(state, seen) {
+			this.phase = state.phase
+			this.elapsed = Date.now() - state.startedAt
+			if (seen.log) this.updateLogs = seen.log
+			if (state.phase === 'failed') this.updateStopped()
+			else if (state.phase === 'success' || state.phase === 'restarted') this.finishUpdate()
 		},
-		/**
-		 * @description: check update state if is_need is false then reload page
-		 * @return {*} void
-		 */
-		checkUpdateState() {
-			this.timer = setInterval(() => {
-				this.$api.sys.getVersion().then(res => {
-					if (res.data.success == 200) {
-						if (!res.data.data.is_need) {
-							clearInterval(this.timer);
-							location.reload();
-						}
-					}
-				})
-			}, 3000)
+		updateStopped(message, type = 'is-danger') {
+			this.$buefy.toast.open({
+				message: message || this.$t(`There seems to be a problem with the upgrade process, please try again!`),
+				type,
+				duration: 5000,
+			})
+			this.isUpdating = false
+			this.phase = ''
+		},
+		// A full page load, not a router push: the update replaced the hashed chunk files of this page.
+		finishUpdate() {
+			localStorage.setItem('is_update', 'true')
+			sessionStorage.setItem('update_finished', 'true')
+			// What the /logout route removes; without a token the reload opens the login page.
+			for (const key of ['access_token', 'refresh_token', 'wallpaper', 'user']) localStorage.removeItem(key)
+			this.reloadTimer = setTimeout(this.reload, 3000)
+		},
+		reload() {
+			location.reload()
 		},
 	},
 }

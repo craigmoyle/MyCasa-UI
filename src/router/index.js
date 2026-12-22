@@ -102,5 +102,13 @@ router.beforeEach(async (to, from, next) => {
 	}
 });
 
+// An update replaces the hashed chunk files under a page that is still open, so a lazy route fails to load:
+// load the new build instead of staying on the old screen. The timestamp stops a reload loop.
+router.onError((error) => {
+	if (error.name === 'ChunkLoadError' && Date.now() - (sessionStorage.getItem('chunk_reload') || 0) > 10000) {
+		sessionStorage.setItem('chunk_reload', Date.now())
+		window.location.reload()
+	}
+})
 
 export default router

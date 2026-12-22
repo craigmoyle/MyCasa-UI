@@ -420,5 +420,11 @@
   "{image}: newer version tag {latest} exists (running {current})": "{image}: newer version tag {latest} exists (running {current})",
   "Pinned version tags are not changed by the update button.": "Pinned version tags are not changed by the update button.",
   "Updated {title}": "Updated {title}",
-  "Update failed for {title}: {message}": "Update failed for {title}: {message}"
+  "Update failed for {title}: {message}": "Update failed for {title}: {message}",
+  "Updating...": "Updating...",
+  "The system is restarting, this takes about 2-3 minutes. Do not close this window.": "The system is restarting, this takes about 2-3 minutes. Do not close this window.",
+  "Update finished. Please sign in again.": "Update finished. Please sign in again.",
+  "The update is taking longer than expected. The system may still be restarting: reload this page in a minute.": "The update is taking longer than expected. The system may still be restarting: reload this page in a minute.",
+  "The update did not complete. Details are in /var/log/casaos-update.log on the server.": "The update did not complete. Details are in /var/log/casaos-update.log on the server.",
+  "Reload": "Reload"
 }
