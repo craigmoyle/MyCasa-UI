@@ -92,6 +92,16 @@
 											@click="paste('overwrite')" />
 										<!-- Paste Button End -->
 
+										<!-- Show Hidden Files Start -->
+										<b-tooltip :label="showHidden ? $t('Hide hidden files') : $t('Show hidden files')"
+											class="mr-3" position="is-bottom" type="is-dark">
+											<p class="is-clickable none-line-height show-hidden-toggle" role="button"
+												:aria-pressed="String(showHidden)" @click="toggleShowHidden">
+												<b-icon :icon="showHidden ? 'eye-outline' : 'eye-off-outline'"></b-icon>
+											</p>
+										</b-tooltip>
+										<!-- Show Hidden Files End -->
+
 										<!-- Operation Status Start-->
 										<operation-status-bar></operation-status-bar>
 										<!-- Operation Status End-->
@@ -265,6 +275,8 @@ import MergeStorages from "@/components/Storage/MergeStorages.vue";
 // Drop
 import DropEntryButton from "./drop/DropEntryButton.vue";
 
+import { filterHidden, loadShowHidden, saveShowHidden } from "@/utils/hiddenFiles";
+
 export default {
 	name: "file-panel",
 	mixins: [mixin, VueBreakpointMixin],
@@ -320,6 +332,7 @@ export default {
 			currentPath: "",
 			currentPathName: "",
 			isViewGird: true,
+			showHidden: loadShowHidden(localStorage),
 			listData: [],
 			selectedArray: [],
 			file: null,
@@ -578,10 +591,8 @@ export default {
 								extensions: item.extensions,
 							};
 						});
-						// filter hidden files
-						const filterList = newFileList.filter((item) => {
-							return !item.name.startsWith(".");
-						});
+						// the API returns dotfiles; they are shown only when the user switched them on
+						const filterList = filterHidden(newFileList, this.showHidden);
 						this.listData = orderBy(filterList, ["is_dir"], ["desc"]);
 						this.handelListChange(this.listData);
 						this.errorMsg = "";
@@ -612,6 +623,12 @@ export default {
 		 * @description: Change View List/Gird
 		 * @return {*}
 		 */
+		toggleShowHidden() {
+			this.showHidden = !this.showHidden;
+			saveShowHidden(localStorage, this.showHidden);
+			this.getFileList(this.currentPath);
+		},
+
 		changeView() {
 			this.isViewGird = !this.$store.state.isViewGird;
 			this.$store.commit("SET_IS_VIEW_GRID", this.isViewGird);
