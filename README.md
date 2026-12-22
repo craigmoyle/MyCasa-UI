@@ -16,7 +16,7 @@ v0.4.28, based on upstream tag `v0.4.25`. Release: [v0.4.28](https://github.com/
 - **Socket.IO token (v0.4.26).** The message bus now requires a token from non-loopback callers. Browsers cannot set headers on a WebSocket, so the token is sent as the `token` query parameter, connected after login and token refresh and dropped on logout. **This UI needs MessageBus v0.4.18 or later for live updates to work with the token; an old UI with the new bus loses live updates.**
 - Removed the dead `@icewhale/icewhale-files-openapi` dependency, pinned the IceWhale packages to the lockfile, added vitest.
 - Reproducible build script and release workflow, Dependabot, actions on Node 24.
-- Not changed: the UI still references `icon.casaos.io`, `awesome.casaos.io` and the ZimaSpace blog feed (IceWhale hosts).
+- Not changed yet: `awesome.casaos.io`, `wiki.casaos.io` and the Discord/GitHub links in the UI open only when you click them. Unreleased: the ZimaSpace news feed and the `icon.casaos.io` icon default are removed, see [release/NOTES.md](release/NOTES.md).
 
 ## Develop
 

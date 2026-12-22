@@ -292,31 +292,6 @@ export default {
     }, 500),
 
     /**
-     * @description: Change App icon when image changed
-     * @param {string} image
-     * @return {*} void
-     */
-    changeIcon(image) {
-      // set this.configData['x-casaos'].icon
-      this.configData['x-casaos'].icon = this.getIconFromImage(image)
-    },
-
-    /**
-     * @description: Get App icon form image
-     * @param {*} image
-     * @return {*}
-     */
-    getIconFromImage(image) {
-      if (image === '') {
-        return ''
-      }
-      else {
-        const appIcon = image.split(':')[0].split('/').pop()
-        return `https://icon.casaos.io/main/all/${appIcon}.png`
-      }
-    },
-
-    /**
      * @description:
      * @param {*} text
      * @return {*}
@@ -788,7 +763,7 @@ export default {
             <ValidationProvider v-slot="{ errors, valid }" class="is-flex-grow-1 mr-3" name="Image0" rules="required">
               <b-field :label="`${$t('Docker Image')} *`" :message="$t(errors)" :type="{ 'is-danger': errors[0], 'is-success': valid }" class="mb-3">
                 <b-input
-                  :key="service.image" :readonly="state === 'update' || serviceStableVersion !== ''" :value="getFirstField(service.image)" :placeholder="$t('e.g.,hello-world:latest')" @input="(V) => changeIcon(V)" @blur="
+                  :key="service.image" :readonly="state === 'update' || serviceStableVersion !== ''" :value="getFirstField(service.image)" :placeholder="$t('e.g.,hello-world:latest')" @blur="
                     (E) => {
                       return (service.image = service.image.split(':')[1]
                         ? `${E.target._value}:${service.image.split(':')[1]}`

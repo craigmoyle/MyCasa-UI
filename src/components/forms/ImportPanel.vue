@@ -1,5 +1,6 @@
 <script>
-import { parse, stringify } from 'yaml'
+import { parse } from 'yaml'
+import { addTitleToYaml } from '@/utils/composeYaml'
 import composerize from 'composerize'
 
 export default {
@@ -30,7 +31,7 @@ export default {
     emitSubmit() {
       switch (this.activeTab) {
         case 0:
-          this.dockerComposeCommands = this.addTitleToYaml(this.dockerComposeCommands)
+          this.dockerComposeCommands = addTitleToYaml(this.dockerComposeCommands)
           this.errors = ''
           this.$emit('update', this.dockerComposeCommands)
           this.$emit('close')
@@ -38,7 +39,7 @@ export default {
         case 1: {
           const cleanedCommand = this.dockerCliCommands.replace(/`#.*?`/g, '').replace(/#.*$/gm, '').trim()
           this.dockerComposeCommands = composerize(cleanedCommand)
-          this.dockerComposeCommands = this.addTitleToYaml(this.dockerComposeCommands)
+          this.dockerComposeCommands = addTitleToYaml(this.dockerComposeCommands)
           this.$emit('update', this.dockerComposeCommands)
           this.$emit('close')
           break
@@ -54,21 +55,6 @@ export default {
           }
           break
       }
-    },
-
-    addTitleToYaml(yaml) {
-      const yamlObj = parse(yaml)
-      if (yamlObj['x-casaos'] !== undefined)
-        return yaml
-
-      const serviceName = Object.keys(yamlObj.services)[0]
-      if (serviceName === undefined)
-        return stringify(yamlObj)
-      yamlObj['x-casaos'] = {}
-      yamlObj['x-casaos'].title = {}
-      yamlObj['x-casaos'].title.en_us = serviceName
-      yamlObj['x-casaos'].icon = `https://icon.casaos.io/main/all/${serviceName}.png`
-      return stringify(yamlObj)
     },
 
     volumeAutoCheck(containerPath, hostPath, appName) {

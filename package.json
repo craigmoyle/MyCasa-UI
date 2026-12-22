@@ -43,7 +43,6 @@
     "dateformat": "^5.0.3",
     "dayjs": "^1.11.9",
     "docx-preview": "^0.3.0",
-    "dompurify": "^3.5.0",
     "ejs": "^3.1.5",
     "file-saver": "^2.0.5",
     "gsap": "^3.12.2",
@@ -66,7 +65,6 @@
     "nanoid": "^4.0.2",
     "qs": "^6.16.1",
     "remove": "^0.1.5",
-    "rss-to-json": "^2.1.1",
     "simple-uploader.js": "^0.6.0",
     "socket.io-client": "^2.5.0",
     "tiptap-markdown": "^0.6.1",
@@ -158,7 +156,6 @@
   "pnpm": {
     "overrides": {
       "vue-dompurify-html>dompurify": "^3.5.0",
-      "fast-xml-parser@^4.0.15": "^4.5.7",
       "axios@^1.1.0": "^1.22.0",
       "axios@^1.2.6": "^1.22.0",
       "jshint>lodash": "^4.18.1",
