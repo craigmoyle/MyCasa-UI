@@ -1,68 +1,58 @@
-[![Vulnerabilities](https://sonarcloud.io/api/project_badges/measure?project=IceWhaleTech_CasaOS-UI&metric=vulnerabilities)](https://sonarcloud.io/summary/new_code?id=IceWhaleTech_CasaOS-UI)
-[![Bugs](https://sonarcloud.io/api/project_badges/measure?project=IceWhaleTech_CasaOS-UI&metric=bugs)](https://sonarcloud.io/summary/new_code?id=IceWhaleTech_CasaOS-UI)
-[![Code Smells](https://sonarcloud.io/api/project_badges/measure?project=IceWhaleTech_CasaOS-UI&metric=code_smells)](https://sonarcloud.io/summary/new_code?id=IceWhaleTech_CasaOS-UI)
-[![Lines of Code](https://sonarcloud.io/api/project_badges/measure?project=IceWhaleTech_CasaOS-UI&metric=ncloc)](https://sonarcloud.io/summary/new_code?id=IceWhaleTech_CasaOS-UI)
-[![Duplicated Lines (%)](https://sonarcloud.io/api/project_badges/measure?project=IceWhaleTech_CasaOS-UI&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=IceWhaleTech_CasaOS-UI)
+# MyCasa-UI
 
-# How to develop this project
+This is the MyCasa fork of IceWhale's [CasaOS-UI](https://github.com/IceWhaleTech/CasaOS-UI). [MyCasa](https://github.com/craigmoyle/MyCasa) is a maintained fork of CasaOS, which is end-of-life upstream. It is not affiliated with or endorsed by IceWhale.
 
-## Prerequisites
-1. Node 18 ([installation instructions](https://github.com/nvm-sh/nvm?tab=readme-ov-file#usage))
-2. pnpm@9.0.6 ([installation instructions](https://pnpm.io/installation))
+The web UI of CasaOS, built with Vue. It is static files that the gateway serves; it talks to the services through the gateway and listens on the message bus for live updates.
 
-## Environment variables
-If you want to connect dev UI version to your local CasaOS server, you will need to set up a couple of env variables:
-1. Copy `.env.dev` to `.env.dev.local` (this file is git-ignored)
-2. Set `VUE_APP_DEV_IP` to IP address of your local CasaOS server
+## Version
 
-## Set up dev server
-```shell
-# install dependencies
+v0.4.27, based on upstream tag `v0.4.25`. Release: [v0.4.27](https://github.com/craigmoyle/MyCasa-UI/releases/tag/v0.4.27); asset `linux-all-casaos-v0.4.27.tar.gz` (with a `.sha256` file next to it). The previous release, v0.4.26, has the Socket.IO token and the dependency cleanup only.
+
+## What MyCasa changed
+
+- **Image update awareness (v0.4.27).** The UI reads `GET /v2/app_management/compose/updates` on load, every 30 minutes, when the `app:image-update-available` event arrives, and after an app update. App cards get an update badge with the image and current to latest in the tooltip; a tag-kind result says a newer version tag exists. The apps header shows "N updates available" and a "Check now" button, and the event raises a toast. If the endpoint answers 404, 501 or an error, all of it stays hidden.
+- "Check then update" is also shown for uncontrolled apps that have an image update (the backend now updates them).
+- **Socket.IO token (v0.4.26).** The message bus now requires a token from non-loopback callers. Browsers cannot set headers on a WebSocket, so the token is sent as the `token` query parameter, connected after login and token refresh and dropped on logout. **This UI needs MessageBus v0.4.18 or later for live updates to work with the token; an old UI with the new bus loses live updates.**
+- Removed the dead `@icewhale/icewhale-files-openapi` dependency, pinned the IceWhale packages to the lockfile, added vitest.
+- Reproducible build script and release workflow, Dependabot, actions on Node 24.
+- Not changed: the UI still references `icon.casaos.io`, `awesome.casaos.io` and the ZimaSpace blog feed (IceWhale hosts).
+
+## Develop
+
+Upstream's guide says Node 18 and pnpm 9.0.6; the release build uses Node 20.
+
+```bash
 pnpm install
-
-# build
-pnpm dev 
-```
-
-# How to build this project
-
-```shell
-# install dependencies
-pnpm install
-
-# build
-pnpm build 
-```
-
-# How to test this project
-
-```shell
+pnpm dev      # dev server; to use a CasaOS server on your LAN, copy .env.dev to .env.dev.local and set VUE_APP_DEV_IP
 pnpm test
+pnpm build
 ```
 
-# How to contribute to this project
+## Build
 
-CasaOS is a community-driven open source project and the people involved are CasaOS users. That means CasaOS will always
-need contributions from community members just like you!
+`release/build.sh` runs the tests, builds, and writes `release/linux-all-casaos-<version>.tar.gz` and its `.sha256`. It uses Node 20 and pnpm 9.0.6 through corepack. In Docker:
 
-- See <https://wiki.casaos.io/en/contribute> for ways of contribution to CasaOS
-- See <https://wiki.casaos.io/en/contribute/development> if you want to be involved in code contribution specificially
+```bash
+docker run --rm -v "$PWD":/app -w /app node:20 bash release/build.sh
+```
 
+## Release
 
-# How to contact this project
+Push a tag `v*` that matches `release/VERSION`. The workflow `.github/workflows/release-craig.yml` builds the tarball and uploads it, with its `.sha256`, to the GitHub release for that tag. Upstream's workflows are disabled (`*.disabled`).
 
-The word Casa comes from the Spanish word for "home". Project CasaOS originated as a pre-installed system for
-crowdfunded product [ZimaBoard](https://www.zimaboard.com) on Kickstarter.
+## Install and update
 
-After looking at many systems and software on the market, the team found no server system designed for home scenarios,
-sadly true.
+This component is installed as part of the MyCasa release set, not on its own. On an existing CasaOS install:
 
-So, we set out to build this open source project to develop CasaOS with our own hands, everyone in the community, and
-you.
+```bash
+curl -fsSLo update.sh https://raw.githubusercontent.com/craigmoyle/MyCasa/main/update.sh
+sudo bash update.sh --check
+sudo bash update.sh
+```
 
-We believes that through community-driven collaborative innovation and open communication with global developers, we can
-reshape the digital home experience like never before.
+See the [MyCasa README](https://github.com/craigmoyle/MyCasa#readme) for scope, what is tested, rollback, and the other components.
+Binaries, services, config paths (`/etc/casaos`, `/var/lib/casaos`), Go module paths and release asset names keep the CasaOS names on purpose, so existing installs and updates keep working.
 
-**A warm welcome for you to get help or share great ideas in the [Discord](https://discord.gg/knqAbbBbeX)!**
+## Credits and licence
 
-[![Discord Card](https://discordapp.com/api/guilds/884667213326463016/widget.png?style=banner2)](https://discord.gg/knqAbbBbeX)
+CasaOS was created by IceWhale Technology and its contributors. MyCasa keeps upstream's history and licence: Apache License 2.0, in [LICENSE](LICENSE) (restored from upstream; it was missing from this repository until now). Not endorsed by IceWhale. Upstream: <https://github.com/IceWhaleTech/CasaOS-UI>.
