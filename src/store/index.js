@@ -14,6 +14,7 @@ import state     from './state';
 import getters   from './getters';
 import mutations from './mutations';
 import actions   from './actions';
+import {createImageUpdatesModule} from './imageUpdates';
 
 Vue.use(Vuex)
 
@@ -22,4 +23,8 @@ export default new Vuex.Store({
 	getters,
 	mutations,
 	actions,
+	modules: {
+		// lazy require: service.js imports this store
+		imageUpdates: createImageUpdatesModule(() => require('@/service/imageUpdates.js').default),
+	},
 })

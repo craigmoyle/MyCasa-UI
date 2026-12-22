@@ -10,6 +10,17 @@
 			>
 			</app-section-title-tip>
 
+			<!-- Image update awareness: aggregate + "Check now" (hidden with 0 updates; menu keeps a way to check) -->
+			<div v-if="updatesVisible && (updateCount > 0 || updatesBusy)" class="image-updates mr-3">
+				<span v-if="updateCount > 0" class="image-updates-count">
+					{{ $tc('{count} update available | {count} updates available', updateCount, {count: updateCount}) }}
+				</span>
+				<a v-if="!updatesBusy" class="image-updates-action" role="button" @click="checkUpdatesNow">
+					{{ $t('Check now') }}
+				</a>
+				<span v-else class="image-updates-action is-busy">{{ $t('Checking for updates…') }}</span>
+			</div>
+
 			<b-dropdown animation="fade1" aria-role="menu" class="file-dropdown" position="is-bottom-left">
 				<template #trigger>
 					<b-icon
@@ -24,6 +35,9 @@
 				</b-dropdown-item>
 				<b-dropdown-item aria-role="menuitem" @click="showExternalLinkPanel">
 					{{ $t('Add external link/APP') }}
+				</b-dropdown-item>
+				<b-dropdown-item v-if="updatesVisible" :disabled="updatesBusy" aria-role="menuitem" @click="checkUpdatesNow">
+					{{ $t('Check for image updates') }}
 				</b-dropdown-item>
 			</b-dropdown>
 		</div>
@@ -180,6 +194,15 @@ export default {
 		showDragTip () {
 			return this.draggable === '.handle'
 		},
+		updatesVisible () {
+			return this.$store.getters['imageUpdates/visible']
+		},
+		updatesBusy () {
+			return this.$store.getters['imageUpdates/busy']
+		},
+		updateCount () {
+			return this.$store.getters['imageUpdates/count']
+		},
 		exsitingAppsShow () {
 			return this.$store.state.existingAppsSwitch
 		}
@@ -198,18 +221,32 @@ export default {
 		this.ListRefreshTimer = setInterval(() => {
 			this.getList()
 		}, 5000)
+
+		// Image updates: load once, then refresh every 30 min while the dashboard is open.
+		this.$store.dispatch('imageUpdates/fetch')
+		this.updatesTimer = setInterval(() => {
+			this.$store.dispatch('imageUpdates/fetch')
+		}, 30 * 60 * 1000)
 	},
 	beforeDestroy () {
 		this.$EventBus.$off(events.OPEN_APP_STORE_AND_GOTO_SYNCTHING)
 		window.removeEventListener('resize', this.getSkCount)
 
 		clearInterval(this.ListRefreshTimer)
+		clearInterval(this.updatesTimer)
 	},
 	mounted () {
 		window.addEventListener('resize', this.getSkCount)
 		this.getSkCount()
 	},
 	methods: {
+		async checkUpdatesNow () {
+			const started = await this.$store.dispatch('imageUpdates/check')
+			if (!started) {
+				this.$buefy.toast.open({message: this.$t('Unable to check for updates right now.'), type: 'is-warning'})
+			}
+		},
+
 		isMobile () {
 			const userAgent = navigator.userAgent
 			const mobileRegex =
@@ -552,6 +589,10 @@ export default {
 		 * @return {void}
 		 */
 		'app:update-end' (data) {
+			// Re-check this app so its update indicator clears (or stays) according to the registry.
+			if (data.Properties['app:name']) {
+				this.$store.dispatch('imageUpdates/check', data.Properties['app:name'])
+			}
 			if (data.Properties['docker:image:updated'] === 'true') {
 				// business :: Tagging of new app / scrollIntoView
 				this.addIdToSessionStorage(data.Properties['app:name'])
@@ -564,6 +605,17 @@ export default {
 				})
 				this.getList().then(() => {
 					this.scrollToNewApp()
+				})
+			}
+		},
+		// Bus event app-management:app:image-update-available (socket event name = without the source id).
+		async 'app:image-update-available' (data) {
+			const info = await this.$store.dispatch('imageUpdates/onUpdateAvailable', data)
+			if (info) {
+				this.$buefy.toast.open({
+					message: this.$t('New version available for {title}', {title: info.title}),
+					type: 'is-success',
+					duration: 5000
 				})
 			}
 		},
@@ -581,6 +633,32 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.image-updates {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.125rem 0.625rem;
+	border-radius: 1rem;
+	font-size: 0.8125rem;
+	line-height: 1.25rem;
+	color: #fff;
+	// Readable on light and dark wallpapers.
+	background: rgba(0, 0, 0, 0.6);
+	white-space: nowrap;
+
+	.image-updates-action {
+		color: hsla(208, 100%, 80%, 1);
+		text-decoration: underline;
+		cursor: pointer;
+
+		&.is-busy {
+			text-decoration: none;
+			cursor: default;
+			opacity: 0.8;
+		}
+	}
+}
+
 .app-list {
 	position: relative;
 	display: grid;
