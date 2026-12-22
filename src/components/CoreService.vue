@@ -462,11 +462,7 @@ export default {
       })
     },
     'app:apply-changes-end': function (res) {
-      this.$buefy.toast.open({
-        message: `The setting of ${res.Properties['app:name']} is complete`,
-        duration: 5000,
-        type: 'is-success',
-      })
+      // no toast here: -end also follows a failed save; AppSection reports the outcome
       this.transformAppInstallationProgress({
         finished: true,
         // First name. Second app:name.The name from CheckThenUpdate.The app:name from install.

@@ -21,6 +21,7 @@ import CommandsInput from '../forms/CommandsInput.vue'
 import Ports from '../forms/Ports.vue'
 import { ice_i18n } from '@/mixins/base/common-i18n'
 import VolumesInputGroup from '@/components/forms/VolumesInputGroup.vue'
+import { escapeDollars, formatDevice, formatEnvironment, parseDevice, parseEnvironment, unescapeDollars } from '@/utils/composeEnv'
 
 const data = [
   'AUDIT_CONTROL',
@@ -145,6 +146,8 @@ export default {
       },
       // error info
       ports_in_use: { udp: [], tcp: [] },
+      // set when the compose file could not be read into the form: saving would drop what is missing from it
+      parseError: '',
 
       memory_min: 256,
       // other level_config
@@ -312,6 +315,9 @@ export default {
      * @return {boolean}
      */
     async checkStep() {
+      if (this.parseError) {
+        return [false]
+      }
       const promises = []
       for (const servicesKey in this.configData.services) {
         promises.push(this.$refs[`${servicesKey}valida`][0].validate())
@@ -324,6 +330,7 @@ export default {
      * @return {boolean}
      */
     async parseComposeYaml(val) {
+      this.parseError = ''
       try {
         const yaml = YAML.parse(val)
         if (!yaml) {
@@ -350,6 +357,12 @@ export default {
       }
       catch (error) {
         console.error(error)
+        this.parseError = String(error.message || error)
+        this.$buefy.toast.open({
+          message: this.$t('This compose file cannot be shown in the form, so it cannot be saved: {message}', { message: this.parseError }),
+          type: 'is-danger',
+          duration: 10000,
+        })
       }
     },
 
@@ -361,21 +374,7 @@ export default {
       // Image
       composeServicesItem.image = composeServicesItemInput.image
       // Envs
-      if (composeServicesItemInput.environment) {
-        const envArray = Array.isArray(composeServicesItemInput.environment)
-          ? composeServicesItemInput.environment
-          : Object.entries(composeServicesItemInput.environment)
-        composeServicesItem.environment = envArray.map((item) => {
-          const ii = typeof item === 'object' ? Array.from(item) : item.split('=')
-          return {
-            host: ii[1].replace(/"/g, ''),
-            container: ii[0],
-          }
-        })
-      }
-      else {
-        composeServicesItem.environment = []
-      }
+      composeServicesItem.environment = parseEnvironment(composeServicesItemInput.environment, { escaped: this.state === 'update' })
 
       // Ports
       /*
@@ -409,7 +408,8 @@ export default {
           }
         }
         else if (isObject(item)) {
-          item.published = item.published.toString()
+          // no `published`: Docker picks the host port
+          item.published = String(item.published ?? '')
           return item
         }
         else {
@@ -450,25 +450,14 @@ export default {
           }
         }
         else if (item) {
-          // 1\ replace value in object for example: {type: 'bind', source: '${VOLUME_PATH}', target: '/data'}
-          Object.keys(this.volumes || {}).map((key) => {
-            item.source = item?.source.replace(key, this?.volumes[key] || '')
-            // item.target = item?.target
-          })
-
+          // long syntax stays as it is: a named volume keeps its name
           return item
         }
       })
       isNil(composeServicesItem.volumes) && this.$set(composeServicesItem, 'volumes', [])
 
       // Devices
-      composeServicesItem.devices = this.makeArray(composeServicesItemInput.devices).map((item) => {
-        const ii = item.split(':')
-        return {
-          container: ii[1],
-          host: ii[0],
-        }
-      })
+      composeServicesItem.devices = this.makeArray(composeServicesItemInput.devices).map(parseDevice)
       isNil(composeServicesItem.devices) && this.$set(composeServicesItem, 'devices', [])
 
       // Network_mode
@@ -516,10 +505,13 @@ export default {
 
       // command
       composeServicesItem.command = this.makeArray(composeServicesItemInput.command)
+      if (this.state === 'update') {
+        composeServicesItem.command = composeServicesItem.command.map(unescapeDollars)
+      }
 
       // container_name
       composeServicesItem.container_name = composeServicesItemInput?.container_name || ''
-      composeServicesItem.hostname = composeServicesItemInput?.container_name || ''
+      composeServicesItem.hostname = composeServicesItemInput?.hostname || composeServicesItemInput?.container_name || ''
       // this.$set(composeServicesItem, "container_name", composeServicesItemInput?.container_name);
 
       if (
@@ -616,6 +608,9 @@ export default {
      * var : this.configData
      * */
     outputConfigDataCommands(val) {
+      if (this.parseError) {
+        return
+      }
       // configData tans to docker-compose.yml
       let ConfigData = cloneDeep(val)
       for (const servicesKey in val.services) {
@@ -626,25 +621,12 @@ export default {
         // memory
         outputService.deploy.resources.limits.memory = `${service.deploy.resources.limits.memory}M`
         outputService.devices = service.devices
-          .filter((device) => {
-            if (device.container || device.host) {
-              return true
-            }
-            return false
-          })
-          .map((device) => {
-            return `${device.host}:${device.container}`
-          })
-        outputService.environment = service.environment
-          .filter((env) => {
-            if (env.container || env.host) {
-              return true
-            }
-            return false
-          })
-          .map((env) => {
-            return `${env.container}=${env.host}`
-          })
+          .filter(device => device.container || device.host)
+          .map(formatDevice)
+        outputService.environment = formatEnvironment(service.environment, { escaped: this.state === 'update' })
+        if (this.state === 'update') {
+          outputService.command = service.command.map(escapeDollars)
+        }
       }
       if (this.dockerComposeCommands) {
         const yaml = YAML.parse(this.dockerComposeCommands)
@@ -654,6 +636,7 @@ export default {
           yaml.services[key].devices = []
           yaml.services[key].cap_add = []
           yaml.services[key].command = []
+          yaml.services[key].environment = []
           delete yaml.services[key]?.network_mode
           delete yaml.services[key]?.networks
         })
@@ -698,6 +681,9 @@ export default {
       for (const key in services) {
         const service = services[key]
         service.ports.forEach((item) => {
+          if (item.published === '') {
+            return
+          }
           if (isNumber(item)) {
             result.push(`${item}`)
           }

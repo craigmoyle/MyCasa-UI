@@ -122,7 +122,7 @@ import business_LinkApp from '@/mixins/app/Business_LinkApp'
 import isEqual from 'lodash/isEqual'
 import { ice_i18n } from '@/mixins/base/common-i18n'
 import YAML from 'yamljs'
-import { updateTracker } from '@/store/updateEvents'
+import { createUpdateTracker, updateTracker } from '@/store/updateEvents'
 
 const SYNCTHING_STORE_ID = 74
 
@@ -151,6 +151,10 @@ const builtInApplications = [
 ]
 
 const orderConfig = 'app_order'
+
+// Settings save: -end also follows a failure, and a save can succeed although the image pull failed.
+const applyTracker = createUpdateTracker()
+const applyPullFailed = new Set()
 
 export default {
 	mixins: [business_ShowNewAppTag, business_LinkApp],
@@ -567,15 +571,33 @@ export default {
 		'app:uninstall-end' () {
 			this.getList()
 		},
+		'app:apply-changes-begin' (res) {
+			applyTracker.begin(res)
+			applyPullFailed.delete(res.Properties['app:name'])
+		},
+		'docker:image:pull-error' (res) {
+			applyPullFailed.add(res.Properties['app:name'])
+		},
 		'app:apply-changes-error' (res) {
+			applyTracker.fail(res)
 			// toast info
 			this.messageBusToast(res.Properties.message, 'is-danger')
 		},
-		'app:apply-changes-end' (res) {
+		async 'app:apply-changes-end' (res) {
+			const name = res.Properties['app:name']
+			if (!await applyTracker.succeeded(name)) {
+				// the error toast is already up; the previous configuration was restored
+				this.getList()
+				return
+			}
 			let languages = JSON.parse(res.Properties['app:title'])
 			const title = ice_i18n(languages)
 			// toast info
-			this.messageBusToast(title + ' is OK', 'is-success')
+			if (applyPullFailed.delete(name)) {
+				this.messageBusToast(this.$t('{title} was saved, but its image could not be pulled: the local image is used.', { title }), 'is-warning')
+			} else {
+				this.messageBusToast(title + ' is OK', 'is-success')
+			}
 
 			// business :: Tagging of new app / scrollIntoView
 			this.addIdToSessionStorage(res.Properties['app:name'])

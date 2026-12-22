@@ -2,6 +2,25 @@
 
 Released versions are described in the [README](../README.md). This file has the details of the changes (newest first).
 
+## Unreleased
+
+### Settings save no longer changes values
+
+Reproduced in a browser on a v0.4.24 replica; needs the AppManagement change for `$` (see its notes).
+
+- Double quotes were removed from environment values, and a long hex value left the form blank.
+- **Save on a blank form rewrote the app without its command, volumes, ports and devices.** A port without a host port
+  (`- "80"`) also blanked the form. If the form cannot be filled now, an error says so and Save is refused.
+- Named volumes became `[object Object]`, so those apps could not be saved. Devices without a container path got
+  `:undefined`, device permissions (`:r`) were dropped, and `hostname` was overwritten by the container name.
+- Custom Install -> Import: list-style `KEY=a=b` kept only `a` (base64 padding lost); a bare `KEY` blanked the form.
+- A failed Save showed "is OK" next to the error. Now only the error. A Save that used the local image because the pull
+  failed shows a warning.
+
+In Settings the form shows the value the container gets (`$`, not `$$`).
+
+Not changed: network aliases and fixed addresses of a service are still dropped by the form (seen in the code, not tried).
+
 ## v0.4.30
 
 ### The update dialog hung after a successful update
