@@ -10,6 +10,7 @@ import business_LinkApp from '@/mixins/app/Business_LinkApp'
 import tipEditorModal from '@/components/Apps/TipEditorModal.vue'
 import commonI18n, { ice_i18n } from '@/mixins/base/common-i18n'
 import { updateLines } from '@/store/imageUpdates'
+import { updateTracker } from '@/store/updateEvents'
 
 export default {
   name: 'AppCard',
@@ -664,18 +665,40 @@ export default {
      * @param {object} data
      * @return {void}
      */
-    'app:update-end': function (data) {
+    'app:update-end': async function (data) {
       if (data.Properties['app:name'] !== this.item.name)
         return
       if (data.Properties['docker:image:updated'] === 'true') {
         return
       }
       this.isUpdating = false
+      this.isCheckThenUpdate = false
+      // -end always follows -error: only report success/"latest" if no error arrived for this cycle.
+      if (!await updateTracker.succeeded(this.item.name))
+        return
+      if (this.isV2App) {
+        // compose update: no docker:image:updated property is ever set, so reload instead of "latest version".
+        this.$store.dispatch('imageUpdates/fetch')
+        this.updateState()
+        this.$buefy.toast.open({
+          message: this.$t('Updated {title}', { title: ice_i18n(this.item.title) }),
+          type: 'is-success',
+          duration: 5000,
+        })
+        return
+      }
       this.$buefy.toast.open({
         message: this.$t(`{appName} is the latest version!`, { appName: this.item.name }),
         type: 'is-success',
         duration: 5000,
       })
+    },
+    // The error toast lives in AppSection; here only the spinner is reset.
+    'app:update-error': function (data) {
+      if (data.Properties['app:name'] === this.item.name) {
+        this.isUpdating = false
+        this.isCheckThenUpdate = false
+      }
     },
     'app:install-end': function (res) {
       if (res.Properties['dry_run.name'] === this.item.name) {

@@ -122,6 +122,7 @@ import business_LinkApp from '@/mixins/app/Business_LinkApp'
 import isEqual from 'lodash/isEqual'
 import { ice_i18n } from '@/mixins/base/common-i18n'
 import YAML from 'yamljs'
+import { updateTracker } from '@/store/updateEvents'
 
 const SYNCTHING_STORE_ID = 74
 
@@ -619,12 +620,17 @@ export default {
 				})
 			}
 		},
+		'app:update-begin' (data) {
+			updateTracker.begin(data)
+		},
+		// Backend payload: Properties.message (+ app:name, app:title); no item/cid involved.
 		'app:update-error' (data) {
-			if (data.Properties.cid === this.item.id) {
-				this.isUpdating = false
+			const info = updateTracker.fail(data)
+			if (info) {
 				this.$buefy.toast.open({
-					message: this.$t(data.Properties['error']),
-					type: 'is-danger'
+					message: this.$t('Update failed for {title}: {message}', {title: info.title, message: info.message}),
+					type: 'is-danger',
+					duration: 8000
 				})
 			}
 		}

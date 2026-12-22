@@ -419,5 +419,7 @@
   "New version available for {title}": "New version available for {title}",
   "{image}: {current} → {latest}": "{image}: {current} → {latest}",
   "{image}: newer version tag {latest} exists (running {current})": "{image}: newer version tag {latest} exists (running {current})",
-  "Pinned version tags are not changed by the update button.": "Pinned version tags are not changed by the update button."
+  "Pinned version tags are not changed by the update button.": "Pinned version tags are not changed by the update button.",
+  "Updated {title}": "Updated {title}",
+  "Update failed for {title}: {message}": "Update failed for {title}: {message}"
 }

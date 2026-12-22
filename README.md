@@ -6,10 +6,11 @@ The web UI of CasaOS, built with Vue. It is static files that the gateway serves
 
 ## Version
 
-v0.4.27, based on upstream tag `v0.4.25`. Release: [v0.4.27](https://github.com/craigmoyle/MyCasa-UI/releases/tag/v0.4.27); asset `linux-all-casaos-v0.4.27.tar.gz` (with a `.sha256` file next to it). The previous release, v0.4.26, has the Socket.IO token and the dependency cleanup only.
+v0.4.28, based on upstream tag `v0.4.25`. Release: [v0.4.28](https://github.com/craigmoyle/MyCasa-UI/releases/tag/v0.4.28); asset `linux-all-casaos-v0.4.28.tar.gz` (with a `.sha256` file next to it). v0.4.26 has the Socket.IO token and the dependency cleanup only.
 
 ## What MyCasa changed
 
+- **Update toasts fixed (v0.4.28).** A failed app update now shows an error toast with the backend message (the handler used to read fields that do not exist). A compose app update no longer ends with the wrong "is the latest version!" toast: the list reloads and the toast says "Updated <app>" unless an `app:update-error` arrived for that app. The spinner is cleared on `app:update-end` and `app:update-error`.
 - **Image update awareness (v0.4.27).** The UI reads `GET /v2/app_management/compose/updates` on load, every 30 minutes, when the `app:image-update-available` event arrives, and after an app update. App cards get an update badge with the image and current to latest in the tooltip; a tag-kind result says a newer version tag exists. The apps header shows "N updates available" and a "Check now" button, and the event raises a toast. If the endpoint answers 404, 501 or an error, all of it stays hidden.
 - "Check then update" is also shown for uncontrolled apps that have an image update (the backend now updates them).
 - **Socket.IO token (v0.4.26).** The message bus now requires a token from non-loopback callers. Browsers cannot set headers on a WebSocket, so the token is sent as the `token` query parameter, connected after login and token refresh and dropped on logout. **This UI needs MessageBus v0.4.18 or later for live updates to work with the token; an old UI with the new bus loses live updates.**
