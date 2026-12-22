@@ -2,6 +2,29 @@
 
 Released versions are described in the [README](../README.md). This file has the details of the changes (newest first).
 
+## v0.4.30
+
+### The update dialog hung after a successful update
+
+The update stops every service for about 2 minutes, and the restarted UserService has a new signing key, so no old token is valid.
+The first request then got 401. The axios interceptor posted a refresh, which also got 401 and queued itself, so it never settled and
+`isRefreshing` stayed true. The logout redirect went to the lazy `Login` route, whose hashed chunk the update had deleted (`ChunkLoadError`),
+so the page stayed on the dashboard with every later log poll queued. When the old chunk was still cached, the redirect worked but
+nothing said that the update had finished.
+
+- `src/utils/updateMonitor.js` follows the update with plain `fetch`, once a second. It shows "restarting" with the elapsed time,
+  decides from the log markers, or from 401 on both the log and the refresh for 5 seconds, then reloads the whole page to the login
+  screen. After 15 minutes it stops and offers a Reload button.
+- The interceptor never queues the refresh request, rejects waiting requests when the refresh fails, and resets `isRefreshing`.
+  This also affected normal sessions: after one refused refresh, the next expired token hung every request until a reload.
+- The router reloads the page when a route chunk fails to load.
+- After signing in, "Upgrade complete!" is shown only if no update is still needed. A rolled back update says it did not complete.
+- The unused copy of the polling code in `UpdateCompleteModal.vue` is removed.
+- The new strings are in `en_US.json` only.
+
+The page that starts an update runs the code it loaded before the update. The update **to** the release set that brings this UI is
+therefore still driven by the old dialog; the fix applies to updates started after a reload with v0.4.30.
+
 ## v0.4.29
 
 ### Dependencies
