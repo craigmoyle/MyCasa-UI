@@ -25,6 +25,22 @@ Applies the triage batch for the open Dependabot alerts (all in the semver range
 - `fast-xml-parser` is gone from the lockfile with `rss-to-json` (see below).
 - Still open: `swiper` 5.4.5 (needs a carousel replacement), `music-metadata`/`file-type` (needs `music-metadata` 11), `nanoid` 4, `parseuri`, `vue`/`vue-i18n` (Vue 2 is EOL). See the triage notes for why they are not reachable.
 
+### Files: show hidden files
+
+The Files app dropped every name that starts with a dot after fetching the list (`FilePanel.vue`), with no way to see `.env` or `.config`
+(upstream #1848). The API never hid them (checked: `GET /v1/folder?path=/DATA/hiddentest` returns all five entries, the UI showed two).
+
+- New eye icon in the Files header (left of "Upload or create", tooltip "Show hidden files" / "Hide hidden files"). On: dotfiles and dot
+  folders are listed (and can be opened); off: the list is exactly what it was. The choice is kept in `localStorage`
+  (`casa_files_show_hidden`), **off by default**, and it applies to every folder. Toggling reloads the current folder.
+- No backend change and no new API parameter: the filter was in the browser only, so there is nothing to validate server-side.
+- Logic and persistence are in `src/utils/hiddenFiles.js` (`filterHidden`, `loadShowHidden`, `saveShowHidden`), tested in
+  `hiddenFiles.spec.js` (default off, only the exact string `true` turns it on, unavailable storage does not throw).
+- Only the "Show hidden files"/"Hide hidden files" labels exist in `en_US.json`; other languages fall back to English.
+- Checked in a browser on a replica (Playwright, folder with `.env`, `.config/`, `.hidden-file`, `Photos/`, `visible.txt`): default
+  shows 2 items (as before), toggle on shows 5, a reload keeps it, a hidden folder opens, toggle off hides again.
+- Not changed: the sidebar tree and the "Location" list, the share and FilesDrop lists, and the icon in a mobile layout (not looked at).
+
 ### No calls to IceWhale or ZimaSpace hosts from the browser
 
 - **News feed removed.** The dashboard used to fetch `https://blog-casaos.zimaspace.com/feed/...` when the "Show news feed" switch was on, and sent a device id and language in the URL. The fetch, the first-visit consent dialog, the settings switch, the store state and the two message-bus events are gone. The bottom bar always shows the logo and "Made with ❤️ by IceWhale and YOU!". A `rss_switch` value that is already saved in the user's `system` config is ignored.
