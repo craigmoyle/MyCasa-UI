@@ -57,3 +57,4 @@ Binaries, services, config paths (`/etc/casaos`, `/var/lib/casaos`), Go module p
 ## Credits and licence
 
 CasaOS was created by IceWhale Technology and its contributors. MyCasa keeps upstream's history and licence: Apache License 2.0, in [LICENSE](LICENSE) (restored from upstream; it was missing from this repository until now). Not endorsed by IceWhale. Upstream: <https://github.com/IceWhaleTech/CasaOS-UI>.
+<!-- ci smoke test, do not merge -->
