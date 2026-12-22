@@ -409,5 +409,15 @@
   "Installing {title}": "Installing {title}",
   "Legacy app (To be rebuilt).": "Legacy app (To be rebuilt).",
   "To be rebuilt.": "To be rebuilt.",
-  "launch-and-open": "Launch and open"
+  "launch-and-open": "Launch and open",
+  "Update available": "Update available",
+  "{count} update available | {count} updates available": "{count} update available | {count} updates available",
+  "Check now": "Check now",
+  "Checking for updates…": "Checking for updates…",
+  "Check for image updates": "Check for image updates",
+  "Unable to check for updates right now.": "Unable to check for updates right now.",
+  "New version available for {title}": "New version available for {title}",
+  "{image}: {current} → {latest}": "{image}: {current} → {latest}",
+  "{image}: newer version tag {latest} exists (running {current})": "{image}: newer version tag {latest} exists (running {current})",
+  "Pinned version tags are not changed by the update button.": "Pinned version tags are not changed by the update button."
 }

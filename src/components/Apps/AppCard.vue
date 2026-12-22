@@ -9,6 +9,7 @@ import business_OpenThirdApp from '@/mixins/app/Business_OpenThirdApp'
 import business_LinkApp from '@/mixins/app/Business_LinkApp'
 import tipEditorModal from '@/components/Apps/TipEditorModal.vue'
 import commonI18n, { ice_i18n } from '@/mixins/base/common-i18n'
+import { updateLines } from '@/store/imageUpdates'
 
 export default {
   name: 'AppCard',
@@ -42,6 +43,21 @@ export default {
   },
 
   computed: {
+    // Image update info for this app (undefined when none/unsupported).
+    imageUpdate() {
+      return this.isV2App ? this.$store.getters['imageUpdates/forApp'](this.item.name) : undefined
+    },
+    imageUpdateLabel() {
+      const lines = updateLines(this.imageUpdate)
+      if (!lines.length)
+        return ''
+      const text = lines.map(l => l.kind === 'tag'
+        ? this.$t('{image}: newer version tag {latest} exists (running {current})', l)
+        : this.$t('{image}: {current} → {latest}', l))
+      if (lines.some(l => l.kind === 'tag'))
+        text.push(this.$t('Pinned version tags are not changed by the update button.'))
+      return [this.$t('Update available'), ...text].join('\n')
+    },
     tooltipLabel() {
       if (this.isContainerApp) {
         return this.$t('Import to CasaOS')
@@ -732,7 +748,7 @@ export default {
             }}
           </b-button>
 
-          <b-button v-if="isV2App && !item.is_uncontrolled" expanded type="is-text" @click="checkAppVersion(item.name)">
+          <b-button v-if="isV2App && (!item.is_uncontrolled || imageUpdate)" expanded type="is-text" @click="checkAppVersion(item.name)">
             {{
               $t('Check then update')
             }}
@@ -810,6 +826,14 @@ export default {
               />
               <!-- Unstable -->
               <CTooltip v-if="newAppIds.includes(item.name)" class="__position" content="NEW" />
+              <b-tooltip
+                v-if="imageUpdateLabel" :label="imageUpdateLabel" class="update-badge" multilined
+                position="is-bottom" type="is-dark"
+              >
+                <span class="update-badge-dot" role="img" :aria-label="$t('Update available')">
+                  <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M12 4l7 8h-4.5v8h-5v-8H5z" fill="currentColor" /></svg>
+                </span>
+              </b-tooltip>
             </div>
 
             <!-- Loading Bar Start -->
@@ -990,6 +1014,48 @@ export default {
 
   }
 
+}
+
+.update-badge {
+  position: absolute !important;
+  right: -6px;
+  bottom: -6px;
+  z-index: 30;
+
+  .update-badge-dot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    color: #fff;
+    background: hsla(208, 100%, 45%, 1);
+    border: 2px solid #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  }
+
+  // Beats `.in-card.b-tooltip.is-top .tooltip-content` (this tooltip is nested in the card's one).
+  &.b-tooltip.is-bottom .tooltip-content {
+    top: calc(100% + 10px);
+    bottom: auto;
+    // Anchored to the badge's right edge and growing leftwards, so it never leaves the screen on the last column.
+    left: auto;
+    right: -8px;
+    transform: none;
+    width: max-content;
+    max-width: 16rem;
+    white-space: pre-line;
+    text-align: left;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+
+    &::before {
+      left: auto;
+      right: 12px;
+      transform: none;
+    }
+  }
 }
 
 .__position {

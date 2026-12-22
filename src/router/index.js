@@ -11,6 +11,7 @@ import Vue       from 'vue'
 import VueRouter from 'vue-router'
 import api       from '@/service/api'
 import store     from '@/store'
+import messageBusSocket from '@/service/messageBusSocket.js'
 import route     from './route.js'
 
 Vue.use(VueRouter)
@@ -39,6 +40,7 @@ const needInit = async () => {
 			store.commit('SET_INIT_KEY', userStatusRes.data.data.key)
 			localStorage.removeItem("access_token");
 			localStorage.removeItem("refresh_token");
+			messageBusSocket.disconnect();
 			return true
 		} else {
 			return false
@@ -77,6 +79,7 @@ router.beforeEach(async (to, from, next) => {
 						localStorage.removeItem("refresh_token");
 						localStorage.removeItem("wallpaper");
 						localStorage.removeItem("user");
+						messageBusSocket.disconnect();
 						next('/login');
 						break;
 

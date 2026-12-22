@@ -34,6 +34,7 @@
 </template>
 
 <script>
+import messageBusSocket from '@/service/messageBusSocket.js'
 import {ValidationObserver, ValidationProvider} from "vee-validate";
 import "@/plugins/vee-validate";
 
@@ -76,6 +77,7 @@ export default {
 				this.$store.commit("SET_USER", userRes.data.data.user);
 				this.$store.commit("SET_ACCESS_TOKEN", userRes.data.data.token.access_token);
 				this.$store.commit("SET_REFRESH_TOKEN", userRes.data.data.token.refresh_token);
+				messageBusSocket.connect();
 
 				const versionRes = await this.$api.sys.getVersion();
 				if (versionRes.data.success == 200) {
