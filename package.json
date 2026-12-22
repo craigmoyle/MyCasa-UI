@@ -64,7 +64,7 @@
     "mime": "^3.0.0",
     "music-metadata-browser": "^2.5.10",
     "nanoid": "^4.0.2",
-    "qs": "^6.11.2",
+    "qs": "^6.16.1",
     "remove": "^0.1.5",
     "rss-to-json": "^2.1.1",
     "simple-uploader.js": "^0.6.0",
