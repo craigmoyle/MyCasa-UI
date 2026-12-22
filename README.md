@@ -6,7 +6,7 @@ The web UI of CasaOS, built with Vue. It is static files that the gateway serves
 
 ## Version
 
-v0.4.28, based on upstream tag `v0.4.25`. Release: [v0.4.28](https://github.com/craigmoyle/MyCasa-UI/releases/tag/v0.4.28); asset `linux-all-casaos-v0.4.28.tar.gz` (with a `.sha256` file next to it). v0.4.26 has the Socket.IO token and the dependency cleanup only.
+v0.4.29, based on upstream tag `v0.4.25`. Release: [v0.4.29](https://github.com/craigmoyle/MyCasa-UI/releases/tag/v0.4.29); asset `linux-all-casaos-v0.4.29.tar.gz` (with a `.sha256` file next to it). Earlier: v0.4.28 (update toasts), v0.4.27 (image update awareness), v0.4.26 (Socket.IO token and dependency cleanup only).
 
 ## What MyCasa changed
 
@@ -16,7 +16,10 @@ v0.4.28, based on upstream tag `v0.4.25`. Release: [v0.4.28](https://github.com/
 - **Socket.IO token (v0.4.26).** The message bus now requires a token from non-loopback callers. Browsers cannot set headers on a WebSocket, so the token is sent as the `token` query parameter, connected after login and token refresh and dropped on logout. **This UI needs MessageBus v0.4.18 or later for live updates to work with the token; an old UI with the new bus loses live updates.**
 - Removed the dead `@icewhale/icewhale-files-openapi` dependency, pinned the IceWhale packages to the lockfile, added vitest.
 - Reproducible build script and release workflow, Dependabot, actions on Node 24.
-- Not changed yet: `awesome.casaos.io`, `wiki.casaos.io` and the Discord/GitHub links in the UI open only when you click them. Unreleased: the ZimaSpace news feed and the `icon.casaos.io` icon default are removed, see [release/NOTES.md](release/NOTES.md).
+- **No calls to IceWhale or ZimaSpace hosts (v0.4.29).** The ZimaSpace news feed and the `icon.casaos.io` icon default are removed.
+- **Show hidden files (v0.4.29).** An eye icon in the Files header lists dotfiles; off by default.
+- **Dependency batch (v0.4.29).** axios, tiptap, dompurify 3, lodash and others raised for the open Dependabot alerts.
+- Not changed: `awesome.casaos.io`, `wiki.casaos.io` and the Discord/GitHub links in the UI open only when you click them. See [release/NOTES.md](release/NOTES.md).
 
 ## Develop
 
