@@ -38,7 +38,8 @@ export default {
           break
         case 1: {
           const cleanedCommand = this.dockerCliCommands.replace(/`#.*?`/g, '').replace(/#.*$/gm, '').trim()
-          this.dockerComposeCommands = composerize(cleanedCommand)
+          // a docker run command has no `$$` escape, the form reads compose: keep two typed dollars two
+          this.dockerComposeCommands = composerize(cleanedCommand).replaceAll('$$', () => '$$$$')
           this.dockerComposeCommands = addTitleToYaml(this.dockerComposeCommands)
           this.$emit('update', this.dockerComposeCommands)
           this.$emit('close')

@@ -66,8 +66,12 @@ export default {
 		// set by the update dialog before it reloads the page
 		if (sessionStorage.getItem('update_finished')) {
 			sessionStorage.removeItem('update_finished')
-			this.$buefy.snackbar.open({message: this.$t('Update finished. Please sign in again.'), type: 'is-success', indefinite: true})
+			this.updateNotice = this.$buefy.snackbar.open({message: this.$t('Update finished. Please sign in again.'), type: 'is-success', indefinite: true})
 		}
+	},
+	beforeDestroy() {
+		// signed in: the notice would otherwise follow to the dashboard
+		this.updateNotice?.close()
 	},
 
 	methods: {

@@ -1,8 +1,11 @@
 import { describe, expect, test } from 'vitest'
-import { escapeDollars, formatDevice, formatEnvironment, parseDevice, parseEnvironment, unescapeDollars } from './composeEnv'
+import { escapeDollars, escapeInstallDollars, formatDevice, formatEnvironment, parseDevice, parseEnvironment, unescapeDollars } from './composeEnv'
 
 const values = list => parseEnvironment(list).map(row => [row.container, row.host])
-const roundTrip = (environment, options) => formatEnvironment(parseEnvironment(environment, options), options)
+// Settings ('update') and install read the same way; they differ in what a `$` may stay on the way out
+const settings = { escape: escapeDollars }
+const install = { escape: escapeInstallDollars }
+const roundTrip = (environment, options = install) => formatEnvironment(parseEnvironment(environment), options)
 
 describe('environment', () => {
 	test('list form splits on the first = only', () => {
@@ -31,13 +34,25 @@ describe('environment', () => {
 
 	test('settings (compose-escaped yaml): shows literal values and writes them back escaped', () => {
 		const saved = ['A=$$VALUE', 'B=a$$$$b', 'C=pa$$$$$$word']
-		expect(parseEnvironment(saved, { escaped: true }).map(row => row.host)).toEqual(['$VALUE', 'a$$b', 'pa$$$word'])
-		expect(roundTrip(saved, { escaped: true })).toEqual(saved)
-		expect(formatEnvironment([{ container: 'N', host: 'ab$$cd' }], { escaped: true })).toEqual(['N=ab$$$$cd'])
+		expect(parseEnvironment(saved).map(row => row.host)).toEqual(['$VALUE', 'a$$b', 'pa$$$word'])
+		expect(roundTrip(saved, settings)).toEqual(saved)
+		expect(formatEnvironment([{ container: 'N', host: 'ab$$cd' }], settings)).toEqual(['N=ab$$$$cd'])
 	})
 
-	test('install (not escaped): $ is passed through', () => {
-		expect(roundTrip(['A=$PUID', 'B=$$x', 'C=${D:-e}'])).toEqual(['A=$PUID', 'B=$$x', 'C=${D:-e}'])
+	test('install: a typed $ is literal, so it reaches the container', () => {
+		const typed = ['pa$word', 'pa$$word', '$2y$05$abc', 'a$', '$TZX', '$PUID_2', '${NOPE:-e}']
+		const written = formatEnvironment(typed.map(host => ({ container: 'P', host })), install)
+		expect(written).toEqual(['P=pa$$word', 'P=pa$$$$word', 'P=$$2y$$05$$abc', 'P=a$$', 'P=$$TZX', 'P=$$PUID_2', 'P=$${NOPE:-e}'])
+		expect(parseEnvironment(written).map(row => row.host)).toEqual(typed)
+	})
+
+	test('install: references to CasaOS variables stay variables', () => {
+		const store = ['U=$PUID', 'G=${PGID}', 'Z=$TZ', 'D=/DATA/AppData/$AppID', 'N=$DefaultUserName', 'W=${DefaultPassword}', 'P=${WEBUI_PORT:-80}']
+		expect(roundTrip(store)).toEqual(store)
+	})
+
+	test('install: a compose file imported with $$ keeps it', () => {
+		expect(roundTrip(['A=pa$$word', 'B=u:$$apr1$$x'])).toEqual(['A=pa$$word', 'B=u:$$apr1$$x'])
 	})
 
 	test('rows without key and value are dropped, no environment is an empty list', () => {

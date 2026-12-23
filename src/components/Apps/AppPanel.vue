@@ -883,9 +883,7 @@ export default {
 								    'These include but are not limited to these cases and <b>still need to be confirmed or modified by you.</b>',
 								  )
 								}</p>`
-								+ `<p class="mt-3">${
-								  this.$t('Feel free to suggest improvements to this feature in Discord Server!')
-								}</p></div>`,
+								+ `</div>`,
               type: 'is-dark',
             })
           },

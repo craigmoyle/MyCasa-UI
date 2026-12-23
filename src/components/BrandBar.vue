@@ -1,10 +1,9 @@
 <template>
 	<div class="brand-bar is-flex is-align-items-flex-end has-text-white">
 		<figure class="image _is-136x26 mb-3">
-			<img alt="logo" srcset="../assets/img/logo/logo.svg 2x, ../assets/img/logo/logo.png 1x">
+			<img alt="MyCasa" src="../assets/img/logo/mycasa-wordmark.svg">
 		</figure>
-		<span class="intro-text ml-4">Made with ❤️ by IceWhale and YOU!</span>
-
+		<span class="intro-text ml-4">Based on CasaOS by IceWhale</span>
 	</div>
 </template>
 
@@ -23,7 +22,7 @@ export default {
 
 	span {
 		//font-size: 1.125rem;
-		margin-bottom: 7px;
+		margin-bottom: 12px; // same baseline as the wordmark
 	}
 
 	.intro-text {
