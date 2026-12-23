@@ -4,6 +4,30 @@ Released versions are described in the [README](../README.md). This file has the
 
 ## Unreleased
 
+### MyCasa branding
+
+- Footer: a MyCasa wordmark (house glyph, lettering as SVG paths, no font needed) and "Based on CasaOS by IceWhale" replace
+  the CasaOS logo and "Made with ❤️ by IceWhale and YOU!". Browser tab, noscript text, PWA name, the first-run screen, the
+  terminal panel title and the app launch page say or show MyCasa.
+- The Discord and Share buttons are gone (and the Share dialog). So is the "Smarten up your home" card, whose only action
+  was a Discord invite, and the Discord sentence in the import tip.
+- GitHub and the feedback panel open `craigmoyle/MyCasa`. The panel no longer sends `labels` in the URL (GitHub answers 404
+  to that for users without triage rights); it needs `feedback.yml` in the MyCasa repository.
+- `src/no-external-hosts.spec.js` fails if a `discord.gg` or `github.com/IceWhaleTech` link comes back.
+- Still CasaOS: favicon and app icons, the small logo on notice cards, many strings in the UI and translations, and the
+  documentation links to `wiki.casaos.io` and `awesome.casaos.io` (no MyCasa equivalent).
+
+### "Please sign in again" stayed on the dashboard
+
+The notice shown on the login page after an update now closes when you sign in.
+
+### Custom Install and Import no longer lose `$`
+
+Needs the AppManagement change (see its notes). What you type in the form, or what a compose file or `docker run` command
+says, is now written escaped (`$$`), except references to CasaOS variables (`$PUID`, `$PGID`, `$TZ`, `$AppID`,
+`$DefaultUserName`, `$DefaultPassword`, `$WEBUI_PORT`). A reference to any other variable in an imported file (`${FOO}`) is
+shown and installed as that literal text; before, it installed as an empty value.
+
 ### Settings save no longer changes values
 
 Reproduced in a browser on a v0.4.24 replica; needs the AppManagement change for `$` (see its notes).

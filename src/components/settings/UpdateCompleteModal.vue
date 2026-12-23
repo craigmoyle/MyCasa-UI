@@ -15,7 +15,7 @@
 				<div class="update-info-container  is-size-14px " v-dompurify-html="markdownToHtml"></div>
 				<div class="mt-2rem">
 					<h3 class="title is-5 mb-2">{{ $t('Let more friends know') }}</h3>
-					<div class=" is-size-14px">{{ $t('Please share to friends who are concerned about family and data privacy to join and use CasaOS.') }}
+					<div class=" is-size-14px">{{ $t('Please share to friends who are concerned about family and data privacy to join and use MyCasa.') }}
 					</div>
 				</div>
 
@@ -47,8 +47,8 @@ export default {
 	data() {
 		return {
 			markdown: ``,
-			githubUrl: `https://github.com/IceWhaleTech/CasaOS`,
-			shareTitle: `I'm using CasaOS, a simple, easy-to-use, elegant open-source home cloud system, try it like me.`,
+			githubUrl: `https://github.com/craigmoyle/MyCasa`,
+			shareTitle: `I'm using MyCasa, a simple, easy-to-use, elegant open-source home cloud system, try it like me.`,
 			shareSites: [
 				'facebook',
 				'twitter',

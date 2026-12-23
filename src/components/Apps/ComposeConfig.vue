@@ -21,7 +21,7 @@ import CommandsInput from '../forms/CommandsInput.vue'
 import Ports from '../forms/Ports.vue'
 import { ice_i18n } from '@/mixins/base/common-i18n'
 import VolumesInputGroup from '@/components/forms/VolumesInputGroup.vue'
-import { escapeDollars, formatDevice, formatEnvironment, parseDevice, parseEnvironment, unescapeDollars } from '@/utils/composeEnv'
+import { escapeDollars, escapeInstallDollars, formatDevice, formatEnvironment, parseDevice, parseEnvironment, unescapeDollars } from '@/utils/composeEnv'
 
 const data = [
   'AUDIT_CONTROL',
@@ -374,7 +374,7 @@ export default {
       // Image
       composeServicesItem.image = composeServicesItemInput.image
       // Envs
-      composeServicesItem.environment = parseEnvironment(composeServicesItemInput.environment, { escaped: this.state === 'update' })
+      composeServicesItem.environment = parseEnvironment(composeServicesItemInput.environment)
 
       // Ports
       /*
@@ -483,7 +483,7 @@ export default {
       // configData.host_name = parsedInput.hostname != undefined ? parsedInput.hostname : ""
 
       // privileged
-      // relation issue: https://github.com/IceWhaleTech/CasaOS/issues/1264
+      // relation issue: upstream CasaOS #1264
       // if privileged is undefined or false, set it to false.
       composeServicesItem.privileged = composeServicesItemInput.privileged === true
 
@@ -504,10 +504,7 @@ export default {
           : composeServicesItem.restart
 
       // command
-      composeServicesItem.command = this.makeArray(composeServicesItemInput.command)
-      if (this.state === 'update') {
-        composeServicesItem.command = composeServicesItem.command.map(unescapeDollars)
-      }
+      composeServicesItem.command = (this.makeArray(composeServicesItemInput.command) || []).map(unescapeDollars)
 
       // container_name
       composeServicesItem.container_name = composeServicesItemInput?.container_name || ''
@@ -612,6 +609,7 @@ export default {
         return
       }
       // configData tans to docker-compose.yml
+      const escape = this.state === 'update' ? escapeDollars : escapeInstallDollars
       let ConfigData = cloneDeep(val)
       for (const servicesKey in val.services) {
         // 数据源
@@ -623,10 +621,8 @@ export default {
         outputService.devices = service.devices
           .filter(device => device.container || device.host)
           .map(formatDevice)
-        outputService.environment = formatEnvironment(service.environment, { escaped: this.state === 'update' })
-        if (this.state === 'update') {
-          outputService.command = service.command.map(escapeDollars)
-        }
+        outputService.environment = formatEnvironment(service.environment, { escape })
+        outputService.command = service.command.map(escape)
       }
       if (this.dockerComposeCommands) {
         const yaml = YAML.parse(this.dockerComposeCommands)
