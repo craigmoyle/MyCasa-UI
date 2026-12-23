@@ -63,8 +63,6 @@
   "Enabling this function may cause boot failures when the Raspberry Pi device is booted from USB": "Bu işlevin etkinleştirilmesi, Raspberry Pi cihazını USB depolama biriminden başlatırken önyükleme hatalarına neden olabilir",
   "There seems to be a problem with the upgrade process, please try again!": "Yükseltme işleminde bir sorun var gibi görünüyor. Lütfen tekrar deneyin.",
   "Update completed": "Yükseltme tamamlandı!",
-  "Let more friends know": "Arkadaşlarını haberdar et",
-  "Please share to friends who are concerned about family and data privacy to join and use MyCasa.": "Lütfen veri gizliliğine önem veren arkadaşlarınızı MyCasa kullanmaya davet edin.",
   "CasaOS upgrade successfully": "CasaOS başarıyla güncellendi.",
   "CasaOS upgrade failed": "CasaOS güncellemeyi başaramadı.",
   "Terminal & Logs": "Uçbirim ve Loglar",

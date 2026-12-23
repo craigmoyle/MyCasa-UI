@@ -63,8 +63,6 @@
   "Enabling this function may cause boot failures when the Raspberry Pi device is booted from USB": "تفعيل هذه الخاصية قد يسبب فشل في التشغيل عند تشغيل جهاز Raspberry Pi من وحدة التخزين الخارجية USB",
   "There seems to be a problem with the upgrade process, please try again!": "يوجد خطأ في عملية الترقية. يرجى المحاولة مرة أخرى لاحقا.",
   "Update completed": "اكتملت الترقية!",
-  "Let more friends know": "دعوة المزيد من الأصدقاء للبرنامج",
-  "Please share to friends who are concerned about family and data privacy to join and use MyCasa.": "دعوة الأصدقاء الذين يهتمون بخصوصية البيانات للانضمام إلى MyCasa واستخدامه.",
   "CasaOS upgrade successfully": "تم ترقية CasaOS بنجاح.",
   "CasaOS upgrade failed": "فشل في ترقية CasaOS.",
   "Terminal & Logs": "المحطة الطرفية والسجلات",

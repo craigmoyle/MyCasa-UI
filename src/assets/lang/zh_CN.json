@@ -63,8 +63,6 @@
   "Enabling this function may cause boot failures when the Raspberry Pi device is booted from USB": "启用此功能可能会导致启动从 USB 存储设备的 Raspberry Pi 设备时出现启动失败",
   "There seems to be a problem with the upgrade process, please try again!": "升级过程中似乎出现了问题，请重试。",
   "Update completed": "升级完成！",
-  "Let more friends know": "让更多人的朋友知道",
-  "Please share to friends who are concerned about family and data privacy to join and use MyCasa.": "请与关注数据隐私的朋友分享以加入并使用MyCasa。",
   "CasaOS upgrade successfully": "CasaOS 升级成功",
   "CasaOS upgrade failed": "CasaOS 升级失败.",
   "Terminal & Logs": "终端与日志",

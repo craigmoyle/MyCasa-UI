@@ -249,9 +249,6 @@ importers:
       vue-smooth-reflow:
         specifier: ^0.1.12
         version: 0.1.12(vue@2.7.16)
-      vue-social-sharing:
-        specifier: ^3.0.9
-        version: 3.0.9(vue@2.7.16)
       vue-socket.io-extended:
         specifier: ^4.2.0
         version: 4.2.0
@@ -8191,11 +8188,6 @@ packages:
     resolution: {integrity: sha512-cic+dmqsBzu/lRMXf/mhUPMM0g0vancJGUyNMMGHjis0ilSFd1RjIrZYcU5B7ef+n5oshH33/zbMA8OYyRTu7Q==}
     peerDependencies:
       vue: '>=2.x.x'
-
-  vue-social-sharing@3.0.9:
-    resolution: {integrity: sha512-Yg4oz5cSkr7ieMAgumwoRLnFhAaoUGCsN8lZE9yUkuQzbKid8yBOn4mLjfx/DA/E8nxYjunAfIUFs7eKIkBjPA==}
-    peerDependencies:
-      vue: ^2.6.10
 
   vue-socket.io-extended@4.2.0:
     resolution: {integrity: sha512-3ZHy53W4CpzRdTZjWL7krq80FQlnK6IyOG0ur158pij1PXKyVBYDpjE0/3SluK7NeNTqefa/Y8RFCFy6BISG/g==}
@@ -17351,10 +17343,6 @@ snapshots:
       - vue
 
   vue-smooth-reflow@0.1.12(vue@2.7.16):
-    dependencies:
-      vue: 2.7.16
-
-  vue-social-sharing@3.0.9(vue@2.7.16):
     dependencies:
       vue: 2.7.16
 

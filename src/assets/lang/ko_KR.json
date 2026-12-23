@@ -63,8 +63,6 @@
   "Enabling this function may cause boot failures when the Raspberry Pi device is booted from USB": "이 기능을 활성화하면 USB에서 Raspberry Pi 장치를 부팅할 때 부팅 실패가 발생할 수 있습니다",
   "There seems to be a problem with the upgrade process, please try again!": "업그레이드 과정에서 문제가 발생한 것 같습니다. 다시 시도해 주세요.",
   "Update completed": "업그레이드 완료!",
-  "Let more friends know": "더 많은 친구에게 알려주세요",
-  "Please share to friends who are concerned about family and data privacy to join and use MyCasa.": "개인정보를 소중히 생각하는 친구들에게 MyCasa를 알리고 사용하게 도와주세요.",
   "CasaOS upgrade successfully": "CasaOS가 성공적으로 업그레이드 되었습니다.",
   "CasaOS upgrade failed": "CasaOS가 업그레이드에 실패하였습니다.",
   "Terminal & Logs": "터미널 및 로그",

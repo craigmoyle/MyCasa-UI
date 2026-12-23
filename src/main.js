@@ -9,7 +9,6 @@ import openAPI from '@/service/index.js'
 import Buefy from 'buefy'
 import VueFullscreen from 'vue-fullscreen'
 import Vue2TouchEvents from 'vue2-touch-events'
-import VueSocialSharing from 'vue-social-sharing'
 import VueSocketIOExt from 'vue-socket.io-extended';
 import messageBus from '@/events/index.js'
 import messageBusSocket from '@/service/messageBusSocket.js'
@@ -38,7 +37,6 @@ Vue.use(Vue2TouchEvents)
 Vue.use(VueSocketIOExt, messageBusSocket.socket);
 // Already logged in on page load: connect now (login/refresh connect later).
 messageBusSocket.connect();
-Vue.use(VueSocialSharing);
 Vue.use(VueDOMPurifyHTML, {
 	default: {
 		ALLOWED_ATTR: ['target', 'href']

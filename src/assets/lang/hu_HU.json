@@ -63,8 +63,6 @@
   "Enabling this function may cause boot failures when the Raspberry Pi device is booted from USB": "A funkció engedélyezésével előfordulhatnak indítási hibák abban az esetben, ha a Raspberry Pi USB-ről indul",
   "There seems to be a problem with the upgrade process, please try again!": "Hiba történt a frissítési folyamat során. Próbáld újra.",
   "Update completed": "Frissítés befejezve!",
-  "Let more friends know": "Értesítsd barátaidat is",
-  "Please share to friends who are concerned about family and data privacy to join and use MyCasa.": "Hívj meg több olyan barátot, akik számára kiemelt fontosságú az adatvédelem, hogy csatlakozzanak és használják a MyCasa-t.",
   "CasaOS upgrade successfully": "A CasaOS sikeresen frissült.",
   "CasaOS upgrade failed": "A CasaOS frissítése sikertelen.",
   "Terminal & Logs": "Terminál és naplók",
