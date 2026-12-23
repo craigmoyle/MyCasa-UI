@@ -6,7 +6,7 @@ The web UI of CasaOS, built with Vue. It is static files that the gateway serves
 
 ## Version
 
-v0.4.30, based on upstream tag `v0.4.25`. Release: [v0.4.30](https://github.com/craigmoyle/MyCasa-UI/releases/tag/v0.4.30); asset `linux-all-casaos-v0.4.30.tar.gz` (with a `.sha256` file next to it). Earlier: v0.4.29 (dependencies, hidden files), v0.4.28 (update toasts), v0.4.27 (image update awareness), v0.4.26 (Socket.IO token and dependency cleanup only).
+v0.4.31, based on upstream tag `v0.4.25`. Release: [v0.4.31](https://github.com/craigmoyle/MyCasa-UI/releases/tag/v0.4.31); asset `linux-all-casaos-v0.4.31.tar.gz` (with a `.sha256` file next to it). Earlier: v0.4.30 (update dialog no longer hangs), v0.4.29 (dependencies, hidden files), v0.4.28 (update toasts), v0.4.27 (image update awareness), v0.4.26 (Socket.IO token and dependency cleanup only).
 
 ## What MyCasa changed
 
@@ -20,7 +20,9 @@ v0.4.30, based on upstream tag `v0.4.25`. Release: [v0.4.30](https://github.com/
 - **Show hidden files (v0.4.29).** An eye icon in the Files header lists dotfiles; off by default.
 - **Dependency batch (v0.4.29).** axios, tiptap, dompurify 3, lodash and others raised for the open Dependabot alerts.
 - **Update dialog no longer hangs (v0.4.30).** After a system update from the UI the dialog showed a spinner forever. It now says that the system is restarting and then opens the login page.
-- Not changed: `awesome.casaos.io`, `wiki.casaos.io` and the Discord/GitHub links in the UI open only when you click them. See [release/NOTES.md](release/NOTES.md).
+- **Settings, Import and install keep your values (v0.4.31).** Quotes, `$`, long hex values, named volumes, ports and devices survive the form; Save is refused if the form could not be filled. Needs AppManagement v1.3.7.
+- **MyCasa branding (v0.4.31).** Footer, favicon and icons; the Discord and Share buttons are gone; GitHub and feedback open the MyCasa repository.
+- Not changed: `awesome.casaos.io`, `wiki.casaos.io` and the GitHub links in the UI open only when you click them. See [release/NOTES.md](release/NOTES.md).
 
 ## Develop
 

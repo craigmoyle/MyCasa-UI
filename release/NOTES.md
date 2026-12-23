@@ -2,7 +2,7 @@
 
 Released versions are described in the [README](../README.md). This file has the details of the changes (newest first).
 
-## Unreleased
+## v0.4.31
 
 ### MyCasa branding
 
