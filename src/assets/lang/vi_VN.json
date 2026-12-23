@@ -63,8 +63,6 @@
   "Enabling this function may cause boot failures when the Raspberry Pi device is booted from USB": "Việc bật chức năng này có thể gây ra lỗi khởi động khi khởi động thiết bị Raspberry Pi từ bộ lưu trữ USB",
   "There seems to be a problem with the upgrade process, please try again!": "Có vẻ như có vấn đề với quá trình nâng cấp. Vui lòng thử lại.",
   "Update completed": "Nâng cấp hoàn tất!",
-  "Let more friends know": "Hãy để nhiều bạn bè biết hơn",
-  "Please share to friends who are concerned about family and data privacy to join and use MyCasa.": "Hãy chia sẻ để bạn bè quan tâm đến quyền riêng tư dữ liệu cùng tham gia và sử dụng MyCasa.",
   "CasaOS upgrade successfully": "CasaOS đã được nâng cấp thành công.",
   "CasaOS upgrade failed": "CasaOS nâng cấp thất bại.",
   "Terminal & Logs": "Terminal và nhật ký",

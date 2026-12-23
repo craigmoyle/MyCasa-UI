@@ -14,8 +14,23 @@ Released versions are described in the [README](../README.md). This file has the
 - GitHub and the feedback panel open `craigmoyle/MyCasa`. The panel no longer sends `labels` in the URL (GitHub answers 404
   to that for users without triage rights); it needs `feedback.yml` in the MyCasa repository.
 - `src/no-external-hosts.spec.js` fails if a `discord.gg` or `github.com/IceWhaleTech` link comes back.
-- Still CasaOS: favicon and app icons, the small logo on notice cards, many strings in the UI and translations, and the
-  documentation links to `wiki.casaos.io` and `awesome.casaos.io` (no MyCasa equivalent).
+- Still CasaOS: many strings in the UI and translations, and the documentation links to `wiki.casaos.io` and
+  `awesome.casaos.io` (no MyCasa equivalent).
+
+### The house glyph replaces the CasaOS cloud
+
+- Favicon (`favicon.ico` 16/32/48, plus `favicon.svg`, now linked), apple-touch, PWA manifest and Windows tile icons, the
+  icon on the dashboard notice cards, the app card loading placeholder and the device screens in FilesDrop.
+- `release/icons.cjs` generates the sizes from `src/assets/img/logo/mycasa-glyph.svg` (the docker command is in its header;
+  `@resvg/resvg-js` is installed in the container only). The FilesDrop device drawings were edited once by hand.
+- Removed: `casa-white.svg`, `safari-pinned-tab.svg`, `favicon-16x16.png`, `favicon-32x32.png` (nothing used the last three).
+- Unchanged: the App Store and Files tiles, third-party app icons.
+- A browser may keep showing the old favicon until its cache is cleared.
+
+### No share buttons after an update
+
+The "Update completed" dialog shows the change log only. Facebook, Twitter and Reddit buttons, their text, colours and the
+`vue-social-sharing` dependency are gone.
 
 ### "Please sign in again" stayed on the dashboard
 

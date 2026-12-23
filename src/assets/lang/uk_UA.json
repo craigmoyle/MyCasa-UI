@@ -63,8 +63,6 @@
   "Enabling this function may cause boot failures when the Raspberry Pi device is booted from USB": "Увімкнення цієї функції може призвести до збою при завантаженні Raspberry Pi з USB накопичувача",
   "There seems to be a problem with the upgrade process, please try again!": "Здається, виникла проблема з оновленням, будь ласка, спробуйте ще раз.",
   "Update completed": "Оновлення завершено!",
-  "Let more friends know": "Розповісти більше друзям",
-  "Please share to friends who are concerned about family and data privacy to join and use MyCasa.": "Будь ласка, поділіться з друзями, які турбуються про сім'ю та конфіденційність своїх даних, інформацією про MyCasa.",
   "CasaOS upgrade successfully": "CasaOS оновлено успішно.",
   "CasaOS upgrade failed": "Не вдалося оновити CasaOS.",
   "Terminal & Logs": "Термінал та Логи",

@@ -63,8 +63,6 @@
   "Enabling this function may cause boot failures when the Raspberry Pi device is booted from USB": "Η ενεργοποίηση αυτής της λειτουργίας μπορεί να προκαλέσει βλάβες εκκίνησης κατά την εκκίνηση της συσκευής Raspberry Pi από τον αποθ. χώρο USB",
   "There seems to be a problem with the upgrade process, please try again!": "Φαίνεται να υπάρχει πρόβλημα με τη διαδικασία αναβάθμισης. Παρακαλώ δοκιμάστε ξανά.",
   "Update completed": "Η αναβάθμιση ολοκληρώθηκε!",
-  "Let more friends know": "Ενημέρωσε κι άλλους φίλους",
-  "Please share to friends who are concerned about family and data privacy to join and use MyCasa.": "Μοιράσου με φίλους σου που ενδιαφέρονται για την προστασία των δεδομένων για να συμμετάσχουν και να χρησιμοποιήσουν το MyCasa.",
   "CasaOS upgrade successfully": "Το CasaOS αναβαθμίστηκε επιτυχώς.",
   "CasaOS upgrade failed": "Η αναβάθμιση του CasaOS απέτυχε.",
   "Terminal & Logs": "Τερματικό και αρχεία καταγραφής",

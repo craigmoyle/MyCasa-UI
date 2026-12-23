@@ -63,8 +63,6 @@
   "Enabling this function may cause boot failures when the Raspberry Pi device is booted from USB": "Ativar esta função pode causar falhas de inicialização ao iniciar o Raspberry Pi no armazenamento USB",
   "There seems to be a problem with the upgrade process, please try again!": "Parece haver um problema com o processo de atualização. Por favor, tente novamente.",
   "Update completed": "Atualização concluída!",
-  "Let more friends know": "Deixe mais amigos sabendo",
-  "Please share to friends who are concerned about family and data privacy to join and use MyCasa.": "Por favor, compartilhe com os amigos que se preocupam com a privacidade de dados para usarem o MyCasa.",
   "CasaOS upgrade successfully": "CasaOS atualizado com sucesso.",
   "CasaOS upgrade failed": "A atualização do CasaOS falhou.",
   "Terminal & Logs": "Terminal e Logs",
