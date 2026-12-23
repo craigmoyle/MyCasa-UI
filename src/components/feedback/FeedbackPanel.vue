@@ -74,7 +74,7 @@ export default {
 		submitIssue() {
 			const option = {
 				template: "feedback.yml",
-				title: "[Feedback]" + this.postTitle,
+				title: "[Feedback] " + this.postTitle,
 				description: this.postBody,
 				additional: this.feedBody,
 			}

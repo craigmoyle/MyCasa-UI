@@ -22,7 +22,7 @@ export default {
 
 	span {
 		//font-size: 1.125rem;
-		margin-bottom: 7px;
+		margin-bottom: 12px; // same baseline as the wordmark
 	}
 
 	.intro-text {
