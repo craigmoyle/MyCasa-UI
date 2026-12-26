@@ -622,7 +622,7 @@ export default {
 
 				this.$buefy.toast.open({
 					message: this.$t(`{name} has been updated to the latest version!`, {
-						name: data.Properties.name
+						name: data.Properties['app:name']
 					}),
 					type: 'is-success'
 				})

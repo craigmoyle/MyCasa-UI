@@ -2,6 +2,18 @@
 
 Released versions are described in the [README](../README.md). This file has the details of the changes (newest first).
 
+## v0.4.32
+
+### The "Installing <App>" card closes after an update
+
+- "Check then update" left the progress card on the dashboard for good. Updates report progress with the install events
+  and end with `app:update-end`; the handler read `Properties.name`, which AppManagement never sends (it sends
+  `app:name`). It removed a phantom card ("Installing NaN%") and left the real one. The update toast had the same typo.
+- A card now closes on `-end` or `-error` (`src/store/progressCards.js`), progress that arrives later is ignored, and a
+  card that hears nothing for 10 minutes is dropped (lost end event). Error cards stay until closed.
+- Tests: `src/components/CoreService.spec.js` runs the real socket handlers (failed before the fix).
+- Unchanged: after the pull the card keeps its last percentage until AppManagement's 60 s start-up watch ends.
+
 ## v0.4.31
 
 ### MyCasa branding

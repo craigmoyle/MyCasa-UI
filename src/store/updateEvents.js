@@ -1,5 +1,5 @@
-// Bus events app:update-begin / -error / -end for one update cycle. AppManagement publishes -end from a defer, but
-// -error from a goroutine, so -error may arrive before OR just after -end: -end waits a short grace period.
+// Bus events app:update-begin / -error / -end for one update cycle. AppManagement up to v1.3.9 publishes -end from a
+// defer but -error from a goroutine, so -error may arrive before OR just after -end: -end waits a short grace period.
 import {parseUpdateEvent} from './imageUpdates.js'
 
 export const GRACE_MS = 1500

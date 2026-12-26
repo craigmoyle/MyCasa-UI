@@ -5,6 +5,7 @@ import noticeBlock from '@/components/noticBlock/noticeBlock'
 import { mixin } from '@/mixins/mixin'
 import SyncBlock from '@/components/syncthing/SyncBlock.vue'
 import events from '@/events/events'
+import { createProgressCards } from '@/store/progressCards'
 import Business_ShowNewAppTag from '@/mixins/app/Business_ShowNewAppTag'
 import DiskLearnMore from '@/components/Storage/DiskLearnMore.vue'
 import { ice_i18n } from '@/mixins/base/common-i18n'
@@ -83,11 +84,15 @@ export default {
     },
   },
   created() {
+    this.progressCards = createProgressCards(this.removeNotice)
     this.getMessageFromLetter()
     this.initUIEventBus()
   },
   mounted() {
     this.WSHub = this.initMessageBus()
+  },
+  beforeDestroy() {
+    this.progressCards.stop()
   },
   beforeUnmount() {
     for (const key in this.WSHub) {
@@ -397,13 +402,15 @@ export default {
 
     transformAppInstallationProgress(res) {
       if (res.finished) {
-        if (this.noticesData[res.name]) {
-          this.removeNotice(res.name)
-        }
         this.$EventBus.$emit(events.RELOAD_APP_LIST)
         if (res.isNewTag) {
           this.addIdToSessionStorage(res.name)
         }
+        return
+      }
+
+      // error cards (success: false) stay until closed
+      if (res.success !== false && !this.progressCards.show(res.name)) {
         return
       }
 
@@ -449,6 +456,7 @@ export default {
   },
   sockets: {
     'app:apply-changes-begin': function (res) {
+      this.progressCards.begin(res)
       const title = ice_i18n(JSON.parse(res.Properties['app:title']))
       this.transformAppInstallationProgress({
         finished: false,
@@ -461,6 +469,7 @@ export default {
       })
     },
     'app:apply-changes-end': function (res) {
+      this.progressCards.end(res)
       // no toast here: -end also follows a failed save; AppSection reports the outcome
       this.transformAppInstallationProgress({
         finished: true,
@@ -471,6 +480,7 @@ export default {
       })
     },
     'app:apply-changes-error': function (res) {
+      this.progressCards.end(res)
       this.$buefy.toast.open({
         message: res.Properties.message,
         duration: 5000,
@@ -488,6 +498,7 @@ export default {
       })
     },
     'app:install-begin': function (res) {
+      this.progressCards.begin(res)
       const title = ice_i18n(JSON.parse(res.Properties['app:title']))
       this.transformAppInstallationProgress({
         finished: false,
@@ -501,6 +512,7 @@ export default {
       })
     },
     'app:install-end': function (res) {
+      this.progressCards.end(res)
       this.transformAppInstallationProgress({
         finished: true,
         // First name. Second app:name.The name from CheckThenUpdate.The app:name from install.
@@ -511,6 +523,7 @@ export default {
       })
     },
     'app:install-error': function (res) {
+      this.progressCards.end(res)
       this.transformAppInstallationProgress({
         // Display error messages
         finished: false,
@@ -524,20 +537,18 @@ export default {
       })
     },
 
+    // no card yet: the first install-progress creates it (updates pull through the same code)
     'app:update-begin': function (res) {
-      this.transformAppInstallationProgress({
-        finished: false,
-        name: res.Properties.name,
-        id: res.Properties.cid,
-        icon: '',
-      })
+      this.progressCards.begin(res)
+    },
+    'app:update-error': function (res) {
+      this.progressCards.end(res)
     },
     'app:update-end': function (res) {
+      this.progressCards.end(res)
       this.transformAppInstallationProgress({
         finished: true,
-        name: res.Properties.name,
-        id: res.Properties.cid,
-        icon: '',
+        name: res.Properties['app:name'],
         isNewTag: res.Properties['docker:image:updated'] === 'true',
       })
     },
