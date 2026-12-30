@@ -8,9 +8,8 @@
 
  */
 
-const i18n = function (data, fallback = 'en_us') {
-	let lang = localStorage.getItem('lang')
-	return data?.['custom'] || data?.[lang] || data?.[fallback] || data?.['en_US'];
+const i18n = function (data) {
+	return data?.['custom'] || data?.['en_us'] || data?.['en_US'];
 }
 
 // Common usage

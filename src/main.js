@@ -40,6 +40,10 @@ messageBusSocket.connect();
 Vue.use(VueDOMPurifyHTML, {
 	default: {
 		ALLOWED_ATTR: ['target', 'href']
+	},
+	namedConfigurations: {
+		// App descriptions and tips: normal HTML (images, tables), links may open a new tab.
+		markdown: {ADD_ATTR: ['target']}
 	}
 });
 

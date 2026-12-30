@@ -4,7 +4,6 @@ import TerminalPanel from './logsAndTerminal/TerminalPanel.vue'
 import PortPanel from './settings/PortPanel.vue'
 import UpdateModal from './settings/UpdateModal.vue'
 import { mixin } from '@/mixins/mixin'
-import messages from '@/assets/lang'
 
 import events from '@/events/events'
 
@@ -28,10 +27,6 @@ export default {
       userInfo: this.$store.state.user,
       // System
       barData: {
-        lang: this.getInitLang(),
-        search_engine: 'https://duckduckgo.com/?q=',
-        search_switch: true,
-        recommend_switch: true,
         shortcuts_switch: false, // Not used
         widgets_switch: false, // Not used
         existing_apps_switch: true,
@@ -48,19 +43,6 @@ export default {
       port: '',
       autoUsbMount: false,
       deviceModel: '',
-      // Language Sets
-      languages: Object.entries(messages).map(([key, value]) => ({
-        lang: key,
-        name: value.lang_name,
-      })),
-      // Search Engine Sets
-      searchEngines: [
-        { url: 'https://duckduckgo.com/?q=', name: 'DuckDuckGo' },
-        { url: 'https://www.google.com/search?q=', name: 'Google' },
-        { url: 'https://www.bing.com/search?q=', name: 'Bing' },
-        { url: 'https://www.startpage.com/do/search?cat=web&pl=chrome&query=', name: 'StartPage' },
-        { url: 'https://search.brave.com/search?source=web&q=', name: 'Brave' },
-      ],
       restart: 'Restart',
       shutdown: 'Shutdown',
       showPower: false,
@@ -80,44 +62,7 @@ export default {
     },
   },
   watch: {
-    'barData.lang': {
-      handler(val, oldValue) {
-        if (val === oldValue) {
-          return
-        }
-        const lang = val.includes('_') ? val : 'en_us'
-        this.$messageBus('dashboardsetting_language', lang)
-        this.setLang(lang)
-      },
-      deep: true,
-    },
-    'barData.search_engine': {
-      handler(val, oldValue) {
-        if (val === oldValue) {
-          return
-        }
-        this.$messageBus('dashboardsetting_searchengine', val.toString())
-        this.$store.commit('SET_SEARCH_ENGINE', val)
-      },
-      deep: true,
-    },
-    'barData.search_switch': {
-      handler(val, oldValue) {
-        if (val === oldValue) {
-          return
-        }
-        this.$messageBus('dashboardsetting_showsearchbar', val.toString())
-        this.$store.commit('SET_SEARCH_ENGINE_SWITCH', val)
-      },
-      deep: true,
-    },
 
-    'barData.recommend_switch': {
-      handler(val) {
-        this.$store.commit('SET_RECOMMEND_SWITCH', val)
-      },
-      deep: true,
-    },
     initBarData(val) {
       this.barData = val
     },
@@ -177,20 +122,7 @@ export default {
       this.$store.commit('TOOGLE_SIDEBAR_STATE')
     },
 
-    /*************************************************
-		 * PART 1-2  Dashboard Setting - Language
-		 **************************************************/
 
-    /**
-     * @description: Get Initnal Language
-     * @param {*}
-     * @return {string} lang
-     */
-    getInitLang() {
-      let lang = localStorage.getItem('lang') ? localStorage.getItem('lang') : this.getLangFromBrowser()
-      lang = lang.includes('_') ? lang : 'en_us'
-      return lang
-    },
 
     /*************************************************
 		 * PART 1-3  Dashboard Setting - Web UI Port
@@ -494,72 +426,7 @@ export default {
           <h2 class="_title mb-4 has-text-weight-bold">
             {{ $t("Settings") }}
           </h2>
-          <!-- Search Engine Switch Start  -->
-          <div
-            class="is-flex is-align-items-center mb-1 _is-large _box hover-effect _is-radius pr-2 mr-4 ml-4"
-          >
-            <div class="is-flex is-align-items-center is-flex-grow-1 _is-normal">
-              <b-icon class="mr-1 ml-2" icon="show-search-outline" pack="casa" size="is-20" />
-              {{ $t("Show Search Bar") }}
-            </div>
-            <div>
-              <b-field>
-                <b-switch
-                  v-model="barData.search_switch"
-                  class="is-flex-direction-row-reverse mr-0 _small"
-                  type="is-dark"
-                  @input="saveData"
-                />
-              </b-field>
-            </div>
-          </div>
-          <!-- Search Engine Switch End  -->
 
-          <!-- Search Engine Start -->
-          <div
-            v-if="barData.search_switch"
-            class="is-flex is-align-items-center mb-1 _is-large _box hover-effect _is-radius pr-2 mr-4 ml-4"
-          >
-            <div class="is-flex is-align-items-center is-flex-grow-1 _is-normal">
-              <b-icon class="mr-1 ml-2" icon="search-outline" pack="casa" size="is-20" />
-              {{ $t("Search Engine") }}
-            </div>
-            <div>
-              <b-field>
-                <b-select
-                  v-model="barData.search_engine"
-                  class="set-select"
-                  size="is-small"
-                  @input="saveData"
-                >
-                  <option v-for="item in searchEngines" :key="item.name" :value="item.url">
-                    {{ item.name }}
-                  </option>
-                </b-select>
-              </b-field>
-            </div>
-          </div>
-          <!-- Search Engine End -->
-
-          <!-- Language Start -->
-          <div
-            class="is-flex is-align-items-center mb-1 _is-large _box hover-effect _is-radius pr-2 mr-4 ml-4"
-          >
-            <div class="is-flex is-align-items-center is-flex-grow-1 _is-normal">
-              <b-icon class="mr-1 ml-2" icon="language-outline" pack="casa" size="is-20" />
-              {{ $t("Language") }}
-            </div>
-            <div>
-              <b-field>
-                <b-select v-model="barData.lang" class="set-select" size="is-small" @input="saveData">
-                  <option v-for="lang in languages" :key="lang.lang" :value="lang.lang">
-                    {{ lang.name }}
-                  </option>
-                </b-select>
-              </b-field>
-            </div>
-          </div>
-          <!-- Language End -->
 
           <!-- WebUI Port Start -->
           <div
@@ -618,31 +485,6 @@ export default {
           </div>
           <!--  Show other Docker container app(s) Switch End  -->
 
-          <!--  Recommended modules Switch Start  -->
-          <div
-            class="is-flex is-align-items-center mb-1 _is-large _box hover-effect _is-radius pr-2 mr-4 ml-4"
-          >
-            <div class="is-flex is-align-items-center is-flex-grow-1 _is-normal">
-              <b-icon
-                class="mr-1 ml-2"
-                icon="display-applications-outline"
-                pack="casa"
-                size="is-20"
-              />
-              {{ $t("Show Recommended Apps") }}
-            </div>
-            <div>
-              <b-field>
-                <b-switch
-                  v-model="barData.recommend_switch"
-                  class="is-flex-direction-row-reverse mr-0 _small"
-                  type="is-dark"
-                  @input="saveData"
-                />
-              </b-field>
-            </div>
-          </div>
-          <!-- Recommended modules Switch End  -->
 
           <!-- Automount USB Drive Start  -->
           <div

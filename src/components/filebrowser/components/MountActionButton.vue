@@ -25,17 +25,6 @@
 				</div>
 
 			</b-dropdown-item>
-			<hr v-if="platforms.length > 0" class="dropdown-divider">
-			<b-dropdown-item v-for="(driver, index) in platforms" :key="index + 'platform'" aria-role="menuitem"
-							 @click="auth(driver)">
-				<div class="is-flex is-align-items-center">
-					<div class="img-container mr-1">
-						<b-image :src="driver.icon" class="is-16x16"></b-image>
-					</div>
-					{{ $t("Connect " + driver.name) }}
-				</div>
-			</b-dropdown-item>
-			<hr v-if="platforms.length > 0" class="dropdown-divider">
 			<b-dropdown-item aria-role="menuitem" @click="showNewNetworkStorage">
 				<div class="is-flex is-align-items-center">
 					<div class="img-container mr-1"></div>
@@ -52,52 +41,7 @@ import StorageManagerPanel from '@/components/Storage/StorageManagerPanel.vue'
 import NewNetworkStorage   from '@/components/filebrowser/modals/NewNetworkStorage.vue'
 
 export default {
-	data() {
-		return {
-			platforms: []
-		}
-	},
-
-	created() {
-		this.getPlatformList()
-	},
-
 	methods: {
-		// get platforms list
-		async getPlatformList() {
-			try {
-				const res = await this.$api.driver.getDriverList()
-				this.platforms = res.data.data;
-			} catch (error) {
-				console.error(error)
-			}
-		},
-
-		// goto auth procress
-		auth(driver) {
-			const newWindowDrivers = ['Dropbox', 'Google Drive', 'OneDrive']
-			if (newWindowDrivers.includes(driver.name)) {
-				this.openAuthWindow(driver)
-				if (driver.name === 'Dropbox') {
-					this.$messageBus('files_addlocation_dropbox')
-				} else if (driver.name === 'Google Drive') {
-					this.$messageBus('files_addlocation_googledrive')
-				} else if (driver.name === 'OneDrive') {
-					this.$messageBus('files_addlocation_onedrive')
-				}
-			} else {
-				console.log("open config modal");
-			}
-		},
-
-		openAuthWindow(driver) {
-			const customWidth = 1280;
-			const customHeight = 700;
-			const iTop = (window.screen.height - 30 - customHeight) / 2;
-			const iLeft = (window.screen.width - 10 - customWidth) / 2;
-			const authUrl = driver.auth_url.replace("${HOST}", encodeURI(this.$protocol + "//" + this.$baseURL)).replace("redirect_uri=http%", "redirect_uri=https%")
-			window.open(authUrl, driver.name, 'height=' + customHeight + ',,innerHeight=' + customHeight + ',width=' + customWidth + ',innerWidth=' + customWidth + ',top=' + iTop + ',left=' + iLeft + ',toolbar=no,menubar=no,scrollbars=auto,resizeable=no,location=no,status=no');
-		},
 		// Show Disk Management Panel
 		showDiskManagement() {
 			this.$buefy.modal.open({

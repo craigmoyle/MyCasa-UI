@@ -5,9 +5,7 @@ import { existsSync, readFileSync } from 'node:fs'
 const GLYPH = 'M5 12.2 14 5l9 7.2'
 
 test('every vector copy of the product icon is the house glyph', () => {
-	const files = ['src/assets/img/logo/mycasa-glyph.svg', 'public/favicon.svg', 'src/assets/img/app/sk_icon.svg',
-		...['desktop', 'notebook', 'tablet', 'iPhone'].flatMap((d) => [`${d}_online`, `${d}_offline`]).concat('mobile_online')
-			.map((n) => `src/assets/img/drop/${n}.svg`)]
+	const files = ['src/assets/img/logo/mycasa-glyph.svg', 'public/favicon.svg', 'src/assets/img/app/sk_icon.svg']
 	expect(files.filter((f) => !readFileSync(f, 'utf8').includes(GLYPH))).toEqual([])
 })
 

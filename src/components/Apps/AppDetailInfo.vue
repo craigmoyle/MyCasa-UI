@@ -1,5 +1,5 @@
 <script>
-import VMdEditor from '@kangc/v-md-editor'
+import { renderMarkdown } from '@/utils/markdown'
 import Carousel from '@/components/basicComponents/Carousel.vue'
 import YAML from 'yaml'
 import business_OpenThirdApp from '@/mixins/app/Business_OpenThirdApp'
@@ -9,7 +9,7 @@ import app from '@/App.vue'
 
 export default {
   name: 'AppDetailInfo',
-  components: { VMdEditor, Carousel },
+  components: { Carousel },
   mixins: [business_ShowNewAppTag, business_OpenThirdApp, commonI18n],
   props: {
     appDetailData: {
@@ -61,6 +61,7 @@ export default {
     },
   },
   methods: {
+    renderMarkdown,
     getCateIcon(name) {
       const tempO = this.cateMenu.find(item => item.name === name) || { font: 'apps' }
       return tempO.font
@@ -255,7 +256,7 @@ export default {
 
       <!-- App Info  Start -->
       <div class="app-desc mt-4 mb-6 is-size-14px">
-        <VMdEditor :value="i18n(appDetailData.description)" mode="preview" left-toolbar right-toolbar />
+        <div class="content" v-dompurify-html:markdown="renderMarkdown(i18n(appDetailData.description))" />
       </div>
       <!-- App Info  End -->
     </section>
@@ -305,7 +306,7 @@ export default {
     }
 }
 
-.app-detial .modal-card-body .github-markdown-body {
+.app-detial .modal-card-body .app-desc .content {
     padding: 1rem 0 0 0;
     font-size: 0.875rem;
     line-height: 1.25rem;

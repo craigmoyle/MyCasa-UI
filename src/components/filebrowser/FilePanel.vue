@@ -61,8 +61,6 @@
 
 							<!-- Bottom Action Start -->
 							<div class="bottom-area">
-								<drop-entry-button :active="pageType == `drop`" :title="$t('FilesDrop')"
-									@open="showDropPage"></drop-entry-button>
 								<share-entry-button :active="pageType == `share`"
 									@open="showSharedList"></share-entry-button>
 							</div>
@@ -217,11 +215,6 @@
 					</template>
 					<!-- Share Page End -->
 
-					<!-- Drop Page Start -->
-					<template v-else-if="pageType == `drop`">
-						<drop-page ref="dropPage" @close="$emit('close')"></drop-page>
-					</template>
-					<!-- Drop Page End -->
 				</template>
 				<!-- Main Content End -->
 			</section>
@@ -244,6 +237,7 @@ import events from "@/events/events";
 
 import TreeList from "./sidebar/TreeList.vue";
 import MountList from "./sidebar/MountList.vue";
+import { inlineFileUrl, opensInBrowser } from '@/utils/openInBrowser';
 import ShareEntryButton from "./shared/ShareEntryButton.vue";
 import ShareListPage from "./shared/ShareListPage.vue";
 
@@ -273,7 +267,6 @@ import MountActionButton from "./components/MountActionButton.vue";
 import MergeStorages from "@/components/Storage/MergeStorages.vue";
 
 // Drop
-import DropEntryButton from "./drop/DropEntryButton.vue";
 
 import { filterHidden, loadShowHidden, saveShowHidden } from "@/utils/hiddenFiles";
 
@@ -296,10 +289,6 @@ export default {
 		CodeEditor: () => import("./viewers/CodeEditor.vue"),
 		VideoPlayer: () => import("./viewers/VideoPlayer.vue"),
 		ImageViewer: () => import("./viewers/ImageViewer.vue"),
-		MarkDownEditor: () => import("./viewers/MarkdownEditor.vue"),
-		DocViewer: () => import("./viewers/DocViewer.vue"),
-		ExcelViewer: () => import("./viewers/ExcelViewer.vue"),
-		PdfViewer: () => import("./viewers/PdfViewer.vue"),
 		EmptyHolder,
 		ErrorHolder,
 		OperationToolbar,
@@ -312,8 +301,6 @@ export default {
 		MountList,
 		MountActionButton,
 		// Drop
-		DropPage: () => import("./drop/DropPage.vue"),
-		DropEntryButton,
 		SidebarMenuButton,
 	},
 	data() {
@@ -542,10 +529,6 @@ export default {
 			this.hideMobileSidebar();
 		},
 
-		showDropPage() {
-			this.pageType = "drop";
-			this.hideMobileSidebar();
-		},
 
 		/**
 		 * @description: Init Funtion
@@ -811,6 +794,11 @@ export default {
 		 * @return {*}
 		 */
 		showDetailModal(item) {
+			// PDF and Office files: the browser previews or downloads them itself.
+			if (opensInBrowser(item.name)) {
+				window.open(inlineFileUrl(this.baseUrl, item.path, this.$store.state.access_token), '_blank');
+				return;
+			}
 			this.isModalOpen = true;
 			this.panelType = this.getPanelType(item);
 			if (this.panelType !== null) {

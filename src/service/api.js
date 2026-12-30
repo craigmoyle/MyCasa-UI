@@ -13,7 +13,6 @@ import samba from './samba.js';
 import users from "./users.js";
 import local_storage from "./local_storage.js";
 import driver from './driver.js';
-import cloud from './cloud.js';
 
 export default {
 	// Apps
@@ -30,7 +29,6 @@ export default {
 	storage,
 	samba,
 	driver,
-	cloud,
 	// System
 	sys,
 	port,

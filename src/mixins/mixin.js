@@ -5,7 +5,7 @@ import copy from 'clipboard-copy'
 import dayjs from 'dayjs'
 import { renderSize } from './file_utils'
 
-const typeMap = {
+export const typeMap = {
 	"image-x-generic": ['png', 'jpg', 'jpeg', 'bmp', 'gif', 'webp', 'svg', 'tiff'],
 	"video-x-generic": ['mkv', 'mp4', '3gp', 'avi', 'm2ts', 'webm', 'flv', 'vob', 'ts', 'mts', 'mov', 'wmv', 'rm', 'rmvb', 'asf', 'wmv', 'mpg', 'm4v', 'mpeg', 'f4v'],
 	"audio-x-generic": ['aac', 'aiff', 'alac', 'amr', 'ape', 'flac', 'm4a', 'mp3', 'ogg', 'opus', 'wma', 'wav'],
@@ -32,13 +32,9 @@ const hasThumbImageType = ['png', 'jpg', 'jpeg', 'bmp', 'gif', 'webp', 'svg']
 
 // eslint-disable-next-line no-unused-vars
 const filePanelMap = {
-	'code-editor': union(typeMap['text-x-generic'], typeMap['text-css'], typeMap['text-html'], typeMap['text-x-cmake'], typeMap['text-dockerfile']),
+	'code-editor': union(typeMap['text-x-generic'], typeMap['text-markdown'], typeMap['application-vnd.ms-excel'].filter(e => e === 'csv'), typeMap['text-css'], typeMap['text-html'], typeMap['text-x-cmake'], typeMap['text-dockerfile']),
 	"video-player": union(typeMap['video-x-generic'], typeMap['audio-x-generic']),
 	"image-viewer": typeMap['image-x-generic'],
-	"doc-viewer": union(typeMap['application-vnd.ms-word']),
-	"excel-viewer": union(typeMap['application-vnd.ms-excel']),
-	// "mark-down-editor":typeMap['text-markdown'],
-	"pdf-viewer": typeMap['application-pdf'],
 }
 export const wallpaperType = ['png', 'jpg', 'jpeg', 'bmp', 'gif', 'svg']
 const wallpaperConfig = "wallpaper"
@@ -58,15 +54,6 @@ export const mixin = {
 	methods: {		
 		renderSize,
 
-		/**
-		 * @description: Get Default Lang from browser
-		 * @return {String} lang
-		 */
-		getLangFromBrowser() {
-			let lang = navigator.language || navigator.userLanguage;
-			lang = lang.toLowerCase().replace("-", "_");
-			return lang
-		},
 
 
 		/**
@@ -74,12 +61,6 @@ export const mixin = {
 		 * @param {String} lang
 		 * @return {void}
 		 */
-		//
-		setLang(lang) {
-			this.$store.commit('SET_LANGUAGE', lang);
-			localStorage.setItem('lang', lang)
-			this.$i18n.locale = lang;
-		},
 
 
 		/**
@@ -401,7 +382,7 @@ export const mixin = {
 			const isSameYear = fileDate.getFullYear() === currentDate.getFullYear();
 			
 			// 获取当前语言环境，默认为浏览器语言
-			const locale = (window.localStorage.getItem('lang') || navigator.language || 'en').replace('_', '-');
+			const locale = navigator.language || 'en';
 			
 			if (isSameYear) {
 				// 当前年份：只显示月日和时间

@@ -22,7 +22,7 @@ export default {
 			timer: 0,
 			timeText: "",
 			dateText: "",
-			lang: this.$i18n.locale.replace("_", "-"),
+			lang: navigator.language, // dates follow the browser, the UI text is English
 			timeFormat: localStorage.getItem("timeFormat") ? localStorage.getItem("timeFormat") : "HH:MM",
 		};
 	},
@@ -34,14 +34,6 @@ export default {
 		this.timer = setInterval(() => {
 			this.updateClock();
 		}, 1000);
-	},
-	watch: {
-		"$i18n.locale": {
-			handler(data) {
-				this.lang = data.replace("_", "-");
-			},
-			deep: true,
-		},
 	},
 
 	methods: {
