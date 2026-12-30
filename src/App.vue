@@ -11,10 +11,6 @@
 				<brand-bar v-if="!$store.state.isMobile && $router.currentRoute.path === '/'"
 						   v-animate-css="brandAni"></brand-bar>
 				<!-- BrandBar End -->
-				<!-- ContactBar Start -->
-				<contact-bar v-if="!$store.state.isMobile && $router.currentRoute.path === '/'"
-							 v-animate-css="contactAni"></contact-bar>
-				<!-- ContactBar End -->
 			</div>
 
 		</template>
@@ -28,7 +24,6 @@
 
 <script>
 import BrandBar      from './components/BrandBar.vue'
-import ContactBar    from './components/ContactBar.vue'
 import CasaWallpaper from './components/wallpaper/CasaWallpaper.vue'
 import {mixin}       from './mixins/mixin';
 
@@ -66,7 +61,6 @@ const customIconConfig = {
 export default {
 	components: {
 		BrandBar,
-		ContactBar,
 		CasaWallpaper
 	},
 	mixins: [mixin],
@@ -84,10 +78,6 @@ export default {
 			},
 			brandAni: {
 				classes: "fadeInLeft",
-				duration: 700
-			},
-			contactAni: {
-				classes: "fadeInRight",
 				duration: 700
 			},
 			"vh": "0px"
@@ -116,22 +106,12 @@ _____             _____ _____
 		this.$buefy.config.setOptions(customIconConfig)
 	},
 	mounted() {
-		this.setInitLang();
 		window.addEventListener('resize', this.onWindowResize);
 		this.onWindowResize();
 		let vh = window.innerHeight * 0.01;
 		this["vh"] = `${vh}px`;
 	},
 	methods: {
-		/**
-		 * @description: Get and Set default language
-		 * @return {*} void
-		 */
-		setInitLang() {
-			let lang = localStorage.getItem('lang') ? localStorage.getItem('lang') : this.getLangFromBrowser()
-			lang = lang.includes("_") ? lang : "en_us";
-			this.setLang(lang);
-		},
 		/**
 		 * @description: Handle on Window reize
 		 * @return {*}

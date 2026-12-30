@@ -18,22 +18,11 @@ const instance = axios.create({
 	withCredentials: false,
 });
 
-const getLangFromBrowser = () => {
-	let lang = navigator.language || navigator.userLanguage;
-	lang = lang.toLowerCase().replace("-", "_");
-	return lang
-}
-
-const getInitLang = () => {
-	const lang = localStorage.getItem('lang') || getLangFromBrowser()
-	return lang
-}
-
 
 // Interception before request initiation
 instance.interceptors.request.use(
 	(config) => {
-		config.headers.common["Language"] = getInitLang()
+		config.headers.common["Language"] = "en_us"
 		const token = localStorage.getItem("access_token")
 		const rtoken = localStorage.getItem("refresh_token")
 		if (token) {

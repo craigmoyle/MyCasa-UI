@@ -3,7 +3,6 @@ import Carousel from '@/components/basicComponents/Carousel.vue'
 import sortBy from 'lodash/sortBy'
 import noticeBlock from '@/components/noticBlock/noticeBlock'
 import { mixin } from '@/mixins/mixin'
-import SyncBlock from '@/components/syncthing/SyncBlock.vue'
 import events from '@/events/events'
 import { createProgressCards } from '@/store/progressCards'
 import Business_ShowNewAppTag from '@/mixins/app/Business_ShowNewAppTag'
@@ -12,7 +11,7 @@ import { ice_i18n } from '@/mixins/base/common-i18n'
 
 export default {
   name: 'CoreService',
-  components: { SyncBlock, NoticeBlock: noticeBlock, Carousel },
+  components: { NoticeBlock: noticeBlock, Carousel },
   mixins: [mixin, Business_ShowNewAppTag],
   inject: ['homeShowFiles'],
   data() {
@@ -25,15 +24,12 @@ export default {
     }
   },
   computed: {
-    recommendShow() {
-      return this.$store.state.recommendSwitch
-    },
     noticeLength() {
       return Object.keys(this.noticesData).length
     },
-    // full width when there is a single card (a notice, or the recommended app)
+    // full width when there is a single card
     showFullCard() {
-      return this.noticeLength + (this.recommendShow ? 1 : 0) === 1
+      return this.noticeLength === 1
     },
   },
   watch: {
@@ -542,13 +538,10 @@ export default {
 </script>
 
 <template>
-  <Carousel ref="carousel" class="mc-notices" :dots="recommendShow || noticeLength !== 0"
+  <Carousel ref="carousel" class="mc-notices" dots
     @change="$messageBus('youshouldknow_slide')">
     <div v-for="(noticeCard, key) in noticesData" :key="key" :class="{ _singleWidth: showFullCard }">
       <NoticeBlock :notice-data="noticeCard" :notice-type="key" @delete-notice="refreshNotice" />
-    </div>
-    <div v-if="recommendShow" key="sync" :class="{ _singleWidth: showFullCard }">
-      <SyncBlock />
     </div>
     <template #prev>
       <img :src="require('@/assets/img/widgets/swiper-left.svg')" alt="">

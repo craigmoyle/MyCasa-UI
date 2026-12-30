@@ -1,6 +1,5 @@
 <script>
 import { nanoid } from 'nanoid'
-import SearchBar from '@/components/SearchBar.vue'
 import SideBar from '@/components/SideBar.vue'
 import TopBar from '@/components/TopBar.vue'
 import CoreService from '@/components/CoreService.vue'
@@ -16,7 +15,6 @@ export default {
   name: 'HomePage',
   components: {
     SideBar,
-    SearchBar,
     AppSection,
     TopBar,
     CoreService,
@@ -45,9 +43,6 @@ export default {
   computed: {
     sidebarOpen() {
       return this.$store.state.sidebarOpen
-    },
-    searchbarShow() {
-      return this.$store.state.searchEngineSwitch
     },
   },
   created() {
@@ -90,10 +85,6 @@ export default {
       let systemConfig = await this.$api.users.getCustomStorage('system')
       if (systemConfig.data.success != 200 || systemConfig.data.data == '') {
         const barData = {
-          lang: this.getLangFromBrowser(),
-          search_engine: 'https://duckduckgo.com/?q=',
-          search_switch: true,
-          recommend_switch: true,
           shortcuts_switch: true,
           widgets_switch: true,
           existing_apps_switch: true,
@@ -106,8 +97,6 @@ export default {
         }
       }
 
-      this.$store.commit('SET_SEARCH_ENGINE_SWITCH', systemConfig.data.data.search_switch)
-      this.$store.commit('SET_RECOMMEND_SWITCH', systemConfig.data.data.recommend_switch)
       this.barData = systemConfig.data.data
       this.isLoading = false
     },
@@ -246,14 +235,6 @@ export default {
           <div :class="{ open: sidebarOpen }" class="column is-three-quarters main-content">
             <!-- MainContent Start -->
             <div class=" contextmenu-canvas">
-              <!-- SearchBar Start -->
-              <section>
-                <transition name="fade">
-                  <SearchBar v-if="searchbarShow" />
-                </transition>
-              </section>
-              <!-- SearchBar End -->
-
               <!-- core-service Start -->
               <section>
                 <transition name="fade">

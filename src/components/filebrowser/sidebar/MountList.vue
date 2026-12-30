@@ -46,10 +46,6 @@
 				iconName="eject" @rightIconClick="umountUsb"></tree-list-item>
 			<!-- USB List End -->
 
-			<!-- Cloud List Start -->
-			<tree-list-item v-for="item in cloudStorageList" :key="item.path" :iconType="item.icon_type"
-				:isActive="isActive" :item="item" iconName="eject" @rightIconClick="umountCloud"></tree-list-item>
-			<!-- Cloud List End -->
 		</div>
 		<b-loading v-model="isLoading" :is-full-page="false"></b-loading>
 	</div>
@@ -89,7 +85,6 @@ export default {
 			usbStorageList: [],
 			localStorageList: [],
 			networkStorageList: [],
-			cloudStorageList: [],
 			dorpdown: false,
 			mergeStorageList: [],
 			testMergeMiss: 0,
@@ -113,7 +108,6 @@ export default {
 			this.getLocalStorage();
 			// this.getUsbStorage()
 			this.getNetworkStorage();
-			this.getCloudStorage();
 		},
 		// Local Storage (include Mergerfs)
 		async getLocalStorage() {
@@ -262,47 +256,7 @@ export default {
 				console.log(error.reponse.message);
 			}
 		},
-		// Cloud Storage
-		async getCloudStorage() {
-			try {
-				const cloudRes = await this.$api.cloud.list();
-				this.cloudStorageList = cloudRes.data.data.map((storage) => {
-					return {
-						id: storage.fs,
-						name: storage.name,
-						icon: storage.icon,
-						icon_type: "svg",
-						pack: "casa",
-						path: storage.mount_point,
-						visible: true,
-						selected: true,
-						extensions: null,
-					};
-				});
-			} catch (error) {
-				console.log(error.reponse.message);
-			}
-		},
 
-		// umount cloud storage
-		umountCloud(item) {
-			this.$api.cloud
-				.umount({ mount_point: item.path })
-				.then(() => {
-					this.getStorageList();
-					this.goToDataFolder(item);
-					this.$buefy.toast.open({
-						message: this.$t("Eject Success"),
-						type: "is-success",
-					});
-				})
-				.catch(() => {
-					this.$buefy.toast.open({
-						message: this.$t("Eject Failed"),
-						type: "is-danger",
-					});
-				});
-		},
 
 		// umount usb storage
 		umountUsb(item) {
@@ -421,38 +375,6 @@ export default {
 						console.log(error.reponse.message);
 					});
 			}, 500);
-		},
-		"casaos:file:recover"(data) {
-			data = data.Properties;
-			let toastType;
-			const reg = /^["|'](.*)["|']$/g;
-			const status = data.status.replace(reg, "$1");
-			const driver = data.driver.replace(reg, "$1");
-			switch (status) {
-				case "warn":
-					toastType = "is-warning";
-					this.getCloudStorage();
-					break;
-				case "fail":
-					toastType = "is-danger";
-					break;
-				default:
-					toastType = "is-success";
-					if (driver === "Dropbox") {
-						this.$messageBus("files_addlocation_dropbox");
-					} else if (driver === "Google Drive") {
-						this.$messageBus("files_addlocation_googledrive");
-					} else if (driver === "OneDrive") {
-						this.$messageBus("files_addlocation_onedrive");
-					}
-					this.getCloudStorage();
-					break;
-			}
-			this.$buefy.toast.open({
-				message: this.$t(data.message.replace(reg, "$1")),
-				duration: 5000,
-				type: toastType,
-			});
 		},
 	},
 };
