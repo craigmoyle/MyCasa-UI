@@ -139,7 +139,7 @@
   ],
   "pnpm": {
     "overrides": {
-      "vue-dompurify-html>dompurify": "^3.5.0",
+      "dompurify": "^3.5.2",
       "axios@^1.1.0": "^1.22.0",
       "axios@^1.2.6": "^1.22.0",
       "jshint>lodash": "^4.18.1",
