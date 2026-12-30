@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds linux-all-casaos-<version>.tar.gz (same layout as the upstream UI release asset).
-# Needs Node 20 + corepack. Local run, as in CI:
-#   docker run --rm -v "$PWD":/app -w /app node:20 bash release/build.sh
+# Needs Node 24 + corepack. Local run, as in CI:
+#   docker run --rm -v "$PWD":/app -w /app node:24 bash release/build.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
