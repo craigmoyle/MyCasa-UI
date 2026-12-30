@@ -2,6 +2,10 @@
 
 Released versions are described in the [README](../README.md). This file has the details of the changes (newest first).
 
+## v0.4.34
+
+App cards show the installed version: the image tag if it is a version number, else the image's version label.
+
 ## v0.4.33
 
 Builds on Node 24. dompurify 3.5.2 and other dependency updates. swiper replaced by a built-in scroll-snap carousel: no click-and-drag with a mouse. Unused files and packages removed.
