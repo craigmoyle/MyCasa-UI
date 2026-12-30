@@ -1,6 +1,6 @@
 <script>
 import VMdEditor from '@kangc/v-md-editor'
-import { Swiper, SwiperSlide } from 'vue-awesome-swiper'
+import Carousel from '@/components/basicComponents/Carousel.vue'
 import YAML from 'yaml'
 import business_OpenThirdApp from '@/mixins/app/Business_OpenThirdApp'
 import business_ShowNewAppTag from '@/mixins/app/Business_ShowNewAppTag'
@@ -9,7 +9,7 @@ import app from '@/App.vue'
 
 export default {
   name: 'AppDetailInfo',
-  components: { VMdEditor, Swiper, SwiperSlide },
+  components: { VMdEditor, Carousel },
   mixins: [business_ShowNewAppTag, business_OpenThirdApp, commonI18n],
   props: {
     appDetailData: {
@@ -43,38 +43,6 @@ export default {
   },
   data() {
     return {
-      // Image List Swiper
-      disPrev: false,
-      disNext: false,
-      slidesPerView: 3,
-      swiper: null,
-      swiperOptions: {
-        loop: false,
-        autoplay: true,
-        observer: true,
-        spaceBetween: 24,
-        navigation: {
-          nextEl: '.swiper-button-next',
-          prevEl: '.swiper-button-prev',
-          disabledClass: 'swiper-button-disabled',
-        },
-        breakpoints: {
-          640: {
-            slidesPerView: 1,
-          },
-          768: {
-            slidesPerView: 2,
-          },
-          1366: {
-            slidesPerView: 3,
-          },
-        },
-        on: {
-          breakpoint: (swiper) => {
-            this.slidesPerView = swiper.slidesPerView
-          },
-        },
-      },
     }
   },
   computed: {
@@ -93,12 +61,6 @@ export default {
     },
   },
   methods: {
-    updateSwiper() {
-      this.swiper.slideTo(0, 0, false)
-    },
-    handleSwiperReadied(swiper) {
-      this.swiper = swiper
-    },
     getCateIcon(name) {
       const tempO = this.cateMenu.find(item => item.name === name) || { font: 'apps' }
       return tempO.font
@@ -272,14 +234,9 @@ export default {
       <!-- App Info Table End -->
 
       <!-- App Info Slider Start -->
-      <div v-if="showDetailSwiper" class="is-relative">
-        <Swiper
-          :options="swiperOptions"
-          class="swiper swiper-responsive-breakpoints"
-          @observer-update="updateSwiper"
-          @ready="handleSwiperReadied"
-        >
-          <SwiperSlide v-for="item in appDetailData.screenshot_link" :key="`sc${item}`">
+      <div v-if="showDetailSwiper" class="screenshots">
+        <Carousel :key="appDetailData.id" autoplay>
+          <div v-for="item in appDetailData.screenshot_link" :key="`sc${item}`">
             <div class="gap">
               <b-image
                 :src="item"
@@ -290,10 +247,8 @@ export default {
                 @click.native="zoomScreenshot(item)"
               />
             </div>
-          </SwiperSlide>
-        </Swiper>
-        <div class="swiper-button-prev" />
-        <div class="swiper-button-next" />
+          </div>
+        </Carousel>
       </div>
 
       <!-- App Info Slider End -->
@@ -308,6 +263,18 @@ export default {
 </template>
 
 <style lang="scss">
+.app-detial .screenshots {
+    --carousel-gap: 24px;
+
+    @media (min-width: 768px) {
+        --carousel-per-view: 2;
+    }
+
+    @media (min-width: 1366px) {
+        --carousel-per-view: 3;
+    }
+}
+
 //The underscore "_" here represents that it is only used in this context and needs to be placed in the modularized CSS later.
 .modal._zoom-screenshot {
     .animation-content {
