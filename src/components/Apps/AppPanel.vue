@@ -1866,17 +1866,17 @@ export default {
 }
 
 .featured-app {
-    --carousel-gap: 24px;
+    --mc-carousel-gap: 24px;
 
     @media (min-width: 768px) {
-        --carousel-per-view: 2;
+        --mc-carousel-per-view: 2;
     }
 
     @media (min-width: 1366px) {
-        --carousel-per-view: 3;
+        --mc-carousel-per-view: 3;
     }
 
-    .carousel-arrow {
+    .mc-carousel-arrow {
         top: calc(50% - 3.625rem);
     }
 

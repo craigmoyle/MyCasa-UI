@@ -542,7 +542,7 @@ export default {
 </script>
 
 <template>
-  <Carousel ref="carousel" class="notices" :dots="recommendShow || noticeLength !== 0"
+  <Carousel ref="carousel" class="mc-notices" :dots="recommendShow || noticeLength !== 0"
     @change="$messageBus('youshouldknow_slide')">
     <div v-for="(noticeCard, key) in noticesData" :key="key" :class="{ _singleWidth: showFullCard }">
       <NoticeBlock :notice-data="noticeCard" :notice-type="key" @delete-notice="refreshNotice" />
@@ -566,12 +566,12 @@ export default {
 }
 
 @media (min-width: 960px) {
-	.notices {
-		--carousel-per-view: 2;
+	.mc-notices {
+		--mc-carousel-per-view: 2;
 	}
 }
 
-.notices ::v-deep .carousel-arrow {
+.mc-notices ::v-deep .mc-carousel-arrow {
 	top: calc(50% - 2rem);
 	transform: none;
 	width: 2rem;
@@ -587,8 +587,8 @@ export default {
 	}
 }
 
-.notices:hover ::v-deep .carousel-arrow:not(:disabled),
-.notices ::v-deep .carousel-arrow:focus-visible {
+.mc-notices:hover ::v-deep .mc-carousel-arrow:not(:disabled),
+.mc-notices ::v-deep .mc-carousel-arrow:focus-visible {
 	opacity: 1;
 }
 </style>
