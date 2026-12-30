@@ -8,7 +8,7 @@ import isNull from 'lodash/isNull'
 import orderBy from 'lodash/orderBy'
 import debounce from 'lodash/debounce'
 import FileSaver from 'file-saver'
-import { Swiper, SwiperSlide } from 'vue-awesome-swiper'
+import { Swiper, SwiperSlide } from '@/components/basicComponents/swiper'
 import { ValidationObserver, ValidationProvider } from 'vee-validate'
 import { parse } from 'yaml'
 import { vOnClickOutside } from '@vueuse/components'
@@ -134,7 +134,7 @@ export default {
       // Featured Swiper
       featureSwiperOptions: {
         loop: false,
-        autoplay: true,
+        autoplay: { disableOnInteraction: true }, // stay stopped once the user navigates
         spaceBetween: 24,
         navigation: {
           nextEl: '.swiper-button-next',

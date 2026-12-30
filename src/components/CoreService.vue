@@ -1,5 +1,5 @@
 <script>
-import { Swiper, SwiperSlide } from 'vue-awesome-swiper'
+import { Swiper, SwiperSlide } from '@/components/basicComponents/swiper'
 import sortBy from 'lodash/sortBy'
 import noticeBlock from '@/components/noticBlock/noticeBlock'
 import { mixin } from '@/mixins/mixin'
@@ -601,7 +601,7 @@ export default {
 	width: 100% !important;
 }
 
-.swiper-container {
+.swiper {
 
 	&:hover>.swiper-button-next:not(.swiper-button-disabled),
 	&:hover>.swiper-button-prev:not(.swiper-button-disabled) {
@@ -625,6 +625,7 @@ export default {
 
 .swiper-pagination {
 	position: relative;
+	--swiper-pagination-bottom: 10px; // Swiper 5 offset (12 uses 8px)
 
 	::v-deep span {
 		margin-left: 0.5rem;

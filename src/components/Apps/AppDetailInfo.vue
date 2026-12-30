@@ -1,6 +1,6 @@
 <script>
 import VMdEditor from '@kangc/v-md-editor'
-import { Swiper, SwiperSlide } from 'vue-awesome-swiper'
+import { Swiper, SwiperSlide } from '@/components/basicComponents/swiper'
 import YAML from 'yaml'
 import business_OpenThirdApp from '@/mixins/app/Business_OpenThirdApp'
 import business_ShowNewAppTag from '@/mixins/app/Business_ShowNewAppTag'
@@ -50,7 +50,7 @@ export default {
       swiper: null,
       swiperOptions: {
         loop: false,
-        autoplay: true,
+        autoplay: { disableOnInteraction: true }, // stay stopped once the user navigates
         observer: true,
         spaceBetween: 24,
         navigation: {
