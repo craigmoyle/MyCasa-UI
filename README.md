@@ -26,7 +26,7 @@ v0.4.32, based on upstream tag `v0.4.25`. Release: [v0.4.32](https://github.com/
 
 ## Develop
 
-Upstream's guide says Node 18 and pnpm 9.0.6; the release build uses Node 20.
+Upstream's guide says Node 18 and pnpm 9.0.6; the release build uses Node 24.
 
 ```bash
 pnpm install
@@ -37,10 +37,10 @@ pnpm build
 
 ## Build
 
-`release/build.sh` runs the tests, builds, and writes `release/linux-all-casaos-<version>.tar.gz` and its `.sha256`. It uses Node 20 and pnpm 9.0.6 through corepack. In Docker:
+`release/build.sh` runs the tests, builds, and writes `release/linux-all-casaos-<version>.tar.gz` and its `.sha256`. It uses Node 24 and pnpm 9.0.6 through corepack. In Docker:
 
 ```bash
-docker run --rm -v "$PWD":/app -w /app node:20 bash release/build.sh
+docker run --rm -v "$PWD":/app -w /app node:24 bash release/build.sh
 ```
 
 ## Release
