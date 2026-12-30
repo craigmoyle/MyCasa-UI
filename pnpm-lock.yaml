@@ -178,8 +178,8 @@ importers:
         specifier: ^0.6.1
         version: 0.6.1(@tiptap/core@2.27.3(@tiptap/pm@2.27.3))(prosemirror-model@1.24.0)
       ua-parser-js:
-        specifier: ^1.0.35
-        version: 1.0.39
+        specifier: ^1.0.42
+        version: 1.0.42
       uuid-validate:
         specifier: ^0.0.3
         version: 0.0.3
@@ -1569,8 +1569,8 @@ packages:
     peerDependencies:
       eslint: '>=8.40.0'
 
-  '@svgdotjs/svg.draggable.js@3.0.7':
-    resolution: {integrity: sha512-yL2BZ2TSMNm2e8GXteXPjgd65bg0k0zJYyzRgeqcIRrpJd9GkesUFXqoLvtv9PLFH0AkTLfMXWUMUkUbTKFlVQ==}
+  '@svgdotjs/svg.draggable.js@3.0.8':
+    resolution: {integrity: sha512-frEor5jgmfbCpHFvVKxSp12s3w5+U2cpir/mty4LiiagHTw0Z/31oL+KWuf2MQW5NpBqPLbPAH5UqIqUxS2SKw==}
     peerDependencies:
       '@svgdotjs/svg.js': ^3.0.0
 
@@ -1579,8 +1579,8 @@ packages:
     peerDependencies:
       '@svgdotjs/svg.js': ^3.1.0
 
-  '@svgdotjs/svg.js@3.2.12':
-    resolution: {integrity: sha512-wrI8oUs6i/T5B0jc4KHEGTuxrDyTRXL00me2FjDLk9x/iLqZNQ5uT0/vipt2hhLjnuu9XQo8jTxsImFZQSsbQg==}
+  '@svgdotjs/svg.js@3.2.13':
+    resolution: {integrity: sha512-1psXg2UpfEWIU2+MJubXVuhyNSNJK3rNVyMksweBtFN28HXt3Ag4wTBwSf3hacXhBpfvDI1xXaouyEr504Dyhg==}
 
   '@svgdotjs/svg.resize.js@2.0.7':
     resolution: {integrity: sha512-6zTGBB6WXA2AO+b27U5++smxqN0DCsJD86gQV3ae8dC3E0twBdMcFa1HxBoq/f03F1xWus1ErF9BelhENnw9Lw==}
@@ -2389,8 +2389,8 @@ packages:
   ajv@8.17.1:
     resolution: {integrity: sha512-B/gBuNg5SiMTrPkC+A2+cW0RszwxYmn6VYxB/inlBStS5nx6xHIt/ehKRhIMhqusl7a8LjQoZnjCs5vhwxOQ1g==}
 
-  ajv@8.20.0:
-    resolution: {integrity: sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==}
+  ajv@8.21.0:
+    resolution: {integrity: sha512-Eyl0v5TPG03C86vR1zCZ0FWzVkgnLBKhjRcw9UgatB4nKgQtjdyJkfz2ZZtELcr8Mi/8hYgaHs8dDN5vRkwgTA==}
 
   ansi-escapes@3.2.0:
     resolution: {integrity: sha512-cBhpre4ma+U0T1oM5fXg7Dy1Jw7zzwv7lt/GoCpr+hDQJoYnKVPLL4dCvSEFMmQurOQvSrwT7SL/DAlhBI97RQ==}
@@ -4384,6 +4384,9 @@ packages:
   fast-deep-equal@3.1.3:
     resolution: {integrity: sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q==}
 
+  fast-deep-equal@3.1.5:
+    resolution: {integrity: sha512-FtbypQDYF6ec2oKHa0VSv9i/6OLyorn5YhL0q72e4VVu8Inec6UaCbRBhvEVluXXr6JO3Y/612ajh9VnS1N2wQ==}
+
   fast-diff@1.3.0:
     resolution: {integrity: sha512-VxPP4NqbUjj6MaAOafWeUn2cXWLcCtljklUtZf0Ind4XQ+QPtmA0b18zZy0jIQx+ExRVCR/ZQpBmik5lXshNsw==}
 
@@ -5359,6 +5362,9 @@ packages:
 
   json-schema-traverse@1.0.0:
     resolution: {integrity: sha512-NM8/P9n3XjXhIZn1lLhkFaACTOURQXjWhV4BA/RnOv8xvgqtqpAX9IO4mRQxSx1Rlo4tqzeqb0sOlruaOy3dug==}
+
+  json-schema-traverse@1.1.0:
+    resolution: {integrity: sha512-//F+WGC8uFp9ueYWUKQhHohF6O7Gud7No1BI/o8OsZ/i/m3AshiQbfgyz3tsTrdpATdM9o8/ngzoK2OmGRGeWw==}
 
   json-stable-stringify-without-jsonify@1.0.1:
     resolution: {integrity: sha512-Bdboy+l7tA3OGW6FjyFHWkP5LuByj1Tk33Ljyq0axyzdk9//JSi2u3fP1QSmd1KNwq6VOKYGlAu87CisVir6Pw==}
@@ -7828,8 +7834,8 @@ packages:
     engines: {node: '>=14.17'}
     hasBin: true
 
-  ua-parser-js@1.0.39:
-    resolution: {integrity: sha512-k24RCVWlEcjkdOxYmVJgeD/0a1TiSpqLg+ZalVGV9lsnr4yqu0w7tX/x2xX6G4zpkgQnRf89lxuZ1wsbjXM8lw==}
+  ua-parser-js@1.0.42:
+    resolution: {integrity: sha512-aJEnHmvqbgJ9BB5LNNApWxdALWqKVLqCJI5hYeDTO63gGhcHbS9dPcn77WoaFE6vkXTX/5P21yuM/G39p3r4Pg==}
     hasBin: true
 
   uc.micro@1.0.6:
@@ -9842,24 +9848,24 @@ snapshots:
       - supports-color
       - typescript
 
-  '@svgdotjs/svg.draggable.js@3.0.7(@svgdotjs/svg.js@3.2.12)':
+  '@svgdotjs/svg.draggable.js@3.0.8(@svgdotjs/svg.js@3.2.13)':
     dependencies:
-      '@svgdotjs/svg.js': 3.2.12
+      '@svgdotjs/svg.js': 3.2.13
 
-  '@svgdotjs/svg.filter.js@3.0.10(@svgdotjs/svg.js@3.2.12)':
+  '@svgdotjs/svg.filter.js@3.0.10(@svgdotjs/svg.js@3.2.13)':
     dependencies:
-      '@svgdotjs/svg.js': 3.2.12
+      '@svgdotjs/svg.js': 3.2.13
 
-  '@svgdotjs/svg.js@3.2.12': {}
+  '@svgdotjs/svg.js@3.2.13': {}
 
-  '@svgdotjs/svg.resize.js@2.0.7(@svgdotjs/svg.js@3.2.12)(@svgdotjs/svg.select.js@4.0.5(@svgdotjs/svg.js@3.2.12))':
+  '@svgdotjs/svg.resize.js@2.0.7(@svgdotjs/svg.js@3.2.13)(@svgdotjs/svg.select.js@4.0.5(@svgdotjs/svg.js@3.2.13))':
     dependencies:
-      '@svgdotjs/svg.js': 3.2.12
-      '@svgdotjs/svg.select.js': 4.0.5(@svgdotjs/svg.js@3.2.12)
+      '@svgdotjs/svg.js': 3.2.13
+      '@svgdotjs/svg.select.js': 4.0.5(@svgdotjs/svg.js@3.2.13)
 
-  '@svgdotjs/svg.select.js@4.0.5(@svgdotjs/svg.js@3.2.12)':
+  '@svgdotjs/svg.select.js@4.0.5(@svgdotjs/svg.js@3.2.13)':
     dependencies:
-      '@svgdotjs/svg.js': 3.2.12
+      '@svgdotjs/svg.js': 3.2.13
 
   '@tiptap/core@2.27.3(@tiptap/pm@2.27.3)':
     dependencies:
@@ -11002,9 +11008,9 @@ snapshots:
       clean-stack: 2.2.0
       indent-string: 4.0.0
 
-  ajv-errors@3.0.0(ajv@8.20.0):
+  ajv-errors@3.0.0(ajv@8.21.0):
     dependencies:
-      ajv: 8.20.0
+      ajv: 8.21.0
 
   ajv-formats@2.1.1(ajv@8.17.1):
     optionalDependencies:
@@ -11033,11 +11039,11 @@ snapshots:
       json-schema-traverse: 1.0.0
       require-from-string: 2.0.2
 
-  ajv@8.20.0:
+  ajv@8.21.0:
     dependencies:
-      fast-deep-equal: 3.1.3
+      fast-deep-equal: 3.1.5
       fast-uri: 3.1.9
-      json-schema-traverse: 1.0.0
+      json-schema-traverse: 1.1.0
       require-from-string: 2.0.2
 
   ansi-escapes@3.2.0: {}
@@ -11071,11 +11077,11 @@ snapshots:
 
   apexcharts@4.1.0:
     dependencies:
-      '@svgdotjs/svg.draggable.js': 3.0.7(@svgdotjs/svg.js@3.2.12)
-      '@svgdotjs/svg.filter.js': 3.0.10(@svgdotjs/svg.js@3.2.12)
-      '@svgdotjs/svg.js': 3.2.12
-      '@svgdotjs/svg.resize.js': 2.0.7(@svgdotjs/svg.js@3.2.12)(@svgdotjs/svg.select.js@4.0.5(@svgdotjs/svg.js@3.2.12))
-      '@svgdotjs/svg.select.js': 4.0.5(@svgdotjs/svg.js@3.2.12)
+      '@svgdotjs/svg.draggable.js': 3.0.8(@svgdotjs/svg.js@3.2.13)
+      '@svgdotjs/svg.filter.js': 3.0.10(@svgdotjs/svg.js@3.2.13)
+      '@svgdotjs/svg.js': 3.2.13
+      '@svgdotjs/svg.resize.js': 2.0.7(@svgdotjs/svg.js@3.2.13)(@svgdotjs/svg.select.js@4.0.5(@svgdotjs/svg.js@3.2.13))
+      '@svgdotjs/svg.select.js': 4.0.5(@svgdotjs/svg.js@3.2.13)
       '@yr/monotone-cubic-spline': 1.0.3
 
   arch@2.2.0: {}
@@ -11695,8 +11701,8 @@ snapshots:
 
   composeverter@1.7.5:
     dependencies:
-      ajv: 8.20.0
-      ajv-errors: 3.0.0(ajv@8.20.0)
+      ajv: 8.21.0
+      ajv-errors: 3.0.0(ajv@8.21.0)
       core-js: 2.6.12
       yaml: 2.9.1
 
@@ -13302,6 +13308,8 @@ snapshots:
 
   fast-deep-equal@3.1.3: {}
 
+  fast-deep-equal@3.1.5: {}
+
   fast-diff@1.3.0: {}
 
   fast-glob@2.2.7:
@@ -14326,6 +14334,8 @@ snapshots:
   json-schema-traverse@0.4.1: {}
 
   json-schema-traverse@1.0.0: {}
+
+  json-schema-traverse@1.1.0: {}
 
   json-stable-stringify-without-jsonify@1.0.1: {}
 
@@ -16948,7 +16958,7 @@ snapshots:
 
   typescript@5.7.2: {}
 
-  ua-parser-js@1.0.39: {}
+  ua-parser-js@1.0.42: {}
 
   uc.micro@1.0.6: {}
 
