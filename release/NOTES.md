@@ -2,6 +2,10 @@
 
 Released versions are described in the [README](../README.md). This file has the details of the changes (newest first).
 
+## v0.4.35
+
+Removed: the built-in file transfer, the Word/Excel/PDF viewers (the browser previews or downloads these files), the custom video and music players (the browser's own are used), code editor error checking, the feedback and contact links, the Syncthing card, the search bar, Google Drive/OneDrive/Dropbox and translations other than English. App descriptions and tips are plain Markdown.
+
 ## v0.4.34
 
 App cards show the installed version: the image tag if it is a version number, else the image's version label.
