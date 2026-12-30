@@ -1,5 +1,5 @@
 <script>
-import { Swiper, SwiperSlide } from '@/components/basicComponents/swiper'
+import Carousel from '@/components/basicComponents/Carousel.vue'
 import sortBy from 'lodash/sortBy'
 import noticeBlock from '@/components/noticBlock/noticeBlock'
 import { mixin } from '@/mixins/mixin'
@@ -12,41 +12,13 @@ import { ice_i18n } from '@/mixins/base/common-i18n'
 
 export default {
   name: 'CoreService',
-  components: { SyncBlock, NoticeBlock: noticeBlock, Swiper, SwiperSlide },
+  components: { SyncBlock, NoticeBlock: noticeBlock, Carousel },
   mixins: [mixin, Business_ShowNewAppTag],
   inject: ['homeShowFiles'],
   data() {
     return {
       notice: 'local-storage',
       isLoading: false,
-      swiperOptions: {
-        watchOverflow: true,
-        breakpoints: {
-          450: {
-            slidesPerView: 1,
-          },
-          960: {
-            slidesPerView: 2,
-          },
-        },
-        spaceBetween: 16,
-        pagination: {
-          el: '.swiper-pagination',
-          bulletClass: 'swiper-pagination-bullet',
-          clickable: true,
-        },
-        navigation: {
-          nextEl: '.swiper-button-next',
-          prevEl: '.swiper-button-prev',
-          disabledClass: 'swiper-button-disabled',
-        },
-        observer: true,
-        on: {
-          slideChangeTransitionStart: () => {
-            this.$messageBus('youshouldknow_slide')
-          },
-        },
-      },
       noticesData: {},
       dockerProgress: {},
       totalPercentage: 0,
@@ -78,7 +50,7 @@ export default {
         }
         // skip new notice card
         this.$nextTick(() => {
-          this.$refs.mySwiper.$swiper.slideTo(val - 1, 1000, true)
+          this.$refs.carousel.goTo(val - 1)
         })
       },
     },
@@ -570,88 +542,53 @@ export default {
 </script>
 
 <template>
-  <Swiper ref="mySwiper" :options="swiperOptions">
-    <SwiperSlide v-for="(noticeCard, key) in noticesData" :key="key" :class="{ _singleWidth: showFullCard }">
+  <Carousel ref="carousel" class="notices" :dots="recommendShow || noticeLength !== 0"
+    @change="$messageBus('youshouldknow_slide')">
+    <div v-for="(noticeCard, key) in noticesData" :key="key" :class="{ _singleWidth: showFullCard }">
       <NoticeBlock :notice-data="noticeCard" :notice-type="key" @delete-notice="refreshNotice" />
-    </SwiperSlide>
-    <SwiperSlide v-if="recommendShow" :class="{ _singleWidth: showFullCard }">
+    </div>
+    <div v-if="recommendShow" key="sync" :class="{ _singleWidth: showFullCard }">
       <SyncBlock />
-    </SwiperSlide>
-    <template #pagination>
-      <div v-show="recommendShow || noticeLength !== 0" class="swiper-pagination" />
+    </div>
+    <template #prev>
+      <img :src="require('@/assets/img/widgets/swiper-left.svg')" alt="">
     </template>
-    <template #button-prev>
-      <img
-        :src="require('@/assets/img/widgets/swiper-left.svg')" alt="prev"
-        class="swiper-button-prev"
-      >
+    <template #next>
+      <img :src="require('@/assets/img/widgets/swiper-right.svg')" alt="">
     </template>
-    <template #button-next>
-      <img
-        :src="require('@/assets/img/widgets/swiper-right.svg')" alt="next"
-        class="swiper-button-next"
-      >
-    </template>
-  </Swiper>
+  </Carousel>
 </template>
 
 <style lang="scss" scoped>
 // full width to show with single notice
 ._singleWidth {
-	width: 100% !important;
+	flex-basis: 100% !important;
 }
 
-.swiper {
-
-	&:hover>.swiper-button-next:not(.swiper-button-disabled),
-	&:hover>.swiper-button-prev:not(.swiper-button-disabled) {
-		opacity: 1;
-	}
-
-	&>.swiper-button-disabled {
-		opacity: 0;
+@media (min-width: 960px) {
+	.notices {
+		--carousel-per-view: 2;
 	}
 }
 
-.swiper-button-prev,
-.swiper-button-next {
+.notices ::v-deep .carousel-arrow {
+	top: calc(50% - 2rem);
+	transform: none;
 	width: 2rem;
 	height: 2rem;
-	margin: 0 0.5rem;
-	top: calc(50% - 2rem);
-	z-index: 1;
 	opacity: 0;
+
+	&.is-prev {
+		left: 18px;
+	}
+
+	&.is-next {
+		right: 18px;
+	}
 }
 
-.swiper-pagination {
-	position: relative;
-	--swiper-pagination-bottom: 10px; // Swiper 5 offset (12 uses 8px)
-
-	::v-deep span {
-		margin-left: 0.5rem;
-		margin-right: 0.5rem;
-		width: 2rem;
-		height: 0.25rem;
-		background: rgba(255, 255, 255, 0.4);
-		border-radius: 0.125rem;
-		display: inline-block;
-		position: relative;
-
-		&:after {
-			display: block;
-			width: 2rem;
-			height: 2rem;
-			position: absolute;
-			content: '';
-			background: rgba(255, 255, 255, 0);
-			border-radius: 0.125rem;
-			top: -0.875rem;
-			left: 0;
-		}
-	}
-
-	::v-deep .swiper-pagination-bullet-active {
-		background: #FFFFFF;
-	}
+.notices:hover ::v-deep .carousel-arrow:not(:disabled),
+.notices ::v-deep .carousel-arrow:focus-visible {
+	opacity: 1;
 }
 </style>

@@ -8,7 +8,7 @@ import isNull from 'lodash/isNull'
 import orderBy from 'lodash/orderBy'
 import debounce from 'lodash/debounce'
 import FileSaver from 'file-saver'
-import { Swiper, SwiperSlide } from '@/components/basicComponents/swiper'
+import Carousel from '@/components/basicComponents/Carousel.vue'
 import { ValidationObserver, ValidationProvider } from 'vee-validate'
 import { parse } from 'yaml'
 import { vOnClickOutside } from '@vueuse/components'
@@ -57,8 +57,7 @@ export default {
     AppDetailInfo,
     AppSideBar,
     LottieAnimation,
-    Swiper,
-    SwiperSlide,
+    Carousel,
     AppsInstallationLocation,
     ComposeConfig,
     ValidationObserver,
@@ -131,31 +130,6 @@ export default {
       currentSlide: 0,
       currentInstallId: '',
 
-      // Featured Swiper
-      featureSwiperOptions: {
-        loop: false,
-        autoplay: { disableOnInteraction: true }, // stay stopped once the user navigates
-        spaceBetween: 24,
-        navigation: {
-          nextEl: '.swiper-button-next',
-          prevEl: '.swiper-button-prev',
-          disabledClass: 'swiper-button-disabled',
-        },
-        breakpoints: {
-          640: {
-            slidesPerView: 1,
-          },
-          768: {
-            slidesPerView: 2,
-          },
-          1366: {
-            slidesPerView: 3,
-          },
-        },
-        // on: {
-        // 	slideChangeTransitionStart: this.handleFeaturedSlide
-        // },
-      },
       searchKey: '',
       currentCate: {},
       // currentAuthor: {},
@@ -1293,8 +1267,8 @@ export default {
             </h3>
             <!-- Featured Slider Start -->
             <div class="is-relative featured-app b-line">
-              <Swiper ref="featureSwiper" :options="featureSwiperOptions" class="swiper">
-                <SwiperSlide
+              <Carousel autoplay @arrow="$messageBus('appstore_slide')">
+                <div
                   v-for="(item, index) in recommendList"
                   :key="index + item.title + item.id"
                   class="pb-5"
@@ -1358,10 +1332,8 @@ export default {
                       </b-button>
                     </div>
                   </div>
-                </SwiperSlide>
-              </Swiper>
-              <div class="swiper-button-prev" @click="$messageBus('appstore_slide')" />
-              <div class="swiper-button-next" @click="$messageBus('appstore_slide')" />
+                </div>
+              </Carousel>
             </div>
           </template>
           <!-- Featured Slider End -->
@@ -1891,33 +1863,21 @@ export default {
             color: hsl(0, 0%, 48%);
         }
     }
-
-    .swiper-button-next,
-    .swiper-rtl .swiper-button-prev {
-        right: -20px;
-        left: auto;
-    }
-
-    .swiper-button-prev,
-    .swiper-rtl .swiper-button-next {
-        left: -20px;
-        right: auto;
-    }
 }
 
 .featured-app {
-    .swiper-button-next,
-    .swiper-rtl .swiper-button-prev {
-        right: -20px;
-        top: calc(50% - 3.625rem);
-        left: auto;
+    --carousel-gap: 24px;
+
+    @media (min-width: 768px) {
+        --carousel-per-view: 2;
     }
 
-    .swiper-button-prev,
-    .swiper-rtl .swiper-button-next {
-        left: -20px;
+    @media (min-width: 1366px) {
+        --carousel-per-view: 3;
+    }
+
+    .carousel-arrow {
         top: calc(50% - 3.625rem);
-        right: auto;
     }
 
     .button {

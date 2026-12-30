@@ -61,7 +61,6 @@
     "qs": "^6.16.1",
     "simple-uploader.js": "^0.6.0",
     "socket.io-client": "^2.5.0",
-    "swiper": "^12.1.2",
     "uuid-validate": "^0.0.3",
     "v-animate-css": "^0.0.6",
     "v-viewer": "^1.7.1",

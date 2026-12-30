@@ -16,10 +16,6 @@ import VueDOMPurifyHTML from 'vue-dompurify-html'
 
 
 // Import Styles
-// Before app.scss, so its overrides win.
-import 'swiper/css'
-import 'swiper/css/navigation'
-import 'swiper/css/pagination'
 import '@/assets/scss/app.scss'
 import VAnimateCss from 'v-animate-css';
 
