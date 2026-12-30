@@ -264,14 +264,14 @@ export default {
 
 <style lang="scss">
 .app-detial .screenshots {
-    --carousel-gap: 24px;
+    --mc-carousel-gap: 24px;
 
     @media (min-width: 768px) {
-        --carousel-per-view: 2;
+        --mc-carousel-per-view: 2;
     }
 
     @media (min-width: 1366px) {
-        --carousel-per-view: 3;
+        --mc-carousel-per-view: 3;
     }
 }
 

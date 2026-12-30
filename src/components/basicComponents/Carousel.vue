@@ -1,6 +1,6 @@
 <!--
 	Native scroll-snap carousel. Children of the default slot are the slides.
-	Set --carousel-per-view and --carousel-gap on or above it.
+	Set --mc-carousel-per-view and --mc-carousel-gap on or above it.
 -->
 <script>
 import { nearest, snapPositions } from '@/utils/carousel.js'
@@ -43,9 +43,13 @@ export default {
 			this.index = nearest(this.positions, track.scrollLeft)
 		},
 		goTo(index) {
-			this.measure()
-			const left = this.positions[Math.max(0, Math.min(index, this.positions.length - 1))]
-			this.$refs.track.scrollTo({ left, behavior: 'smooth' })
+			// Two frames: after a slide is inserted the browser re-snaps to the old one, which would undo an immediate scroll.
+			requestAnimationFrame(() => requestAnimationFrame(() => {
+				if (!this.$refs.track) return
+				this.measure()
+				const left = this.positions[Math.max(0, Math.min(index, this.positions.length - 1))]
+				this.$refs.track.scrollTo({ left, behavior: 'smooth' })
+			}))
 		},
 		onScroll() {
 			const index = nearest(this.positions, this.$refs.track.scrollLeft)
@@ -78,19 +82,19 @@ export default {
 </script>
 
 <template>
-	<div class="carousel">
-		<div ref="track" class="carousel-track" @pointerdown="onPointer" @scroll.passive="onScroll" @wheel.passive="onWheel">
+	<div class="mc-carousel">
+		<div ref="track" class="mc-carousel-track" @pointerdown="onPointer" @scroll.passive="onScroll" @wheel.passive="onWheel">
 			<slot />
 		</div>
-		<button :disabled="index === 0" aria-label="Previous slide" class="carousel-arrow is-prev" type="button"
+		<button :disabled="index === 0" aria-label="Previous slide" class="mc-carousel-arrow is-prev" type="button"
 			@click="onArrow(-1)">
 			<slot name="prev"><i class="mdi mdi-chevron-left" /></slot>
 		</button>
-		<button :disabled="index >= positions.length - 1" aria-label="Next slide" class="carousel-arrow is-next"
+		<button :disabled="index >= positions.length - 1" aria-label="Next slide" class="mc-carousel-arrow is-next"
 			type="button" @click="onArrow(1)">
 			<slot name="next"><i class="mdi mdi-chevron-right" /></slot>
 		</button>
-		<div v-if="dots && positions.length > 1" class="carousel-dots">
+		<div v-if="dots && positions.length > 1" class="mc-carousel-dots">
 			<button v-for="(position, i) in positions" :key="i" :aria-label="`Go to slide ${i + 1}`"
 				:class="{ 'is-active': i === index }" type="button" @click="onDot(i)" />
 		</div>
@@ -98,13 +102,13 @@ export default {
 </template>
 
 <style lang="scss">
-.carousel {
+.mc-carousel {
 	position: relative;
 }
 
-.carousel-track {
+.mc-carousel-track {
 	display: flex;
-	gap: var(--carousel-gap, 16px);
+	gap: var(--mc-carousel-gap, 16px);
 	overflow-x: auto;
 	overscroll-behavior-x: contain;
 	scroll-snap-type: x mandatory;
@@ -115,13 +119,13 @@ export default {
 	}
 
 	> * {
-		flex: 0 0 calc((100% - (var(--carousel-per-view, 1) - 1) * var(--carousel-gap, 16px)) / var(--carousel-per-view, 1));
+		flex: 0 0 calc((100% - (var(--mc-carousel-per-view, 1) - 1) * var(--mc-carousel-gap, 16px)) / var(--mc-carousel-per-view, 1));
 		min-width: 0;
 		scroll-snap-align: start;
 	}
 }
 
-.carousel-arrow {
+.mc-carousel-arrow {
 	position: absolute;
 	top: 50%;
 	transform: translateY(-50%);
@@ -153,7 +157,7 @@ export default {
 	}
 }
 
-.carousel-dots {
+.mc-carousel-dots {
 	position: relative;
 	bottom: 10px;
 	box-sizing: border-box;
