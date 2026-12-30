@@ -11,6 +11,7 @@ import tipEditorModal from '@/components/Apps/TipEditorModal.vue'
 import commonI18n, { ice_i18n } from '@/mixins/base/common-i18n'
 import { updateLines } from '@/store/imageUpdates'
 import { updateTracker } from '@/store/updateEvents'
+import { appVersion } from '@/utils/appVersion'
 
 export default {
   name: 'AppCard',
@@ -44,6 +45,9 @@ export default {
   },
 
   computed: {
+    version() {
+      return appVersion(this.item)
+    },
     // Image update info for this app (undefined when none/unsupported).
     imageUpdate() {
       return this.isV2App ? this.$store.getters['imageUpdates/forApp'](this.item.name) : undefined
@@ -875,6 +879,9 @@ export default {
               {{ i18n(item.title) }}
             </a>
           </p>
+          <p v-if="version" class="one-line is-size-7 app-version">
+            {{ version }}
+          </p>
         </div>
       </b-tooltip>
       <!-- Card Content End -->
@@ -883,6 +890,10 @@ export default {
 </template>
 
 <style lang="scss">
+.app-version {
+  opacity: 0.6;
+}
+
 .pb-3px {
   padding-bottom: 3px;
 }
