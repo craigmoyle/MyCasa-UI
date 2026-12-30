@@ -20,7 +20,7 @@ importers:
         version: 0.4.10-alpha2
       '@kangc/v-md-editor':
         specifier: ^1.7.11
-        version: 1.7.12(vue-template-compiler@2.7.16)(vue@2.7.16)
+        version: 1.7.12(vue-template-compiler@2.7.16)(vue@3.0.0)
       '@mdi/font':
         specifier: ^6.9.96
         version: 6.9.96
@@ -41,22 +41,22 @@ importers:
         version: 2.27.3
       '@tiptap/vue-2':
         specifier: ^2.27.3
-        version: 2.27.3(@tiptap/core@2.27.3(@tiptap/pm@2.27.3))(@tiptap/pm@2.27.3)(vue@2.7.16)
+        version: 2.27.3(@tiptap/core@2.27.3(@tiptap/pm@2.27.3))(@tiptap/pm@2.27.3)(vue@3.0.0)
       '@vue-office/docx':
         specifier: ^1.6.0
-        version: 1.6.2(vue-demi@0.14.6(vue@2.7.16))(vue@2.7.16)
+        version: 1.6.2(vue-demi@0.14.6(vue@3.0.0))(vue@3.0.0)
       '@vue-office/excel':
         specifier: ^1.6.0
-        version: 1.7.11(vue-demi@0.14.6(vue@2.7.16))(vue@2.7.16)
+        version: 1.7.11(vue-demi@0.14.6(vue@3.0.0))(vue@3.0.0)
       '@vue-office/pdf':
         specifier: ^1.6.0
-        version: 1.6.5(vue-demi@0.14.6(vue@2.7.16))(vue@2.7.16)
+        version: 1.6.5(vue-demi@0.14.6(vue@3.0.0))(vue@3.0.0)
       '@vueuse/components':
         specifier: ^10.2.1
-        version: 10.11.1(vue@2.7.16)
+        version: 10.11.1(vue@3.0.0)
       '@vueuse/core':
         specifier: ^10.2.1
-        version: 10.11.1(vue@2.7.16)
+        version: 10.11.1(vue@3.0.0)
       artplayer:
         specifier: ^4.6.2
         version: 4.6.2
@@ -68,7 +68,7 @@ importers:
         version: 1.3.0
       buefy:
         specifier: ^0.9.29
-        version: 0.9.29(vue@2.7.16)
+        version: 0.9.29(vue@3.0.0)
       bulma:
         specifier: 0.9.4
         version: 0.9.4
@@ -164,31 +164,31 @@ importers:
         version: 0.0.6
       v-viewer:
         specifier: ^1.7.1
-        version: 1.7.4(viewerjs@1.11.7)(vue@2.7.16)
+        version: 1.7.4(viewerjs@1.11.7)(vue@3.0.0)
       validator:
         specifier: ^13.15.22
         version: 13.15.35
       vee-validate:
         specifier: ^3.4.15
-        version: 3.4.15(vue@2.7.16)
+        version: 3.4.15(vue@3.0.0)
       viewerjs:
         specifier: ^1.11.7
         version: 1.11.7
       vue:
-        specifier: 2.7.16
-        version: 2.7.16
+        specifier: 3.0.0
+        version: 3.0.0
       vue-advanced-cropper:
         specifier: 1.11.6
-        version: 1.11.6(vue@2.7.16)
+        version: 1.11.6(vue@3.0.0)
       vue-apexcharts:
         specifier: ^1.7.0
-        version: 1.7.0(apexcharts@4.1.0)(vue@2.7.16)
+        version: 1.7.0(apexcharts@4.1.0)(vue@3.0.0)
       vue-aplayer:
         specifier: ^1.6.1
-        version: 1.6.1(vue@2.7.16)
+        version: 1.6.1(vue@3.0.0)
       vue-awesome-swiper:
         specifier: ^4.1.1
-        version: 4.1.1(swiper@5.4.5)(vue@2.7.16)
+        version: 4.1.1(swiper@5.4.5)(vue@3.0.0)
       vue-breakpoint-mixin:
         specifier: ^1.5.0
         version: 1.5.0
@@ -200,31 +200,31 @@ importers:
         version: 1.4.4
       vue-demi:
         specifier: 0.14.6
-        version: 0.14.6(vue@2.7.16)
+        version: 0.14.6(vue@3.0.0)
       vue-dompurify-html:
         specifier: 2.6.0
-        version: 2.6.0(vue@2.7.16)
+        version: 2.6.0(vue@3.0.0)
       vue-ellipse-progress:
         specifier: ^1.3.1
-        version: 1.3.1(vue@2.7.16)
+        version: 1.3.1(vue@3.0.0)
       vue-fullscreen:
         specifier: ^2.6.2
-        version: 2.6.3(vue@2.7.16)
+        version: 2.6.3(vue@3.0.0)
       vue-i18n:
         specifier: 8.28.2
-        version: 8.28.2(vue@2.7.16)
+        version: 8.28.2(vue@3.0.0)
       vue-popperjs:
         specifier: ^2.3.0
         version: 2.3.0
       vue-router:
         specifier: ^3.6.5
-        version: 3.6.5(vue@2.7.16)
+        version: 3.6.5(vue@3.0.0)
       vue-slider-component:
         specifier: ^3.2.24
-        version: 3.2.24(vue@2.7.16)
+        version: 3.2.24(vue@3.0.0)
       vue-smooth-reflow:
         specifier: ^0.1.12
-        version: 0.1.12(vue@2.7.16)
+        version: 0.1.12(vue@3.0.0)
       vue-socket.io-extended:
         specifier: ^4.2.0
         version: 4.2.0
@@ -236,7 +236,7 @@ importers:
         version: 2.24.3
       vuex:
         specifier: ^3.6.2
-        version: 3.6.2(vue@2.7.16)
+        version: 3.6.2(vue@3.0.0)
       xterm:
         specifier: ^4.19.0
         version: 4.19.0
@@ -267,19 +267,19 @@ importers:
         version: 4.3.0(@vue/compiler-sfc@3.5.13)(prettier@3.4.1)
       '@vue/cli-plugin-babel':
         specifier: 5.0.8
-        version: 5.0.8(@vue/cli-service@5.0.8(@vue/compiler-sfc@3.5.13)(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(sass-loader@10.4.1(sass@1.44.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(underscore@1.13.7)(vue-template-compiler@2.7.16)(vue@2.7.16)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))(webpack-sources@3.2.3))(core-js@3.39.0)(vue@2.7.16)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))
+        version: 5.0.8(@vue/cli-service@5.0.8(@vue/compiler-sfc@3.5.13)(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(sass-loader@10.4.1(sass@1.44.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(underscore@1.13.7)(vue-template-compiler@2.7.16)(vue@3.0.0)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))(webpack-sources@3.2.3))(core-js@3.39.0)(vue@3.0.0)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))
       '@vue/cli-plugin-eslint':
         specifier: 5.0.8
-        version: 5.0.8(@vue/cli-service@5.0.8(@vue/compiler-sfc@3.5.13)(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(sass-loader@10.4.1(sass@1.44.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(underscore@1.13.7)(vue-template-compiler@2.7.16)(vue@2.7.16)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))(webpack-sources@3.2.3))(eslint@8.57.1)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))
+        version: 5.0.8(@vue/cli-service@5.0.8(@vue/compiler-sfc@3.5.13)(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(sass-loader@10.4.1(sass@1.44.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(underscore@1.13.7)(vue-template-compiler@2.7.16)(vue@3.0.0)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))(webpack-sources@3.2.3))(eslint@8.57.1)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))
       '@vue/cli-plugin-router':
         specifier: 5.0.8
-        version: 5.0.8(@vue/cli-service@5.0.8(@vue/compiler-sfc@3.5.13)(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(sass-loader@10.4.1(sass@1.44.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(underscore@1.13.7)(vue-template-compiler@2.7.16)(vue@2.7.16)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))(webpack-sources@3.2.3))
+        version: 5.0.8(@vue/cli-service@5.0.8(@vue/compiler-sfc@3.5.13)(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(sass-loader@10.4.1(sass@1.44.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(underscore@1.13.7)(vue-template-compiler@2.7.16)(vue@3.0.0)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))(webpack-sources@3.2.3))
       '@vue/cli-plugin-vuex':
         specifier: 5.0.8
-        version: 5.0.8(@vue/cli-service@5.0.8(@vue/compiler-sfc@3.5.13)(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(sass-loader@10.4.1(sass@1.44.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(underscore@1.13.7)(vue-template-compiler@2.7.16)(vue@2.7.16)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))(webpack-sources@3.2.3))
+        version: 5.0.8(@vue/cli-service@5.0.8(@vue/compiler-sfc@3.5.13)(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(sass-loader@10.4.1(sass@1.44.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(underscore@1.13.7)(vue-template-compiler@2.7.16)(vue@3.0.0)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))(webpack-sources@3.2.3))
       '@vue/cli-service':
         specifier: 5.0.8
-        version: 5.0.8(@vue/compiler-sfc@3.5.13)(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(sass-loader@10.4.1(sass@1.44.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(underscore@1.13.7)(vue-template-compiler@2.7.16)(vue@2.7.16)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))(webpack-sources@3.2.3)
+        version: 5.0.8(@vue/compiler-sfc@3.5.13)(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(sass-loader@10.4.1(sass@1.44.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(underscore@1.13.7)(vue-template-compiler@2.7.16)(vue@3.0.0)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))(webpack-sources@3.2.3)
       babel-eslint:
         specifier: ^10.1.0
         version: 10.1.0(eslint@8.57.1)
@@ -2379,8 +2379,14 @@ packages:
   '@vue/cli-shared-utils@5.0.8':
     resolution: {integrity: sha512-uK2YB7bBVuQhjOJF+O52P9yFMXeJVj7ozqJkwYE9PlMHL1LMHjtCYm4cSdOebuPzyP+/9p0BimM/OqxsevIopQ==}
 
+  '@vue/compiler-core@3.0.0':
+    resolution: {integrity: sha512-XqPC7vdv4rFE77S71oCHmT1K4Ks3WE2Gi6Lr4B5wn0Idmp+NyQQBUHsCNieMDRiEpgtJrw+yOHslrsV0AfAsfQ==}
+
   '@vue/compiler-core@3.5.13':
     resolution: {integrity: sha512-oOdAkwqUfW1WqpwSYJce06wvt6HljgY3fGeM9NcVA1HaYOij3mZG9Rkysn0OHuyUAGMbEbARIpsG+LPVlBJ5/Q==}
+
+  '@vue/compiler-dom@3.0.0':
+    resolution: {integrity: sha512-ukDEGOP8P7lCPyStuM3F2iD5w2QPgUu2xwCW2XNeqPjFKIlR2xMsWjy4raI/cLjN6W16GtlMFaZdK8tLj5PRog==}
 
   '@vue/compiler-dom@3.5.13':
     resolution: {integrity: sha512-ZOJ46sMOKUjO3e94wPdCzQ6P1Lx/vhp2RSvfaab88Ajexs0AHeV0uasYhi99WPaogmBlRHNRuly8xV75cNTMDA==}
@@ -2396,6 +2402,18 @@ packages:
 
   '@vue/component-compiler-utils@3.3.0':
     resolution: {integrity: sha512-97sfH2mYNU+2PzGrmK2haqffDpVASuib9/w2/noxiFi31Z54hW+q3izKQXXQZSNhtiUpAI36uSuYepeBe4wpHQ==}
+
+  '@vue/reactivity@3.0.0':
+    resolution: {integrity: sha512-mEGkztGQrAPZRhV7C6PorrpT3+NtuA4dY2QjMzzrW31noKhssWTajRZTwpLF39NBRrF5UU6cp9+1I0FfavMgEQ==}
+
+  '@vue/runtime-core@3.0.0':
+    resolution: {integrity: sha512-3ABMLeA0ZbeVNLbGGLXr+pNUwqXILOqz8WCVGfDWwQb+jW114Cm8djOHVVDoqdvRETQvDf8yHSUmpKHZpQuTkA==}
+
+  '@vue/runtime-dom@3.0.0':
+    resolution: {integrity: sha512-f312n5w9gK6mVvkDSj6/Xnot1XjlKXzFBYybmoy6ahAVC8ExbQ+LOWti1IZM/adU8VMNdKaw7Q53Hxz3y5jX8g==}
+
+  '@vue/shared@3.0.0':
+    resolution: {integrity: sha512-4XWL/avABGxU2E2ZF1eZq3Tj7fvksCMssDZUHOykBIMmh5d+KcAnQMC5XHMhtnA0NAvktYsA2YpdsVwVmhWzvA==}
 
   '@vue/shared@3.5.13':
     resolution: {integrity: sha512-/hnE/qP5ZoGpol0a5mDi45bOd7t3tjYJBjsgCsivow7D48cJeV5l05RD82lPqi7gRiphZM37rnhW1l6ZoCNNnQ==}
@@ -3610,6 +3628,9 @@ packages:
   cssstyle@2.3.0:
     resolution: {integrity: sha512-AZL67abkUzIuvcHqk7c09cezpGNcxUxU4Ioi/05xHk4DQeTkWmGYftIE6ctU6AEt+Gn4n1lDStOtj7FKycP71A==}
     engines: {node: '>=8'}
+
+  csstype@2.6.21:
+    resolution: {integrity: sha512-Z1PhmomIfypOpoMjRQB70jfvy/wxT50qW08YXO5lMIJkrdq4yOTR+AW7FqutScmB9NkLwxo+jU+kZLbofZZq/w==}
 
   csstype@3.1.3:
     resolution: {integrity: sha512-M1uQkMl8rQK/szD0LNhtqxIPLpimGm8sOBwU7lLnCpSbTyY3yeU1Vc7l4KT5zT4s/yOxHH5O7tIuuLOCnLADRw==}
@@ -8289,6 +8310,9 @@ packages:
     resolution: {integrity: sha512-4gCtFXaAA3zYZdTp5s4Hl2sozuySsgz4jy1EnpBHNfpMa9dK1ZCG7viqBPCwXtmgc8nHqUsAu3G4gtmXkkY3Sw==}
     deprecated: Vue 2 has reached EOL and is no longer actively maintained. See https://v2.vuejs.org/eol/ for more details.
 
+  vue@3.0.0:
+    resolution: {integrity: sha512-ZMrAARZ32sGIaYKr7Fk2GZEBh/VhulSrGxcGBiAvbN4fhjl3tuJyNFbbbLFqGjndbLoBW66I2ECq8ICdvkKdJw==}
+
   vuedraggable@2.24.3:
     resolution: {integrity: sha512-6/HDXi92GzB+Hcs9fC6PAAozK1RLt1ewPTLjK0anTYguXLAeySDmcnqE8IC0xa7shvSzRjQXq3/+dsZ7ETGF3g==}
 
@@ -9902,7 +9926,7 @@ snapshots:
       '@jsonjoy.com/codegen': 17.67.0(tslib@2.9.1)
       tslib: 2.9.1
 
-  '@kangc/v-md-editor@1.7.12(vue-template-compiler@2.7.16)(vue@2.7.16)':
+  '@kangc/v-md-editor@1.7.12(vue-template-compiler@2.7.16)(vue@3.0.0)':
     dependencies:
       '@vuepress/markdown': 1.9.10
       '@vuepress/shared-utils': 1.9.10
@@ -9918,7 +9942,7 @@ snapshots:
       mermaid: 8.14.0
       prismjs: 1.29.0
       resize-observer-polyfill: 1.5.1
-      vue: 2.7.16
+      vue: 3.0.0
       vue-template-compiler: 2.7.16
       xss: 1.0.15
     transitivePeerDependencies:
@@ -10353,14 +10377,14 @@ snapshots:
       '@tiptap/extension-text-style': 2.27.3(@tiptap/core@2.27.3(@tiptap/pm@2.27.3))
       '@tiptap/pm': 2.27.3
 
-  '@tiptap/vue-2@2.27.3(@tiptap/core@2.27.3(@tiptap/pm@2.27.3))(@tiptap/pm@2.27.3)(vue@2.7.16)':
+  '@tiptap/vue-2@2.27.3(@tiptap/core@2.27.3(@tiptap/pm@2.27.3))(@tiptap/pm@2.27.3)(vue@3.0.0)':
     dependencies:
       '@tiptap/core': 2.27.3(@tiptap/pm@2.27.3)
       '@tiptap/extension-bubble-menu': 2.27.3(@tiptap/core@2.27.3(@tiptap/pm@2.27.3))(@tiptap/pm@2.27.3)
       '@tiptap/extension-floating-menu': 2.27.3(@tiptap/core@2.27.3(@tiptap/pm@2.27.3))(@tiptap/pm@2.27.3)
       '@tiptap/pm': 2.27.3
-      vue: 2.7.16
-      vue-ts-types: 1.6.2(vue@2.7.16)
+      vue: 3.0.0
+      vue-ts-types: 1.6.2(vue@3.0.0)
 
   '@tokenizer/token@0.3.0': {}
 
@@ -10730,20 +10754,20 @@ snapshots:
       convert-source-map: 2.0.0
       tinyrainbow: 3.2.1
 
-  '@vue-office/docx@1.6.2(vue-demi@0.14.6(vue@2.7.16))(vue@2.7.16)':
+  '@vue-office/docx@1.6.2(vue-demi@0.14.6(vue@3.0.0))(vue@3.0.0)':
     dependencies:
-      vue: 2.7.16
-      vue-demi: 0.14.6(vue@2.7.16)
+      vue: 3.0.0
+      vue-demi: 0.14.6(vue@3.0.0)
 
-  '@vue-office/excel@1.7.11(vue-demi@0.14.6(vue@2.7.16))(vue@2.7.16)':
+  '@vue-office/excel@1.7.11(vue-demi@0.14.6(vue@3.0.0))(vue@3.0.0)':
     dependencies:
-      vue: 2.7.16
-      vue-demi: 0.14.6(vue@2.7.16)
+      vue: 3.0.0
+      vue-demi: 0.14.6(vue@3.0.0)
 
-  '@vue-office/pdf@1.6.5(vue-demi@0.14.6(vue@2.7.16))(vue@2.7.16)':
+  '@vue-office/pdf@1.6.5(vue-demi@0.14.6(vue@3.0.0))(vue@3.0.0)':
     dependencies:
-      vue: 2.7.16
-      vue-demi: 0.14.6(vue@2.7.16)
+      vue: 3.0.0
+      vue-demi: 0.14.6(vue@3.0.0)
 
   '@vue/babel-helper-vue-jsx-merge-props@1.4.0': {}
 
@@ -10789,7 +10813,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@vue/babel-preset-app@5.0.8(@babel/core@7.29.6)(core-js@3.39.0)(vue@2.7.16)':
+  '@vue/babel-preset-app@5.0.8(@babel/core@7.29.6)(core-js@3.39.0)(vue@3.0.0)':
     dependencies:
       '@babel/core': 7.29.6
       '@babel/helper-compilation-targets': 7.29.17
@@ -10802,17 +10826,17 @@ snapshots:
       '@babel/preset-env': 7.26.0(@babel/core@7.29.6)
       '@babel/runtime': 7.26.0
       '@vue/babel-plugin-jsx': 1.2.5(@babel/core@7.29.6)
-      '@vue/babel-preset-jsx': 1.4.0(@babel/core@7.29.6)(vue@2.7.16)
+      '@vue/babel-preset-jsx': 1.4.0(@babel/core@7.29.6)(vue@3.0.0)
       babel-plugin-dynamic-import-node: 2.3.3
       core-js-compat: 3.39.0
       semver: 7.8.6
     optionalDependencies:
       core-js: 3.39.0
-      vue: 2.7.16
+      vue: 3.0.0
     transitivePeerDependencies:
       - supports-color
 
-  '@vue/babel-preset-jsx@1.4.0(@babel/core@7.29.6)(vue@2.7.16)':
+  '@vue/babel-preset-jsx@1.4.0(@babel/core@7.29.6)(vue@3.0.0)':
     dependencies:
       '@babel/core': 7.29.6
       '@vue/babel-helper-vue-jsx-merge-props': 1.4.0
@@ -10824,7 +10848,7 @@ snapshots:
       '@vue/babel-sugar-v-model': 1.4.0(@babel/core@7.29.6)
       '@vue/babel-sugar-v-on': 1.4.0(@babel/core@7.29.6)
     optionalDependencies:
-      vue: 2.7.16
+      vue: 3.0.0
     transitivePeerDependencies:
       - supports-color
 
@@ -10871,11 +10895,11 @@ snapshots:
 
   '@vue/cli-overlay@5.0.8': {}
 
-  '@vue/cli-plugin-babel@5.0.8(@vue/cli-service@5.0.8(@vue/compiler-sfc@3.5.13)(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(sass-loader@10.4.1(sass@1.44.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(underscore@1.13.7)(vue-template-compiler@2.7.16)(vue@2.7.16)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))(webpack-sources@3.2.3))(core-js@3.39.0)(vue@2.7.16)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))':
+  '@vue/cli-plugin-babel@5.0.8(@vue/cli-service@5.0.8(@vue/compiler-sfc@3.5.13)(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(sass-loader@10.4.1(sass@1.44.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(underscore@1.13.7)(vue-template-compiler@2.7.16)(vue@3.0.0)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))(webpack-sources@3.2.3))(core-js@3.39.0)(vue@3.0.0)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))':
     dependencies:
       '@babel/core': 7.29.6
-      '@vue/babel-preset-app': 5.0.8(@babel/core@7.29.6)(core-js@3.39.0)(vue@2.7.16)
-      '@vue/cli-service': 5.0.8(@vue/compiler-sfc@3.5.13)(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(sass-loader@10.4.1(sass@1.44.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(underscore@1.13.7)(vue-template-compiler@2.7.16)(vue@2.7.16)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))(webpack-sources@3.2.3)
+      '@vue/babel-preset-app': 5.0.8(@babel/core@7.29.6)(core-js@3.39.0)(vue@3.0.0)
+      '@vue/cli-service': 5.0.8(@vue/compiler-sfc@3.5.13)(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(sass-loader@10.4.1(sass@1.44.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(underscore@1.13.7)(vue-template-compiler@2.7.16)(vue@3.0.0)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))(webpack-sources@3.2.3)
       '@vue/cli-shared-utils': 5.0.8
       babel-loader: 8.4.1(@babel/core@7.29.6)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1)))
       thread-loader: 3.0.4(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1)))
@@ -10890,9 +10914,9 @@ snapshots:
       - vue
       - webpack-cli
 
-  '@vue/cli-plugin-eslint@5.0.8(@vue/cli-service@5.0.8(@vue/compiler-sfc@3.5.13)(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(sass-loader@10.4.1(sass@1.44.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(underscore@1.13.7)(vue-template-compiler@2.7.16)(vue@2.7.16)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))(webpack-sources@3.2.3))(eslint@8.57.1)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))':
+  '@vue/cli-plugin-eslint@5.0.8(@vue/cli-service@5.0.8(@vue/compiler-sfc@3.5.13)(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(sass-loader@10.4.1(sass@1.44.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(underscore@1.13.7)(vue-template-compiler@2.7.16)(vue@3.0.0)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))(webpack-sources@3.2.3))(eslint@8.57.1)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))':
     dependencies:
-      '@vue/cli-service': 5.0.8(@vue/compiler-sfc@3.5.13)(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(sass-loader@10.4.1(sass@1.44.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(underscore@1.13.7)(vue-template-compiler@2.7.16)(vue@2.7.16)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))(webpack-sources@3.2.3)
+      '@vue/cli-service': 5.0.8(@vue/compiler-sfc@3.5.13)(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(sass-loader@10.4.1(sass@1.44.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(underscore@1.13.7)(vue-template-compiler@2.7.16)(vue@3.0.0)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))(webpack-sources@3.2.3)
       '@vue/cli-shared-utils': 5.0.8
       eslint: 8.57.1
       eslint-webpack-plugin: 3.2.0(eslint@8.57.1)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1)))
@@ -10906,26 +10930,26 @@ snapshots:
       - uglify-js
       - webpack-cli
 
-  '@vue/cli-plugin-router@5.0.8(@vue/cli-service@5.0.8(@vue/compiler-sfc@3.5.13)(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(sass-loader@10.4.1(sass@1.44.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(underscore@1.13.7)(vue-template-compiler@2.7.16)(vue@2.7.16)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))(webpack-sources@3.2.3))':
+  '@vue/cli-plugin-router@5.0.8(@vue/cli-service@5.0.8(@vue/compiler-sfc@3.5.13)(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(sass-loader@10.4.1(sass@1.44.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(underscore@1.13.7)(vue-template-compiler@2.7.16)(vue@3.0.0)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))(webpack-sources@3.2.3))':
     dependencies:
-      '@vue/cli-service': 5.0.8(@vue/compiler-sfc@3.5.13)(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(sass-loader@10.4.1(sass@1.44.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(underscore@1.13.7)(vue-template-compiler@2.7.16)(vue@2.7.16)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))(webpack-sources@3.2.3)
+      '@vue/cli-service': 5.0.8(@vue/compiler-sfc@3.5.13)(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(sass-loader@10.4.1(sass@1.44.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(underscore@1.13.7)(vue-template-compiler@2.7.16)(vue@3.0.0)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))(webpack-sources@3.2.3)
       '@vue/cli-shared-utils': 5.0.8
     transitivePeerDependencies:
       - encoding
 
-  '@vue/cli-plugin-vuex@5.0.8(@vue/cli-service@5.0.8(@vue/compiler-sfc@3.5.13)(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(sass-loader@10.4.1(sass@1.44.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(underscore@1.13.7)(vue-template-compiler@2.7.16)(vue@2.7.16)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))(webpack-sources@3.2.3))':
+  '@vue/cli-plugin-vuex@5.0.8(@vue/cli-service@5.0.8(@vue/compiler-sfc@3.5.13)(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(sass-loader@10.4.1(sass@1.44.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(underscore@1.13.7)(vue-template-compiler@2.7.16)(vue@3.0.0)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))(webpack-sources@3.2.3))':
     dependencies:
-      '@vue/cli-service': 5.0.8(@vue/compiler-sfc@3.5.13)(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(sass-loader@10.4.1(sass@1.44.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(underscore@1.13.7)(vue-template-compiler@2.7.16)(vue@2.7.16)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))(webpack-sources@3.2.3)
+      '@vue/cli-service': 5.0.8(@vue/compiler-sfc@3.5.13)(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(sass-loader@10.4.1(sass@1.44.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(underscore@1.13.7)(vue-template-compiler@2.7.16)(vue@3.0.0)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))(webpack-sources@3.2.3)
 
-  '@vue/cli-service@5.0.8(@vue/compiler-sfc@3.5.13)(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(sass-loader@10.4.1(sass@1.44.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(underscore@1.13.7)(vue-template-compiler@2.7.16)(vue@2.7.16)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))(webpack-sources@3.2.3)':
+  '@vue/cli-service@5.0.8(@vue/compiler-sfc@3.5.13)(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(sass-loader@10.4.1(sass@1.44.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(underscore@1.13.7)(vue-template-compiler@2.7.16)(vue@3.0.0)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))(webpack-sources@3.2.3)':
     dependencies:
       '@babel/helper-compilation-targets': 7.25.9
       '@soda/friendly-errors-webpack-plugin': 1.8.1(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1)))
       '@soda/get-current-script': 1.0.2
       '@types/minimist': 1.2.5
       '@vue/cli-overlay': 5.0.8
-      '@vue/cli-plugin-router': 5.0.8(@vue/cli-service@5.0.8(@vue/compiler-sfc@3.5.13)(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(sass-loader@10.4.1(sass@1.44.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(underscore@1.13.7)(vue-template-compiler@2.7.16)(vue@2.7.16)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))(webpack-sources@3.2.3))
-      '@vue/cli-plugin-vuex': 5.0.8(@vue/cli-service@5.0.8(@vue/compiler-sfc@3.5.13)(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(sass-loader@10.4.1(sass@1.44.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(underscore@1.13.7)(vue-template-compiler@2.7.16)(vue@2.7.16)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))(webpack-sources@3.2.3))
+      '@vue/cli-plugin-router': 5.0.8(@vue/cli-service@5.0.8(@vue/compiler-sfc@3.5.13)(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(sass-loader@10.4.1(sass@1.44.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(underscore@1.13.7)(vue-template-compiler@2.7.16)(vue@3.0.0)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))(webpack-sources@3.2.3))
+      '@vue/cli-plugin-vuex': 5.0.8(@vue/cli-service@5.0.8(@vue/compiler-sfc@3.5.13)(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(sass-loader@10.4.1(sass@1.44.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(underscore@1.13.7)(vue-template-compiler@2.7.16)(vue@3.0.0)(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))(webpack-sources@3.2.3))
       '@vue/cli-shared-utils': 5.0.8
       '@vue/component-compiler-utils': 3.3.0(ejs@3.1.10)(lodash@4.18.1)(underscore@1.13.7)
       '@vue/vue-loader-v15': vue-loader@15.11.1(@vue/compiler-sfc@3.5.13)(css-loader@6.11.0(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(underscore@1.13.7)(vue-template-compiler@2.7.16)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1)))
@@ -10965,7 +10989,7 @@ snapshots:
       ssri: 8.0.1
       terser-webpack-plugin: 5.3.10(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1)))
       thread-loader: 3.0.4(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1)))
-      vue-loader: 17.4.2(@vue/compiler-sfc@3.5.13)(vue@2.7.16)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1)))
+      vue-loader: 17.4.2(@vue/compiler-sfc@3.5.13)(vue@3.0.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1)))
       vue-style-loader: 4.1.3
       webpack: 5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))
       webpack-bundle-analyzer: 4.10.2
@@ -11065,6 +11089,14 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
+  '@vue/compiler-core@3.0.0':
+    dependencies:
+      '@babel/parser': 7.29.21
+      '@babel/types': 7.29.20
+      '@vue/shared': 3.0.0
+      estree-walker: 2.0.2
+      source-map: 0.6.1
+
   '@vue/compiler-core@3.5.13':
     dependencies:
       '@babel/parser': 7.29.21
@@ -11072,6 +11104,11 @@ snapshots:
       entities: 4.5.0
       estree-walker: 2.0.2
       source-map-js: 1.3.0
+
+  '@vue/compiler-dom@3.0.0':
+    dependencies:
+      '@vue/compiler-core': 3.0.0
+      '@vue/shared': 3.0.0
 
   '@vue/compiler-dom@3.5.13':
     dependencies:
@@ -11170,6 +11207,23 @@ snapshots:
       - walrus
       - whiskers
 
+  '@vue/reactivity@3.0.0':
+    dependencies:
+      '@vue/shared': 3.0.0
+
+  '@vue/runtime-core@3.0.0':
+    dependencies:
+      '@vue/reactivity': 3.0.0
+      '@vue/shared': 3.0.0
+
+  '@vue/runtime-dom@3.0.0':
+    dependencies:
+      '@vue/runtime-core': 3.0.0
+      '@vue/shared': 3.0.0
+      csstype: 2.6.21
+
+  '@vue/shared@3.0.0': {}
+
   '@vue/shared@3.5.13': {}
 
   '@vue/web-component-wrapper@1.3.0': {}
@@ -11200,30 +11254,30 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@vueuse/components@10.11.1(vue@2.7.16)':
+  '@vueuse/components@10.11.1(vue@3.0.0)':
     dependencies:
-      '@vueuse/core': 10.11.1(vue@2.7.16)
-      '@vueuse/shared': 10.11.1(vue@2.7.16)
-      vue-demi: 0.14.10(vue@2.7.16)
+      '@vueuse/core': 10.11.1(vue@3.0.0)
+      '@vueuse/shared': 10.11.1(vue@3.0.0)
+      vue-demi: 0.14.10(vue@3.0.0)
     transitivePeerDependencies:
       - '@vue/composition-api'
       - vue
 
-  '@vueuse/core@10.11.1(vue@2.7.16)':
+  '@vueuse/core@10.11.1(vue@3.0.0)':
     dependencies:
       '@types/web-bluetooth': 0.0.20
       '@vueuse/metadata': 10.11.1
-      '@vueuse/shared': 10.11.1(vue@2.7.16)
-      vue-demi: 0.14.10(vue@2.7.16)
+      '@vueuse/shared': 10.11.1(vue@3.0.0)
+      vue-demi: 0.14.10(vue@3.0.0)
     transitivePeerDependencies:
       - '@vue/composition-api'
       - vue
 
   '@vueuse/metadata@10.11.1': {}
 
-  '@vueuse/shared@10.11.1(vue@2.7.16)':
+  '@vueuse/shared@10.11.1(vue@3.0.0)':
     dependencies:
-      vue-demi: 0.14.10(vue@2.7.16)
+      vue-demi: 0.14.10(vue@3.0.0)
     transitivePeerDependencies:
       - '@vue/composition-api'
       - vue
@@ -11791,10 +11845,10 @@ snapshots:
       node-releases: 2.0.71
       update-browserslist-db: 1.4.1(browserslist@4.28.7)
 
-  buefy@0.9.29(vue@2.7.16):
+  buefy@0.9.29(vue@3.0.0):
     dependencies:
       bulma: 0.9.4
-      vue: 2.7.16
+      vue: 3.0.0
 
   buffer-from@1.1.2: {}
 
@@ -12409,6 +12463,8 @@ snapshots:
   cssstyle@2.3.0:
     dependencies:
       cssom: 0.3.8
+
+  csstype@2.6.21: {}
 
   csstype@3.1.3: {}
 
@@ -17229,11 +17285,11 @@ snapshots:
     dependencies:
       scrollmonitor: 1.2.11
 
-  v-viewer@1.7.4(viewerjs@1.11.7)(vue@2.7.16):
+  v-viewer@1.7.4(viewerjs@1.11.7)(vue@3.0.0):
     dependencies:
       lodash-es: 4.17.21
       viewerjs: 1.11.7
-      vue: 2.7.16
+      vue: 3.0.0
 
   validate-npm-package-license@3.0.4:
     dependencies:
@@ -17244,9 +17300,9 @@ snapshots:
 
   vary@1.1.2: {}
 
-  vee-validate@3.4.15(vue@2.7.16):
+  vee-validate@3.4.15(vue@3.0.0):
     dependencies:
-      vue: 2.7.16
+      vue: 3.0.0
 
   viewerjs@1.11.7: {}
 
@@ -17296,32 +17352,32 @@ snapshots:
 
   vm-browserify@1.1.2: {}
 
-  vue-advanced-cropper@1.11.6(vue@2.7.16):
+  vue-advanced-cropper@1.11.6(vue@3.0.0):
     dependencies:
       classnames: 2.5.1
       debounce: 1.2.1
       easy-bem: 1.1.1
-      vue: 2.7.16
+      vue: 3.0.0
 
-  vue-apexcharts@1.7.0(apexcharts@4.1.0)(vue@2.7.16):
+  vue-apexcharts@1.7.0(apexcharts@4.1.0)(vue@3.0.0):
     dependencies:
       apexcharts: 4.1.0
-      vue: 2.7.16
+      vue: 3.0.0
 
-  vue-aplayer@1.6.1(vue@2.7.16):
+  vue-aplayer@1.6.1(vue@3.0.0):
     dependencies:
-      vue: 2.7.16
+      vue: 3.0.0
 
-  vue-awesome-swiper@4.1.1(swiper@5.4.5)(vue@2.7.16):
+  vue-awesome-swiper@4.1.1(swiper@5.4.5)(vue@3.0.0):
     dependencies:
       swiper: 5.4.5
-      vue: 2.7.16
+      vue: 3.0.0
 
   vue-breakpoint-mixin@1.5.0: {}
 
-  vue-class-component@7.2.6(vue@2.7.16):
+  vue-class-component@7.2.6(vue@3.0.0):
     dependencies:
-      vue: 2.7.16
+      vue: 3.0.0
 
   vue-codemirror@4.0.6:
     dependencies:
@@ -17333,28 +17389,28 @@ snapshots:
       perfect-scrollbar: 1.5.6
       vue: 2.7.16
 
-  vue-demi@0.14.10(vue@2.7.16):
+  vue-demi@0.14.10(vue@3.0.0):
     dependencies:
-      vue: 2.7.16
+      vue: 3.0.0
 
-  vue-demi@0.14.6(vue@2.7.16):
+  vue-demi@0.14.6(vue@3.0.0):
     dependencies:
-      vue: 2.7.16
+      vue: 3.0.0
 
-  vue-dompurify-html@2.6.0(vue@2.7.16):
+  vue-dompurify-html@2.6.0(vue@3.0.0):
     dependencies:
       dompurify: 3.5.2
       jest-environment-jsdom: 28.1.3
-      vue: 2.7.16
+      vue: 3.0.0
     transitivePeerDependencies:
       - bufferutil
       - canvas
       - supports-color
       - utf-8-validate
 
-  vue-ellipse-progress@1.3.1(vue@2.7.16):
+  vue-ellipse-progress@1.3.1(vue@3.0.0):
     dependencies:
-      vue: 2.7.16
+      vue: 3.0.0
 
   vue-eslint-parser@8.3.0(eslint@8.57.1):
     dependencies:
@@ -17382,16 +17438,16 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  vue-fullscreen@2.6.3(vue@2.7.16):
+  vue-fullscreen@2.6.3(vue@3.0.0):
     dependencies:
       screenfull: 5.2.0
-      vue: 2.7.16
+      vue: 3.0.0
 
   vue-hot-reload-api@2.3.4: {}
 
-  vue-i18n@8.28.2(vue@2.7.16):
+  vue-i18n@8.28.2(vue@3.0.0):
     dependencies:
-      vue: 2.7.16
+      vue: 3.0.0
 
   vue-loader@15.11.1(@vue/compiler-sfc@3.5.13)(css-loader@6.11.0(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))))(ejs@3.1.10)(lodash@4.18.1)(prettier@3.4.1)(underscore@1.13.7)(vue-template-compiler@2.7.16)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))):
     dependencies:
@@ -17461,7 +17517,7 @@ snapshots:
       - walrus
       - whiskers
 
-  vue-loader@17.4.2(@vue/compiler-sfc@3.5.13)(vue@2.7.16)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))):
+  vue-loader@17.4.2(@vue/compiler-sfc@3.5.13)(vue@3.0.0)(webpack@5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))):
     dependencies:
       chalk: 4.1.2
       hash-sum: 2.0.0
@@ -17469,32 +17525,32 @@ snapshots:
       webpack: 5.96.1(webpack-cli@5.1.4(webpack-dev-server@5.2.6)(webpack@5.96.1))
     optionalDependencies:
       '@vue/compiler-sfc': 3.5.13
-      vue: 2.7.16
+      vue: 3.0.0
 
   vue-popperjs@2.3.0:
     dependencies:
       opencollective-postinstall: 2.0.3
       popper.js: 1.16.1
 
-  vue-property-decorator@8.5.1(vue@2.7.16):
+  vue-property-decorator@8.5.1(vue@3.0.0):
     dependencies:
-      vue: 2.7.16
-      vue-class-component: 7.2.6(vue@2.7.16)
+      vue: 3.0.0
+      vue-class-component: 7.2.6(vue@3.0.0)
 
-  vue-router@3.6.5(vue@2.7.16):
+  vue-router@3.6.5(vue@3.0.0):
     dependencies:
-      vue: 2.7.16
+      vue: 3.0.0
 
-  vue-slider-component@3.2.24(vue@2.7.16):
+  vue-slider-component@3.2.24(vue@3.0.0):
     dependencies:
       core-js: 3.39.0
-      vue-property-decorator: 8.5.1(vue@2.7.16)
+      vue-property-decorator: 8.5.1(vue@3.0.0)
     transitivePeerDependencies:
       - vue
 
-  vue-smooth-reflow@0.1.12(vue@2.7.16):
+  vue-smooth-reflow@0.1.12(vue@3.0.0):
     dependencies:
-      vue: 2.7.16
+      vue: 3.0.0
 
   vue-socket.io-extended@4.2.0:
     dependencies:
@@ -17512,9 +17568,9 @@ snapshots:
 
   vue-template-es2015-compiler@1.9.1: {}
 
-  vue-ts-types@1.6.2(vue@2.7.16):
+  vue-ts-types@1.6.2(vue@3.0.0):
     dependencies:
-      vue: 2.7.16
+      vue: 3.0.0
 
   vue2-touch-events@3.2.3: {}
 
@@ -17523,13 +17579,19 @@ snapshots:
       '@vue/compiler-sfc': 2.7.16
       csstype: 3.1.3
 
+  vue@3.0.0:
+    dependencies:
+      '@vue/compiler-dom': 3.0.0
+      '@vue/runtime-dom': 3.0.0
+      '@vue/shared': 3.0.0
+
   vuedraggable@2.24.3:
     dependencies:
       sortablejs: 1.10.2
 
-  vuex@3.6.2(vue@2.7.16):
+  vuex@3.6.2(vue@3.0.0):
     dependencies:
-      vue: 2.7.16
+      vue: 3.0.0
 
   w3c-hr-time@1.0.2:
     dependencies:
