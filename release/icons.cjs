@@ -1,6 +1,6 @@
 // Regenerates every size of the product icon from src/assets/img/logo/mycasa-glyph.svg.
 // Run from the repo root; the renderer is installed in the container only:
-//   docker run --rm -v "$PWD":/app -w /app node:20 sh -c \
+//   docker run --rm -v "$PWD":/app -w /app node:24 sh -c \
 //     'npm i --silent --prefix /tmp/r @resvg/resvg-js@2.6.2 && NODE_PATH=/tmp/r/node_modules node release/icons.cjs'
 const assert = require('node:assert')
 const { readFileSync, writeFileSync } = require('node:fs')
