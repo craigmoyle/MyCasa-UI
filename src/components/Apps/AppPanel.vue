@@ -7,7 +7,7 @@ import uniq from 'lodash/uniq'
 import isNull from 'lodash/isNull'
 import orderBy from 'lodash/orderBy'
 import debounce from 'lodash/debounce'
-import FileSaver from 'file-saver'
+import { saveFile } from '@/utils/saveFile'
 import Carousel from '@/components/basicComponents/Carousel.vue'
 import { ValidationObserver, ValidationProvider } from 'vee-validate'
 import { parse } from 'yaml'
@@ -884,7 +884,7 @@ export default {
         title = this.currentInstallId
       }
       const blob = new Blob([this.dockerComposeCommands], { type: '' })
-      FileSaver.saveAs(blob, `${title}.yaml`)
+      saveFile(blob, `${title}.yaml`)
     },
 
     /**

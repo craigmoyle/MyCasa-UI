@@ -1,6 +1,5 @@
 <template>
-	<fullscreen :class="[{ 'mt-4': !fullscreen }, isVaild ? 'fdark-bg' : 'flight-bg']" :fullscreen.sync="fullscreen"
-		:page-only="true" :teleport="true" class="fullScreen  pl-2 pt-2 pb-2" @change="onWindowResize">
+	<div :class="[{ 'mt-4': !fullscreen }, isVaild ? 'fdark-bg' : 'flight-bg', { 'is-page-fullscreen': fullscreen }]" class="fullScreen  pl-2 pt-2 pb-2" v-page-fullscreen="fullscreen">
 		<a v-if="isVaild" class="fullscreen-button" @click="toggleFullScreen">
 			<b-icon :icon="buttonIcon"></b-icon>
 		</a>
@@ -38,7 +37,7 @@
 
 			<div v-else id="xterm" :class="[fullscreen ? 'fullheight' : 'sheight']" class="xterm"></div>
 		</div>
-	</fullscreen>
+	</div>
 </template>
 
 <script>
@@ -100,6 +99,12 @@ export default {
 		window.removeEventListener('resize', this.onWindowResize)
 	},
 
+	watch: {
+		// refit the terminal to its new size
+		fullscreen() {
+			this.$nextTick(this.onWindowResize)
+		},
+	},
 	methods: {
 		async checkLogin() {
 			this.$messageBus('terminallogs_connect')

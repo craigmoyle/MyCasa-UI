@@ -1,7 +1,7 @@
 <script>
 import isNull from 'lodash/isNull'
 import YAML from 'yaml'
-import FileSaver from 'file-saver'
+import { saveFile } from '@/utils/saveFile'
 import events from '@/events/events'
 import cTooltip from '@/components/basicComponents/tooltip/tooltip.vue'
 import business_ShowNewAppTag from '@/mixins/app/Business_ShowNewAppTag'
@@ -493,7 +493,7 @@ export default {
     exportYAML(item) {
       this.$api.container.exportAsCompose(item.name).then((res) => {
         const blob = new Blob([res.data], { type: '' })
-        FileSaver.saveAs(blob, `${item.image}.yaml`)
+        saveFile(blob, `${item.image}.yaml`)
       }).catch((err) => {
         this.$buefy.toast.open({
           message: err.response.data.message,

@@ -91,6 +91,16 @@
     margin-left: 0.5em;
 }
 
+.fullScreen.is-page-fullscreen {
+	position: fixed;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 1000;
+	overflow: auto;
+}
+
 .fullscreen-button {
     position: absolute;
     z-index: 100;
