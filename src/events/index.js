@@ -8,7 +8,7 @@
  */
 
 import {api}       from "@/service/service.js";
-import message_bus from "@/events/message_bus.js";
+import message_bus from "@/events/message_bus.mjs";
 
 export default function messageBus(name, params) {
 	if (!params) {

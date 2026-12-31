@@ -544,10 +544,10 @@ export default {
       <NoticeBlock :notice-data="noticeCard" :notice-type="key" @delete-notice="refreshNotice" />
     </div>
     <template #prev>
-      <img :src="require('@/assets/img/widgets/swiper-left.svg')" alt="">
+      <img :src="$asset('img/widgets/swiper-left.svg')" alt="">
     </template>
     <template #next>
-      <img :src="require('@/assets/img/widgets/swiper-right.svg')" alt="">
+      <img :src="$asset('img/widgets/swiper-right.svg')" alt="">
     </template>
   </Carousel>
 </template>

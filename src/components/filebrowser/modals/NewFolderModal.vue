@@ -13,7 +13,7 @@
 			<div class="node-card">
 				<div class="cover is-flex is-justify-content-center is-align-items-center">
 					<div class="folder-cover">
-						<img :src="require('@/assets/img/filebrowser/folder-default.svg')" alt="folder"
+						<img :src="$asset('img/filebrowser/folder-default.svg')" alt="folder"
 							class="folder-icon" />
 					</div>
 				</div>
@@ -52,7 +52,7 @@
 
 <script>
 import { mixin } from '@/mixins/mixin';
-import path from 'path'
+import { joinPath } from '@/utils/joinPath'
 
 export default {
 	mixins: [mixin],
@@ -87,7 +87,7 @@ export default {
 
 			// shortcut
 			// src/components/filebrowser/components/ActionButton.vue:121
-			let newPath = path.join(this.currentPath, this.folderName)
+			let newPath = joinPath(this.currentPath, this.folderName)
 
 			this.$api.folder.create(newPath).then(async (res) => {
 				if (res.data.success == 200) {

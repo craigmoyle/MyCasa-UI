@@ -13,7 +13,7 @@
 			<div class="node-card">
 				<div class="cover is-flex is-justify-content-center is-align-items-center">
 					<div class="folder-cover">
-						<img :src="require('@/assets/img/filebrowser/text-x-generic.svg')" alt="folder"
+						<img :src="$asset('img/filebrowser/text-x-generic.svg')" alt="folder"
 							class="folder-icon" />
 					</div>
 				</div>
@@ -38,7 +38,7 @@
 
 <script>
 import { mixin } from '@/mixins/mixin';
-import path from 'path'
+import { joinPath } from '@/utils/joinPath'
 
 export default {
 	mixins: [mixin],
@@ -60,7 +60,7 @@ export default {
 	methods: {
 
 		createFolder() {
-			let newPath = path.join(this.currentPath, this.fileName)
+			let newPath = joinPath(this.currentPath, this.fileName)
 			this.$api.file.create(newPath).then(res => {
 				if (res.data.success == 200) {
 					this.$emit("reload")

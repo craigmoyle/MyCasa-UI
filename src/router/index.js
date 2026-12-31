@@ -20,7 +20,7 @@ const routes = route
 
 const router = new VueRouter({
 	mode: 'hash',
-	base: process.env.BASE_URL,
+	base: import.meta.env.BASE_URL,
 	routes
 })
 

@@ -1,3 +1,4 @@
+import { WALLPAPERS } from '@/utils/wallpapers'
 const mutations = {
   // User and tokens
   SET_ACCESS_TOKEN(state, token) {
@@ -40,7 +41,7 @@ const mutations = {
 
   SET_DEFAULT_WALLPAPER(state) {
     state.wallpaperObject = {
-      path: require('@/assets/background/wallpaper01.jpg'),
+      path: WALLPAPERS[0],
       from: 'Built-in', // Built-in, Upload, Files
     }
   },
