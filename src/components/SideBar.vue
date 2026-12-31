@@ -3,9 +3,7 @@ import lowerFirst from 'lodash/lowerFirst'
 import camelCase from 'lodash/camelCase'
 import find from 'lodash/find'
 import isEqual from 'lodash/isEqual'
-import vueCustomScrollbar from 'vue-custom-scrollbar'
 import Settings from '@/components/widgets/Settings.vue'
-import 'vue-custom-scrollbar/dist/vueScrollbar.css'
 
 const widgetsComponents = require.context(
   '@/widgets',
@@ -19,18 +17,12 @@ export default {
   name: 'SideBar',
   components: {
     Settings,
-    VueCustomScrollbar: vueCustomScrollbar,
   },
   data() {
     return {
       isLoading: true,
       comps: [],
       apps: [],
-      scrollSettings: {
-        suppressScrollY: false,
-        suppressScrollX: true,
-        wheelPropagation: false,
-      },
       widgetsSettings: [],
     }
   },
@@ -167,11 +159,11 @@ export default {
 
 <template>
   <div v-if="!isLoading" ref="sidebar" :class="{ open: sidebarOpen }" class="side-bar contextmenu-canvas">
-    <VueCustomScrollbar :settings="scrollSettings" class="scroll-area contextmenu-canvas">
+    <div class="scroll-area contextmenu-canvas">
       <div v-for="(item, index) in activeApps" :key="`widgets_${index}`">
         <component :is="item.app" :class="{ 'last-block': index === activeApps.length - 1 }" />
       </div>
-    </VueCustomScrollbar>
+    </div>
     <Settings v-model="widgetsSettings" :class="{ 'mt-4': activeApps.length > 0 }" @change="handleChange" />
   </div>
 </template>
@@ -203,8 +195,12 @@ export default {
     padding: 0 16px 0 0;
     margin-right: -16px;
     max-height: calc(100% - 7.5rem);
-    overflow-x: inherit !important;
-    overflow-y: hidden !important;
+    overflow-y: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
 
     @include until(480px) {
         max-height: calc(100% - 4rem);
@@ -212,12 +208,6 @@ export default {
     }
 }
 
-.ps__thumb-x,
-.ps__thumb-y {
-    background-color: rgba(255, 255, 255, 0.4);
-    width: 8px;
-    right: 5px;
-}
 
 .ps:hover>.ps__rail-x,
 .ps:hover>.ps__rail-y,
@@ -239,15 +229,5 @@ export default {
     opacity: 0.6;
 }
 
-.ps__rail-x:hover>.ps__thumb-x,
-.ps__rail-x:focus>.ps__thumb-x,
-.ps__rail-x.ps--clicking .ps__thumb-x {
-    height: 8px;
-}
 
-.ps__rail-y:hover>.ps__thumb-y,
-.ps__rail-y:focus>.ps__thumb-y,
-.ps__rail-y.ps--clicking .ps__thumb-y {
-    width: 8px;
-}
 </style>

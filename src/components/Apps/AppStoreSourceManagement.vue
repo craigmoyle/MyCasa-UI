@@ -4,6 +4,7 @@ import { getCurrentInstance, onBeforeUnmount, onMounted, ref } from "vue";
 const emit = defineEmits(["refreshAppStore", "refreshSize", "close"]);
 const props = defineProps(['totalApps']);
 import { vOnClickOutside } from '@vueuse/components'
+import messageBusSocket from '@/service/messageBusSocket.js'
 /*
 const stateBox = {
 	init: "init",
@@ -31,8 +32,12 @@ const stateBox = {
 *
 * */
 const app = getCurrentInstance().proxy
-const subscribe = app.$socket.$subscribe
-const unsubscribe = app.$socket.$unsubscribe
+// Listeners added at runtime, removed again on unmount.
+const listeners = []
+const subscribe = (event, fn) => {
+	listeners.push([event, fn])
+	messageBusSocket.socket.on(event, fn)
+}
 const componentState = ref("init")
 const ignoreElRef = ref(null)
 const sourceDorpRef = ref(null)
@@ -151,8 +156,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
-	unsubscribe("app-store:register-end");
-	unsubscribe("app-store:register-error");
+	listeners.forEach(([event, fn]) => messageBusSocket.socket.off(event, fn))
 })
 </script>
 

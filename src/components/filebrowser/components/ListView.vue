@@ -91,7 +91,7 @@
 <script>
 import { mixin } from "@/mixins/mixin";
 import ListViewMixin from "@/mixins/ListViewMixin";
-import BreakpointMixin from "vue-breakpoint-mixin";
+import BreakpointMixin from "@/mixins/breakpoint";
 import ActionButton from "./ActionButton.vue";
 import ContextMenu from "./ContextMenu.vue";
 import ListIconContainer from "./ListIconContainer.vue";

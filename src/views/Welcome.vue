@@ -83,12 +83,10 @@ import messageBusSocket from '@/service/messageBusSocket.js'
 import {ValidationObserver, ValidationProvider} from "vee-validate";
 import "@/plugins/vee-validate";
 import LottieAnimation                          from "lottie-web-vue";
-import smoothReflow                             from 'vue-smooth-reflow'
 
 export default {
 
 	name: "welcome-page",
-	mixins: [smoothReflow],
 	data() {
 		return {
 			step: 1,
@@ -133,10 +131,6 @@ export default {
 	},
 
 	mounted() {
-		this.$smoothReflow({
-			el: '.login-panel',
-			property: ['height', 'width'],
-		})
 		this.isLoading = false;
 
 	},

@@ -9,7 +9,7 @@
 </template>
 
 <script>
-import dateFormat from "dateformat";
+import { formatTime } from "@/utils/formatTime";
 
 export default {
 	// eslint-disable-next-line vue/multi-word-component-names
@@ -40,7 +40,7 @@ export default {
 		updateClock() {
 			const today = new Date();
 
-			this.timeText = dateFormat(today, this.timeFormat);
+			this.timeText = formatTime(today, this.timeFormat !== "HH:MM");
 			this.dateText = today.toLocaleDateString(this.lang, {
 				weekday: "long",
 				year: "numeric",

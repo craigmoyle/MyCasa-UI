@@ -1,13 +1,12 @@
 <template>
-	<fullscreen :class="{ 'mt-4': !fullscreen }" :fullscreen.sync="fullscreen" :page-only="true" :teleport="true"
-		class="fullScreen  pl-2 pt-2 pb-2 fdark-bg" @change="onWindowResize">
+	<div :class="[{ 'mt-4': !fullscreen }, { 'is-page-fullscreen': fullscreen }]" class="fullScreen  pl-2 pt-2 pb-2 fdark-bg" v-page-fullscreen="fullscreen">
 		<a class="fullscreen-button" @click="toggleFullScreen">
 			<b-icon :icon="buttonIcon"></b-icon>
 		</a>
 		<div id="logs" :class="[fullscreen ? 'fullheight' : 'sheight']" class="logs scrollbars">
 			<div contenteditable v-dompurify-html="data" class="content"></div>
 		</div>
-	</fullscreen>
+	</div>
 </template>
 
 <script>

@@ -1,4 +1,3 @@
-import 'intersection-observer'
 import Vue from 'vue'
 import App from '@/App.vue'
 import router from '@/router'
@@ -7,17 +6,17 @@ import i18n from '@/plugins/i18n'
 import api from '@/service/api.js'
 import openAPI from '@/service/index.js'
 import Buefy from 'buefy'
-import VueFullscreen from 'vue-fullscreen'
-import Vue2TouchEvents from 'vue2-touch-events'
-import VueSocketIOExt from 'vue-socket.io-extended';
 import messageBus from '@/events/index.js'
 import messageBusSocket from '@/service/messageBusSocket.js'
-import VueDOMPurifyHTML from 'vue-dompurify-html'
+import { createSocketsMixin } from '@/plugins/sockets.js'
+import { createEmitter } from '@/utils/emitter.js'
+import sanitizedHtml from '@/directives/sanitizedHtml.js'
+import animate from '@/directives/animate.js'
+import pageFullscreen from '@/directives/pageFullscreen.js'
 
 
 // Import Styles
 import '@/assets/scss/app.scss'
-import VAnimateCss from 'v-animate-css';
 
 const isDev = process.env.NODE_ENV === 'dev';
 const protocol = document.location.protocol
@@ -31,21 +30,14 @@ const baseURL = isDev ? `${devIp}:${devPort}` : `${localhost}`
 const wsURL = `${wsProtocol}//${baseURL}`
 
 Vue.use(Buefy)
-Vue.use(VueFullscreen)
-Vue.use(VAnimateCss, { animateCSSPath: '/css/animate.min.css' });
-Vue.use(Vue2TouchEvents)
-Vue.use(VueSocketIOExt, messageBusSocket.socket);
+Vue.directive('animate-css', animate)
+Vue.directive('page-fullscreen', pageFullscreen)
+// Merge `sockets` from mixins and components the way methods merge.
+Vue.config.optionMergeStrategies.sockets = Vue.config.optionMergeStrategies.methods
+Vue.mixin(createSocketsMixin(messageBusSocket.socket))
 // Already logged in on page load: connect now (login/refresh connect later).
 messageBusSocket.connect();
-Vue.use(VueDOMPurifyHTML, {
-	default: {
-		ALLOWED_ATTR: ['target', 'href']
-	},
-	namedConfigurations: {
-		// App descriptions and tips: normal HTML (images, tables), links may open a new tab.
-		markdown: {ADD_ATTR: ['target']}
-	}
-});
+Vue.directive('dompurify-html', sanitizedHtml)
 
 Vue.config.productionTip = false
 Vue.prototype.$api = api;
@@ -57,7 +49,7 @@ Vue.prototype.$wsProtocol = wsProtocol;
 
 
 // Create an EventBus
-Vue.prototype.$EventBus = new Vue();
+Vue.prototype.$EventBus = createEmitter();
 Vue.prototype.$messageBus = messageBus;
 
 new Vue({

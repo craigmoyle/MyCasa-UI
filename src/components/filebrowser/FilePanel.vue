@@ -232,7 +232,7 @@ import dropRight from "lodash/dropRight";
 import isEqual from "lodash/isEqual";
 
 import { mixin } from "@/mixins/mixin";
-import VueBreakpointMixin from "vue-breakpoint-mixin";
+import VueBreakpointMixin from "@/mixins/breakpoint";
 import events from "@/events/events";
 
 import TreeList from "./sidebar/TreeList.vue";

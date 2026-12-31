@@ -75,11 +75,9 @@
 </template>
 
 <script>
-import smoothReflow from 'vue-smooth-reflow'
 import events from '@/events/events';
 
 export default {
-	mixins: [smoothReflow],
 	props: {
 		item: {
 			type: Object,
@@ -119,11 +117,6 @@ export default {
 	},
 	mounted() {
 		//Smooth
-		this.$smoothReflow({
-			el: '.modal-card',
-			property: ['height', 'width'],
-			transition: 'height .25s ease, width .75s ease-out'
-		})
 
 		this.$nextTick(() => {
 			this.$refs.inputs.focus()
