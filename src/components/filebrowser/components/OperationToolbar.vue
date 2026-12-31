@@ -44,11 +44,8 @@
 
 <script>
 export default {
+  emits: ['close', 'copy', 'download', 'move', 'remove', 'update:active'],
   name: "operation-toolbar",
-  model: {
-    prop: 'active',
-    event: 'update:active'
-  },
   props: {
     active: Boolean,
   },

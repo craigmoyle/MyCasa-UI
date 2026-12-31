@@ -52,11 +52,13 @@
 </template>
 
 <script>
+import { markRaw } from "vue";
 import { WALLPAPERS } from '@/utils/wallpapers'
 const wallpaperConfig = "wallpaper"
 import Uploader from 'simple-uploader.js'
 
 export default {
+	emits: ['close'],
 	data() {
 		return {
 			isLoading: false,
@@ -84,18 +86,18 @@ export default {
 	},
 	components: {},
 	created() {
-		this.uploader = new Uploader({
+		this.uploader = markRaw(new Uploader({
 			target: this.getTargetUrl(),
 			singleFile: true,
 			testChunks: false,
 			uploadMethod: "POST",
 			allowDuplicateUploads: true,
 			chunkSize: 1024 * 1024 * 1024 * 1024
-		});
+		}));
 
 	},
 	mounted() {
-		this.uploader.assignBrowse(document.getElementById('upload-wallpaper'), false, true, this.attributes)
+		this.uploader.assignBrowse(this.$el.querySelector('#upload-wallpaper'), false, true, this.attributes)
 		this.uploader.on('filesSubmitted', () => {
 			this.isUpLoading = true
 			this.$api.sys.getVersion().then(res => {

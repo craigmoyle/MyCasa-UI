@@ -1,4 +1,5 @@
 <script>
+import { h } from "vue";
 import { renderMarkdown } from '@/utils/markdown'
 import Carousel from '@/components/basicComponents/Carousel.vue'
 import YAML from 'yaml'
@@ -8,6 +9,7 @@ import commonI18n from '@/mixins/base/common-i18n'
 import app from '@/App.vue'
 
 export default {
+  emits: ['install', 'switchAppConfigContent'],
   name: 'AppDetailInfo',
   components: { Carousel },
   mixins: [business_ShowNewAppTag, business_OpenThirdApp, commonI18n],
@@ -67,13 +69,7 @@ export default {
       return tempO.font
     },
     zoomScreenshot(img) {
-      const customVNode = this.$createElement(
-        'div',
-        {
-          class: 'modal-content',
-        },
-        [this.$createElement('img', { attrs: { src: img } })],
-      )
+      const customVNode = h('div', { class: 'modal-content' }, [h('img', { src: img })])
 
       this.$buefy.modal.open({
         content: [customVNode],
@@ -147,7 +143,7 @@ export default {
                 <div
                   class="custom-install-button-content"
                   @click.self="
-                    $emit('install', appDetailData.id, appDetailData)
+                    $emit('install', appDetailData.id, appDetailData);
                     $messageBus('appstore_install', i18n(appDetailData.title))
                   "
                 >
@@ -245,7 +241,7 @@ export default {
                 class="border-8 is-clickable"
                 placeholder
                 ratio="16by9"
-                @click.native="zoomScreenshot(item)"
+                @click="zoomScreenshot(item)"
               />
             </div>
           </div>

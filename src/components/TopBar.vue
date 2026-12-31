@@ -147,7 +147,6 @@ export default {
     showPortPanel() {
       this.$refs.settingsDrop.toggle()
       this.$buefy.modal.open({
-        parent: this,
         component: PortPanel,
         hasModalCard: true,
         customClass: 'account-modal',
@@ -245,7 +244,6 @@ export default {
     showUpdateModal() {
       this.$messageBus('dashboardsetting_versionupdate', true.toString())
       this.$buefy.modal.open({
-        parent: this,
         component: UpdateModal,
         hasModalCard: true,
         trapFocus: true,
@@ -291,7 +289,6 @@ export default {
       this.$messageBus('terminallogs')
       this.$store.commit('SET_SIDEBAR_CLOSE')
       this.$buefy.modal.open({
-        parent: this,
         component: TerminalPanel,
         hasModalCard: true,
         customClass: 'terminal-modal',
@@ -380,7 +377,7 @@ export default {
             :label="$t('Account')"
             position="is-right"
             type="is-dark"
-            @click.native="$messageBus('account_setting')"
+            @click="$messageBus('account_setting')"
           >
             <p role="button">
               <b-icon class="picon" icon="account-outline" pack="casa" size="is-20" />
@@ -408,7 +405,7 @@ export default {
             :label="$t('Settings')"
             position="is-right"
             type="is-dark"
-            @click.native="$messageBus('dashboardsetting')"
+            @click="$messageBus('dashboardsetting')"
           >
             <p role="button">
               <b-icon
@@ -478,7 +475,7 @@ export default {
                   v-model="barData.existing_apps_switch"
                   class="is-flex-direction-row-reverse mr-0 _small"
                   type="is-dark"
-                  @input="saveData"
+                  @update:model-value="saveData"
                 />
               </b-field>
             </div>
@@ -512,7 +509,7 @@ export default {
                   v-model="autoUsbMount"
                   class="is-flex-direction-row-reverse mr-0 _small"
                   type="is-dark"
-                  @input="usbAutoMount"
+                  @update:model-value="usbAutoMount"
                 />
               </b-field>
             </div>

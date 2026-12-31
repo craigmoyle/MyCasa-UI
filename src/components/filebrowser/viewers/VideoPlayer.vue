@@ -33,6 +33,7 @@
 import { mixin, typeMap } from "@/mixins/mixin";
 
 export default {
+	emits: ['close'],
 	mixins: [mixin],
 	props: {
 		item: {

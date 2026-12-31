@@ -1,5 +1,5 @@
 import { fileURLToPath } from 'node:url'
-import vue from '@vitejs/plugin-vue2'
+import vue from '@vitejs/plugin-vue'
 import { defineConfig, loadEnv } from 'vite'
 
 const path = (p) => fileURLToPath(new URL(p, import.meta.url))

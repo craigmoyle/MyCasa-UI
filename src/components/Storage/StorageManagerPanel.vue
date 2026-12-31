@@ -7,7 +7,7 @@
 				<div class="is-flex-grow-1">
 					<h3 class="title is-header">{{ title }}</h3>
 				</div>
-				<b-icon class="close-button" icon="close-outline" pack="casa" @click.native="$emit('close');" />
+				<b-icon class="close-button" icon="close-outline" pack="casa" @click="$emit('close');" />
 			</header>
 
 			<!-- Modal-Card Body Start -->
@@ -43,17 +43,17 @@
 				<!-- Create Storage Start -->
 				<div v-if="creatIsShow" class="is-flex-grow-1 is-relative">
 					<ValidationObserver ref="ob1">
-						<ValidationProvider v-slot="{ errors, valid }" name="StorageName" rules="required">
+						<ValidationProvider :value="createStorageName" v-slot="{ errors, valid }" name="StorageName" rules="required">
 							<b-field :label="$t('Storage Name')" :message="$t(errors)"
 								:type="{ 'is-danger': errors[0], 'is-success': valid }">
 								<b-input v-model="createStorageName" ref="inputs"
-									@keyup.native="createStorageName = createStorageName.replace(/[^\w]/g, '')"
-									@paste.native="createStorageName = createStorageName.replace(/[^\w]/g, '')"></b-input>
+									@keyup="createStorageName = createStorageName.replace(/[^\w]/g, '')"
+									@paste="createStorageName = createStorageName.replace(/[^\w]/g, '')"></b-input>
 							</b-field>
 						</ValidationProvider>
 
 						<b-field :label="$t('Choose Drive')">
-							<b-select v-model="activeDisk" expanded @input="onDiskChoose">
+							<b-select v-model="activeDisk" expanded @update:model-value="onDiskChoose">
 								<option v-for="(option, index) in unDiskData" :key="option.path" :value="index">
 									{{ option.name }} ({{ option.model }} - {{ renderSize(option.size) }})
 								</option>
@@ -156,11 +156,12 @@
 </template>
 
 <script>
-import LottieAnimation from "lottie-web-vue";
+import { defineAsyncComponent } from "vue";
+import LottieAnimation from "@/components/basicComponents/LottieAnimation.js";
 import delay from 'lodash/delay';
 import max from 'lodash/max';
 import orderBy from 'lodash/orderBy';
-import { ValidationObserver, ValidationProvider } from "vee-validate";
+import { ValidationObserver, ValidationProvider } from '@/components/basicComponents/validation.js'
 import { mixin } from '@/mixins/mixin';
 import DriveItem from './DriveItem.vue'
 import StorageItem from './StorageItem.vue'
@@ -169,6 +170,7 @@ import cToolTip from '@/components/basicComponents/tooltip/tooltip.vue';
 import events from '@/events/events';
 
 export default {
+	emits: ['close'],
 	name: "storage-manager-panel",
 	components: {
 		LottieAnimation,
@@ -256,7 +258,7 @@ export default {
 		});
 	},
 
-	beforeDestroy() {
+	beforeUnmount() {
 		this.$EventBus.$off(events.REFRESH_DISKLIST)
 	},
 
@@ -433,8 +435,7 @@ export default {
 			}
 
 			this.$buefy.modal.open({
-				parent: this,
-				component: () => import('@/components/Storage/MergeStorages.vue'),
+				component: defineAsyncComponent(() => import('@/components/Storage/MergeStorages.vue')),
 				hasModalCard: true,
 				trapFocus: true,
 				ariaModal: true,

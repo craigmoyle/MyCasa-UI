@@ -13,7 +13,7 @@
 			<!-- Image update awareness: aggregate + "Check now" (hidden with 0 updates; menu keeps a way to check) -->
 			<div v-if="updatesVisible && (updateCount > 0 || updatesBusy)" class="image-updates mr-3">
 				<span v-if="updateCount > 0" class="image-updates-count">
-					{{ $tc('{count} update available | {count} updates available', updateCount, {count: updateCount}) }}
+					{{ $t('{count} update available | {count} updates available', updateCount) }}
 				</span>
 				<a v-if="!updatesBusy" class="image-updates-action" role="button" @click="checkUpdatesNow">
 					{{ $t('Check now') }}
@@ -45,33 +45,34 @@
 
 		<!-- App List Start -->
 		<draggable
+			v-if="!isLoading"
 			v-model="appList"
 			:draggable="draggable"
 			class="app-list contextmenu-canvas"
+			item-key="name"
 			tag="div"
 			v-bind="dragOptions"
 			@end="onSortEnd"
 			@start="drag = true"
 		>
 			<!-- App Icon Card Start -->
-			<template v-if="!isLoading">
-				<div v-for="item in appList" :id="'app-' + item.name" :key="'app-' + item.name" class="handle">
+			<template #item="{ element }">
+				<div :id="'app-' + element.name" class="handle">
 					<app-card
-						:item="item"
+						:item="element"
 						@configApp="showConfigPanel"
 						@importApp="showContainerPanel"
 						@updateState="getList"
 					></app-card>
 				</div>
 			</template>
-			<template v-else>
-				<div v-for="index in skCount" :id="'app-' + index" :key="'app-' + index" class="handle">
-					<app-card-skeleton :index="index"></app-card-skeleton>
-				</div>
-			</template>
 			<!-- App Icon Card End -->
-			<!-- <b-loading slot="footer" v-model="isLoading" :is-full-page="false"></b-loading> -->
 		</draggable>
+		<div v-else class="app-list contextmenu-canvas">
+			<div v-for="index in skCount" :id="'app-' + index" :key="'app-' + index" class="handle">
+				<app-card-skeleton :index="index"></app-card-skeleton>
+			</div>
+		</div>
 		<!-- App List End -->
 
 		<template v-if="oldAppList.length > 0">
@@ -234,7 +235,7 @@ export default {
 			this.$store.dispatch('imageUpdates/fetch')
 		}, 30 * 60 * 1000)
 	},
-	beforeDestroy () {
+	beforeUnmount () {
 		this.$EventBus.$off(events.OPEN_APP_STORE_AND_GOTO_SYNCTHING)
 		window.removeEventListener('resize', this.getSkCount)
 
@@ -402,7 +403,6 @@ export default {
 			}
 			this.isShowing = false
 			this.$buefy.modal.open({
-				parent: this,
 				component: AppPanel,
 				hasModalCard: true,
 				customClass: 'app-panel',
@@ -452,7 +452,6 @@ export default {
 					}
 				})
 				this.$buefy.modal.open({
-					parent: this,
 					component: AppPanel,
 					hasModalCard: true,
 					customClass: '',
@@ -492,7 +491,6 @@ export default {
 			}
 			const ret = await this.$api.container.getInfo(id)
 			this.$buefy.modal.open({
-				parent: this,
 				component: AppPanel,
 				hasModalCard: true,
 				customClass: '',
@@ -518,7 +516,6 @@ export default {
 
 		async showExternalLinkPanel (item = {}) {
 			this.$buefy.modal.open({
-				parent: this,
 				component: ExternalLinkPanel,
 				hasModalCard: true,
 				customClass: '',

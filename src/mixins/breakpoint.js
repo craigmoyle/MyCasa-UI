@@ -13,7 +13,7 @@ export default {
 		window.addEventListener('resize', this.onBreakpointResize)
 		this.onBreakpointResize()
 	},
-	beforeDestroy() {
+	beforeUnmount() {
 		window.removeEventListener('resize', this.onBreakpointResize)
 	},
 }

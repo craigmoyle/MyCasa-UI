@@ -94,6 +94,7 @@
 
 <script>
 export default {
+	emits: ['delete-notice'],
 	name: "notice-block",
 	props: {
 		noticeData: {
@@ -111,7 +112,7 @@ export default {
 	created() {
 
 	},
-	beforeDestroy() {
+	beforeUnmount() {
 	},
 	computed: {},
 

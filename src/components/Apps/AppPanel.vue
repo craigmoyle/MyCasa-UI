@@ -1,15 +1,15 @@
 <script>
+import { defineAsyncComponent } from "vue";
 import AppSideBar from './AppSideBar.vue'
 import ImportPanel from '../forms/ImportPanel.vue'
-import LottieAnimation from 'lottie-web-vue'
-import '@/plugins/vee-validate'
+import LottieAnimation from '@/components/basicComponents/LottieAnimation.js'
 import uniq from 'lodash/uniq'
 import isNull from 'lodash/isNull'
 import orderBy from 'lodash/orderBy'
 import debounce from 'lodash/debounce'
 import { saveFile } from '@/utils/saveFile'
 import Carousel from '@/components/basicComponents/Carousel.vue'
-import { ValidationObserver, ValidationProvider } from 'vee-validate'
+import { ValidationObserver, ValidationProvider } from '@/components/basicComponents/validation.js'
 import { parse } from 'yaml'
 import { vOnClickOutside } from '@vueuse/components'
 import AppTerminalPanel from './AppTerminalPanel.vue'
@@ -52,6 +52,7 @@ const data = [
 ]
 
 export default {
+  emits: ['close', 'updateState'],
   components: {
     AppStoreSourceManagement,
     AppDetailInfo,
@@ -601,8 +602,7 @@ export default {
             const composeJSON = parse(res.data)
             if (composeJSON['x-casaos']?.tips?.before_install?.en_us) {
               this.$buefy.modal.open({
-                parent: this,
-                component: () => import('@/components/Apps/TipEditorModal.vue'),
+                component: defineAsyncComponent(() => import('@/components/Apps/TipEditorModal.vue')),
                 hasModalCard: true,
                 customClass: '',
                 trapFocus: true,
@@ -818,7 +818,6 @@ export default {
      */
     showImportPanel() {
       this.$buefy.modal.open({
-        parent: this,
         component: ImportPanel,
         hasModalCard: true,
         customClass: '',
@@ -932,7 +931,6 @@ export default {
             const containers = res.data.data.containers
             const containerId = containers[this.dockerComposeServiceName].ID
             this.$buefy.modal.open({
-              parent: this,
               component: AppTerminalPanel,
               hasModalCard: true,
               customClass: 'terminal-modal',
@@ -1093,7 +1091,7 @@ export default {
     }, 250),
   },
 
-  destroyed() {
+  unmounted() {
     window.addEventListener('resize', this.setCSSVHVar)
     clearInterval(this.timer)
   },
@@ -1162,8 +1160,8 @@ export default {
           class="close-button"
           icon="close-outline"
           pack="casa"
-          @click.native="
-            $emit('close')
+          @click="
+            $emit('close');
             $messageBus('appstore_close')
           "
         />
@@ -1188,8 +1186,8 @@ export default {
     <!--    first setting have done!! -->
     <template v-else>
       <!-- Sidebar Start -->
-      <AppSideBar v-model="sidebarOpen" :overlay="true" :right="true" position="absolute">
-        <template slot-scope="{ close }">
+      <AppSideBar v-model:open="sidebarOpen" :overlay="true" :right="true" position="absolute">
+        <template #default="{ close }">
           <AppDetailInfo
             :app-detail-data="appDetailData"
             :arch="arch"
@@ -1249,10 +1247,10 @@ export default {
             v-if="currentSlide < 2"
             class="is-flex is-align-items-center modal-close-container modal-close-container-line"
           >
-            <b-icon class="close-button" icon="close-outline" pack="casa" @click.native="$emit('close')" />
+            <b-icon class="close-button" icon="close-outline" pack="casa" @click="$emit('close')" />
           </div>
           <div v-else-if="currentSlide === 2" class="is-flex is-align-items-center">
-            <b-icon class="close-button" icon="close-outline" pack="casa" @click.native="$emit('close')" />
+            <b-icon class="close-button" icon="close-outline" pack="casa" @click="$emit('close')" />
           </div>
         </div>
       </header>
@@ -1294,7 +1292,7 @@ export default {
                     <div
                       class="is-flex-grow-1 mr-4 is-clickable"
                       @click="
-                        showAppDetial(item.id)
+                        showAppDetial(item.id);
                         $messageBus('appstore_detail', item.title)
                       "
                     >
@@ -1324,7 +1322,7 @@ export default {
                         size="is-small"
                         type="is-primary is-light"
                         @click="
-                          quickInstall(item.id)
+                          quickInstall(item.id);
                           $messageBus('appstore_install', item.title)
                         "
                       >
@@ -1441,7 +1439,7 @@ export default {
                 class="is-flex is-align-self-center ml-2 is-clickable"
                 icon="search-outline"
                 pack="casa"
-                @click.native="searchAndSourcesStatusController"
+                @click="searchAndSourcesStatusController"
               />
             </transition>
             <transition name="search-fade">
@@ -1451,8 +1449,8 @@ export default {
                 v-on-click-outside="resetSearchAndSourcesStatus"
                 :placeholder="$t('Search an app...')"
                 class="app-search ml-2"
-                @input="debounceSearchInput"
-                @keyup.enter.native="counterPatchGetStoreList++"
+                @update:model-value="debounceSearchInput"
+                @keyup.enter="counterPatchGetStoreList++"
               />
             </transition>
             <div class="is-flex-grow-1" />
@@ -1486,7 +1484,7 @@ export default {
                 <div
                   class="is-flex-grow-1 mr-4 is-clickable"
                   @click="
-                    showAppDetial(item.id)
+                    showAppDetial(item.id);
                     $messageBus('appstore_detail', item.title)
                   "
                 >
@@ -1520,7 +1518,7 @@ export default {
                   size="is-small"
                   type="is-primary is-light"
                   @click="
-                    quickInstall(item.id)
+                    quickInstall(item.id);
                     $messageBus('appstore_install', item.title)
                   "
                 >
@@ -1563,7 +1561,7 @@ export default {
                   <div
                     class="is-flex-grow-1 mr-4 is-clickable"
                     @click="
-                      showAppDetial(item.id)
+                      showAppDetial(item.id);
                       $messageBus('appstorecommunity_detail', item.title)
                     "
                   >
@@ -1597,7 +1595,7 @@ export default {
                     size="is-small"
                     type="is-primary is-light"
                     @click="
-                      quickInstall(item.id)
+                      quickInstall(item.id);
                       $messageBus('appstorecommunity_install', item.title)
                     "
                   >
@@ -1646,7 +1644,7 @@ export default {
         <section v-else :class="{ _hideOverflow: !isCasa }" class="modal-card-body pt-3">
           <!--	导入"已存在的容器"，进行初始化操作	-->
           <ValidationObserver ref="containerValida">
-            <ValidationProvider v-slot="{ errors, valid }" name="appName" rules="required">
+            <ValidationProvider :value="settingData.label" v-slot="{ errors, valid }" name="appName" rules="required">
               <b-field
                 :label="`${$t('App name')} *`"
                 :message="$t(errors)"
@@ -1744,7 +1742,6 @@ export default {
       :class="{ 'is-justify-content-center': currentSlide == 0 }"
       class="modal-card-foot is-flex is-align-items-center"
     >
-      <template>
         <div class="is-flex-grow-1" />
         <div>
           <b-button
@@ -1793,7 +1790,6 @@ export default {
             @click="submitInstallationLocation(installationLocation)"
           />
         </div>
-      </template>
     </footer>
     <!-- Modal-Card Footer End -->
   </div>

@@ -38,7 +38,7 @@
 										</div>
 										<div class="info">
 											<p class="title" >{{ item.name }}</p>
-											<p class="desc">{{ item.date | dateFmt }}</p>
+											<p class="desc">{{ dateFmt(item.date) }}</p>
 										</div>
 									</div>
 
@@ -50,7 +50,7 @@
 										<b-checkbox
 											v-model="item.isSelected"
 											size="is-small"
-											@input="handleCheckboxInput($event, index)"
+											@update:model-value="handleCheckboxInput($event, index)"
 										></b-checkbox>
 									</b-field>
 									<!-- CheckBox End -->
@@ -81,6 +81,7 @@ import ContextMenu   from "./ContextMenu.vue";
 import IconContainer from "./IconContainer.vue";
 
 export default {
+	emits: ['reload'],
 	name: "gird-view",
 	mixins: [mixin, ListViewMixin],
 	components: {

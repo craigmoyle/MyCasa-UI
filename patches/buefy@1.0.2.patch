@@ -1,0 +1,20 @@
+diff --git a/dist/buefy.esm.js b/dist/buefy.esm.js
+--- a/dist/buefy.esm.js
++++ b/dist/buefy.esm.js
+@@ -13189,6 +13189,7 @@
+             programmatic: true,
+             onClose: () => {
+               vueInstance.unmount();
++              container.remove();
+             },
+             // intentionally overrides propsData.onCancel
+             // to prevent propsData.onCancel from receiving a "cancel" event
+@@ -13208,6 +13209,8 @@
+     if (this.app) {
+       copyAppContext(this.app, vueInstance);
+     }
++    // MyCasa: attach before mounting, so components inside can find their elements and measure them.
++    document.body.appendChild(container);
+     return vueInstance.mount(container);
+   }
+ }

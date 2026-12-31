@@ -27,6 +27,7 @@
 <script>
 
 export default {
+	emits: ['rightIconClick'],
 	inject: ['filePanel'],
 	components: {},
 	props: {

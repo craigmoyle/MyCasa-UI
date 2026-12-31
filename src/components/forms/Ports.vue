@@ -12,22 +12,21 @@
 
 		</div>
 		<div v-for="(item, index) in items" :key="'port' + index + item.protocol" class="port-item mr-4">
-			<b-icon class="is-clickable" icon="close-outline" pack="casa" size="is-small" @click.native="removeItem(index)"></b-icon>
+			<b-icon class="is-clickable" icon="close-outline" pack="casa" size="is-small" @click="removeItem(index)"></b-icon>
 			<ValidationObserver ref="ob" v-slot="{ invalid }" slim>
-				<template>
 					<b-field grouped >
-						<validation-provider v-if="showHostPost" v-slot="{ errors, valid }"
+						<validation-provider :value="item.host_ip ? `${item.host_ip}:${item.published}` : item.published" v-if="showHostPost" v-slot="{ errors, valid }"
 							:rules="'yaml_port|not_in_ports:' + invalidPortsInUse(item.published, item.protocol)" slim>
 							<!-- Only show title when the first item. -->
 							<b-field :label="index < 1 ? $t('Host') : ''"
 								:type="{ 'is-danger': errors[0], 'is-success': valid }" expanded>
 								<b-input :placeholder="$t('Host')"
-									:value="item.host_ip ? `${item.host_ip}:${item.published}` : item.published" expanded
-									@blur="(event, val) => assignPortsItem(event.target._value, item)"></b-input>
+									:model-value="item.host_ip ? `${item.host_ip}:${item.published}` : item.published" expanded
+									@blur="(event, val) => assignPortsItem(event.target.value, item)"></b-input>
 							</b-field>
 						</validation-provider>
 
-						<validation-provider v-slot="{ errors, valid }" rules="yaml_port" slim>
+						<validation-provider :value="item.target" v-slot="{ errors, valid }" rules="yaml_port" slim>
 							<!-- Only show title when the first item. -->
 							<b-field :label="index < 1 ? $t('Container') : ''"
 								:type="{ 'is-danger': errors[0], 'is-success': valid }" expanded>
@@ -45,16 +44,16 @@
 						</b-field>
 					</b-field>
 
-				</template>
 			</ValidationObserver>
 		</div>
 	</div>
 </template>
 
 <script>
-import { ValidationObserver, ValidationProvider } from 'vee-validate';
+import { ValidationObserver, ValidationProvider } from '@/components/basicComponents/validation.js'
 
 export default {
+	emits: ['update:vData'],
 	name: 'ports-form',
 	components: {
 		ValidationProvider,
@@ -65,10 +64,6 @@ export default {
 			isLoading: false,
 			min: 0
 		}
-	},
-	model: {
-		prop: 'vData',
-		event: 'change'
 	},
 	props: {
 		vData: Array,
@@ -86,7 +81,7 @@ export default {
 				this.vData.forEach(item => {
 					if (!item?.protocol) {
 						console.log(item, "item");
-						this.$set(item, 'protocol', "");
+						item.protocol = "";
 					}
 				})
 				return this.vData;
@@ -114,7 +109,7 @@ export default {
 		validateField(val) {
 			this.$refs.ob.checkStep().then(valid => {
 				if (valid) {
-					this.$emit('change', val);
+					this.$emit('update:vData', val);
 				}
 			});
 		},

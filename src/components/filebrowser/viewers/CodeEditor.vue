@@ -50,7 +50,7 @@ import { mixin } from '@/mixins/mixin';
 
 import mime from 'mime'
 // Core
-import { codemirror } from 'vue-codemirror'
+import codemirror from '@/components/basicComponents/CodeMirror.js'
 import 'codemirror/lib/codemirror.css'
 // theme css
 import 'codemirror/theme/monokai.css'
@@ -115,6 +115,7 @@ import 'codemirror/mode/rust/rust'
 import 'codemirror/mode/shell/shell'
 
 export default {
+	emits: ['close'],
 	mixins: [mixin],
 	components: {
 		codemirror

@@ -5,7 +5,7 @@
 			<div class="is-flex-grow-1">
 				<h3 class="title is-header">{{ $t('Update') }}</h3>
 			</div>
-			<b-icon class="close-button" icon="close-outline" pack="casa" @click.native="$emit('close');" />
+			<b-icon class="close-button" icon="close-outline" pack="casa" @click="$emit('close');" />
 		</header>
 		<!-- Modal-Card Header End -->
 		<!-- Modal-Card Body Start -->
@@ -45,6 +45,7 @@ const STATUS = {
 }
 
 export default {
+	emits: ['close'],
 	props: {
 		changeLog: {
 			type: String,
@@ -74,7 +75,7 @@ export default {
 			return formatElapsed(this.elapsed)
 		},
 	},
-	beforeDestroy() {
+	beforeUnmount() {
 		this.stopMonitor?.()
 		// Closed after the update finished: the sessions are dead, do not stay on the dashboard.
 		if (this.reloadTimer) {

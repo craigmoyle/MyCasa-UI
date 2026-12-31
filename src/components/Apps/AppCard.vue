@@ -14,6 +14,7 @@ import { updateTracker } from '@/store/updateEvents'
 import { appVersion } from '@/utils/appVersion'
 
 export default {
+  emits: ['configApp', 'importApp', 'updateState'],
   name: 'AppCard',
   components: {
     CTooltip: cTooltip,
@@ -349,7 +350,6 @@ export default {
         }).then(res => res.data)
         this.$refs.dro.isActive = false
         this.$buefy.modal.open({
-          parent: this,
           component: tipEditorModal,
           hasModalCard: true,
           customClass: 'network-storage-modal',
@@ -849,7 +849,7 @@ export default {
               <b-image
                 :class="dotClass(item.status, isLoading)" :src="item.icon"
                 :src-fallback="$asset('img/app/default.svg')" class="is-64x64"
-                webp-fallback=".jpg" @click.native="openApp(item)"
+                webp-fallback=".jpg" @click="openApp(item)"
               />
               <!-- Unstable -->
               <CTooltip v-if="newAppIds.includes(item.name)" class="__position" content="NEW" />

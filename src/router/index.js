@@ -7,27 +7,19 @@
  * Copyright (c) 2022 by IceWhale, All Rights Reserved.
  */
 
-import Vue       from 'vue'
-import VueRouter from 'vue-router'
+import { createRouter, createWebHashHistory } from 'vue-router'
 import api       from '@/service/api'
 import store     from '@/store'
 import messageBusSocket from '@/service/messageBusSocket.js'
 import route     from './route.js'
 
-Vue.use(VueRouter)
 
 const routes = route
 
-const router = new VueRouter({
-	mode: 'hash',
-	base: import.meta.env.BASE_URL,
+const router = createRouter({
+	history: createWebHashHistory(import.meta.env.BASE_URL),
 	routes
 })
-
-const originalPush = VueRouter.prototype.push
-VueRouter.prototype.push = function push(location) {
-	return originalPush.call(this, location).catch((err) => err)
-}
 
 const needInit = async () => {
 	if (store.state.needInitialization) {
@@ -101,14 +93,5 @@ router.beforeEach(async (to, from, next) => {
 		}
 	}
 });
-
-// An update replaces the hashed chunk files under a page that is still open, so a lazy route fails to load:
-// load the new build instead of staying on the old screen. The timestamp stops a reload loop.
-router.onError((error) => {
-	if (error.name === 'ChunkLoadError' && Date.now() - (sessionStorage.getItem('chunk_reload') || 0) > 10000) {
-		sessionStorage.setItem('chunk_reload', Date.now())
-		window.location.reload()
-	}
-})
 
 export default router

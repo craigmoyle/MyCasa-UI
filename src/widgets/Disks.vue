@@ -31,7 +31,7 @@
 								</p>
 							</div>
 						</div>
-						<b-progress :type="totalPercent | getProgressType" :value="totalPercent" class="mt-2"
+						<b-progress :type="getProgressType(totalPercent)" :value="totalPercent" class="mt-2"
 							size="is-small"></b-progress>
 					</div>
 				</div>
@@ -58,7 +58,7 @@
 								</p>
 							</div>
 						</div>
-						<b-progress :type="(Math.floor((item.size - item.avail) * 100 / item.size)) | getProgressType"
+						<b-progress :type="getProgressType((Math.floor((item.size - item.avail) * 100 / item.size)))"
 							:value="Math.floor((item.size - item.avail) * 100 / item.size)" class="mt-2"
 							size="is-small"></b-progress>
 					</div>
@@ -107,7 +107,6 @@ export default {
 		showDiskManagement() {
 			this.$messageBus('widget_storagemanager');
 			this.$buefy.modal.open({
-				parent: this,
 				component: StorageManagerPanel,
 				hasModalCard: true,
 				customClass: 'storage-modal',

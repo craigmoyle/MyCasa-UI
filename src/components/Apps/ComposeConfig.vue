@@ -1,10 +1,7 @@
 <script>
 import debounce from 'lodash/debounce'
 import axios from 'axios'
-import { ValidationObserver, ValidationProvider } from 'vee-validate'
-import '@/plugins/vee-validate'
-import VueSlider from 'vue-slider-component'
-import 'vue-slider-component/theme/default.css'
+import { ValidationObserver, ValidationProvider } from '@/components/basicComponents/validation.js'
 import YAML from 'yaml'
 import lowerFirst from 'lodash/lowerFirst'
 import isNil from 'lodash/isNil'
@@ -63,15 +60,6 @@ export default {
     VolumesInputGroup,
     EnvInputGroup,
     CommandsInput,
-    VueSlider,
-  },
-  filters: {
-    duplexDisplay(val) {
-      if (!val) {
-        return 256
-      }
-      return (isNumber(val) && val) || (val && val.replace(/m/i, ''))
-    },
   },
   props: {
     state: String,
@@ -264,6 +252,17 @@ export default {
   },
 
   methods: {
+    duplexDisplay(val) {
+      if (!val) {
+        return 256
+      }
+      return (isNumber(val) && val) || (val && val.replace(/m/i, ''))
+    },
+    // The stop at or just below the stored limit ("512M", 1024, or unset).
+    memoryIndex(limit) {
+      const value = Number(this.duplexDisplay(limit))
+      return Math.max(0, this.markData.findLastIndex(mark => mark <= value))
+    },
     ice_i18n,
     // ****** migration !!! start !!!
     /**
@@ -343,7 +342,7 @@ export default {
         this.configData.name = yaml?.name || ''
         this.configData.services = {}
         // 删除掉原默认主应用。
-        this.$delete(this.configData.services, 'main_app')
+        delete this.configData.services.main_app
         // this.current_service = yaml["x-casaos"].main;
         this.current_service = Object.keys(yaml.services)[0]
         // 解析 services，并将其赋值到 configData.services中。
@@ -352,7 +351,7 @@ export default {
         this.configData['x-casaos'] = merge(this.configData['x-casaos'], yaml['x-casaos'])
 
         for (const serviceKey in yaml.services) {
-          this.$set(this.configData.services, serviceKey, this.parseComposeItem(yaml.services[serviceKey]))
+          this.configData.services[serviceKey] = this.parseComposeItem(yaml.services[serviceKey])
         }
       }
       catch (error) {
@@ -421,7 +420,7 @@ export default {
           }
         }
       })
-      isNil(composeServicesItem.ports) && this.$set(composeServicesItem, 'ports', [])
+      if (isNil(composeServicesItem.ports)) composeServicesItem.ports = []
 
       // Volume
       // https://yeasy.gitbook.io/docker_practice/compose/compose_file#volumes
@@ -454,11 +453,11 @@ export default {
           return item
         }
       })
-      isNil(composeServicesItem.volumes) && this.$set(composeServicesItem, 'volumes', [])
+      if (isNil(composeServicesItem.volumes)) composeServicesItem.volumes = []
 
       // Devices
       composeServicesItem.devices = this.makeArray(composeServicesItemInput.devices).map(parseDevice)
-      isNil(composeServicesItem.devices) && this.$set(composeServicesItem, 'devices', [])
+      if (isNil(composeServicesItem.devices)) composeServicesItem.devices = []
 
       // Network_mode
       const network_mode = composeServicesItemInput?.network_mode
@@ -509,17 +508,17 @@ export default {
       // container_name
       composeServicesItem.container_name = composeServicesItemInput?.container_name || ''
       composeServicesItem.hostname = composeServicesItemInput?.hostname || composeServicesItemInput?.container_name || ''
-      // this.$set(composeServicesItem, "container_name", composeServicesItemInput?.container_name);
+      // composeServicesItem["container_name"] = composeServicesItemInput?.container_name;
 
       if (
         composeServicesItemInput.cpu_shares === 0
         || composeServicesItemInput.cpu_shares > 99
         || isNil(composeServicesItemInput.cpu_shares)
       ) {
-        this.$set(composeServicesItem, 'cpu_shares', 90)
+        composeServicesItem.cpu_shares = 90
       }
       else {
-        this.$set(composeServicesItem, 'cpu_shares', composeServicesItemInput.cpu_shares)
+        composeServicesItem.cpu_shares = composeServicesItemInput.cpu_shares
       }
 
       // 判断是否存在
@@ -541,7 +540,7 @@ export default {
       const ob = merge(composeServicesItemInput?.deploy, {
         resources: { limits: { memory: newMemory || this.totalMemory } },
       })
-      this.$set(composeServicesItem, 'deploy', ob)
+      composeServicesItem.deploy = ob
 
       return composeServicesItem
     },
@@ -714,14 +713,14 @@ export default {
     // networks or network_mode
     patchNetworkValue(value, service) {
       if (value === 'host' || value === 'bridge') {
-        this.$delete(service, 'networks')
-        this.$set(service, 'network_mode', value)
+        delete service.networks
+        service.network_mode = value
       }
       else {
-        this.$delete(service, 'network_mode')
-        this.$set(service, 'networks', [value])
+        delete service.network_mode
+        service.networks = [value]
         const tempNetworks = merge(this.configData?.networks || {}, { [value]: { name: value } })
-        this.$set(this.configData, 'networks', tempNetworks)
+        this.configData.networks = tempNetworks
       }
     },
 
@@ -738,18 +737,18 @@ export default {
 
 <template>
   <section style="height: calc(100vh - 12.8125rem)">
-    <b-tabs class="has-text-full-03" style="height: 100%" :value="firstAppName">
+    <b-tabs class="has-text-full-03" style="height: 100%" :model-value="firstAppName">
       <b-tab-item v-for="(service, key) in configData.services" :key="key" :label="key" :value="key" @click="current_service = key">
         <ValidationObserver :ref="`${key}valida`">
           <b-field grouped>
-            <ValidationProvider v-slot="{ errors, valid }" class="is-flex-grow-1 mr-3" name="Image0" rules="required">
+            <ValidationProvider :value="getFirstField(service.image)" v-slot="{ errors, valid }" class="is-flex-grow-1 mr-3" name="Image0" rules="required">
               <b-field :label="`${$t('Docker Image')} *`" :message="$t(errors)" :type="{ 'is-danger': errors[0], 'is-success': valid }" class="mb-3">
                 <b-input
-                  :key="service.image" :readonly="state === 'update' || serviceStableVersion !== ''" :value="getFirstField(service.image)" :placeholder="$t('e.g.,hello-world:latest')" @blur="
+                  :key="service.image" :readonly="state === 'update' || serviceStableVersion !== ''" :model-value="getFirstField(service.image)" :placeholder="$t('e.g.,hello-world:latest')" @blur="
                     (E) => {
                       return (service.image = service.image.split(':')[1]
-                        ? `${E.target._value}:${service.image.split(':')[1]}`
-                        : E.target._value);
+                        ? `${E.target.value}:${service.image.split(':')[1]}`
+                        : E.target.value);
                     }
                   "
                 />
@@ -758,18 +757,18 @@ export default {
 
             <b-dropdown aria-role="menu" trap-focus>
               <template #trigger>
-                <ValidationProvider v-slot="{ errors, valid }" name="Image1" rules="required">
+                <ValidationProvider :value="getLateField(service.image)" v-slot="{ errors, valid }" name="Image1" rules="required">
                   <b-field
                     :label="$t('Tag')"
-                    :message="$t(errors) || '123'"
+                    :message="$t(errors)"
                     :type="{ 'is-danger': errors[0], 'is-success': valid }"
                   >
                     <b-input
                       icon-pack="casa"
                       icon-right="down-outline"
                       class="is-flex-grow-1"
-                      :value="getLateField(service.image)"
-                      @input="
+                      :model-value="getLateField(service.image)"
+                      @update:model-value="
                         (V) => {
                           service.image = `${service.image.split(':')[0]}:${V}`;
                         }
@@ -802,9 +801,9 @@ export default {
             </b-dropdown>
           </b-field>
 
-          <ValidationProvider v-slot="{ errors, valid }" name="composeAppName" rules="required">
+          <ValidationProvider :value="ice_i18n(configData['x-casaos'].title)" v-slot="{ errors, valid }" name="composeAppName" rules="required">
             <b-field :label="`${$t('App Name')} *`" :message="$t(errors)" :type="{ 'is-danger': errors[0], 'is-success': valid }">
-              <b-input :placeholder="$t('e.g.,Your App Name')" :value="ice_i18n(configData['x-casaos'].title)" @blur="(E) => (configData['x-casaos'].title.custom = E.target._value)" />
+              <b-input :placeholder="$t('e.g.,Your App Name')" :model-value="ice_i18n(configData['x-casaos'].title)" @blur="(E) => (configData['x-casaos'].title.custom = E.target.value)" />
             </b-field>
           </ValidationProvider>
 
@@ -832,7 +831,7 @@ export default {
           </b-field>
 
           <b-field :label="$t('Network')">
-            <b-select :value="service.network_mode || service?.networks?.[0]" expanded placeholder="Select" @input="(v) => patchNetworkValue(v, service)">
+            <b-select :model-value="service.network_mode || service?.networks?.[0]" expanded placeholder="Select" @update:model-value="(v) => patchNetworkValue(v, service)">
               <optgroup v-for="net in appendNetworks" :key="net.driver" :label="net.driver">
                 <option v-for="(option, index) in net.networks" :key="option.name + index" :value="option.name">
                   {{ option.name }}
@@ -841,19 +840,26 @@ export default {
             </b-select>
           </b-field>
 
-          <Ports v-if="showPorts(service)" v-model="service.ports" :ports_in_use="ports_in_use" :show-host-post="showHostPort(service)" />
+          <Ports v-if="showPorts(service)" v-model:vData="service.ports" :ports_in_use="ports_in_use" :show-host-post="showHostPort(service)" />
 
-          <VolumesInputGroup v-model="service.volumes" :label="$t('Volumes')" :message="$t('No volumes now, click “+” to add one.')" type="volume" />
-          <EnvInputGroup v-model="service.environment" :label="$t('Environment Variables')" :message="$t('No environment variables now, click “+” to add one.')" />
+          <VolumesInputGroup v-model:vData="service.volumes" :label="$t('Volumes')" :message="$t('No volumes now, click “+” to add one.')" type="volume" />
+          <EnvInputGroup v-model:vData="service.environment" :label="$t('Environment Variables')" :message="$t('No environment variables now, click “+” to add one.')" />
           <InputGroup :devices="service.devices" :label="$t('Devices')" :message="$t('No devices now, click “+” to add one.')" type="device" />
-          <CommandsInput v-model="service.command" :label="$t('Container Command')" :message="$t('No commands now, click “+” to add one.')" />
+          <CommandsInput v-model:vdata="service.command" :label="$t('Container Command')" :message="$t('No commands now, click “+” to add one.')" />
 
           <b-field :label="$t('Privileged')">
             <b-switch v-model="service.privileged" />
           </b-field>
 
           <b-field :label="$t('Memory Limit')" class="mb-5">
-            <VueSlider :max="totalMemory" :min="memory_min" class="mx-2" :marks="true" :data="markData" :value="service.deploy.resources.limits.memory | duplexDisplay" @change="(v) => (service.deploy.resources.limits.memory = v)" />
+            <div class="memory-limit mx-2">
+              <input type="range" min="0" :max="markData.length - 1" step="1" :value="memoryIndex(service.deploy.resources.limits.memory)"
+                :aria-label="$t('Memory Limit')" :aria-valuetext="`${markData[memoryIndex(service.deploy.resources.limits.memory)]} MB`"
+                @input="(e) => (service.deploy.resources.limits.memory = markData[e.target.value])">
+              <div class="is-flex is-justify-content-space-between is-size-7">
+                <span v-for="mark in markData" :key="mark">{{ mark }}</span>
+              </div>
+            </div>
           </b-field>
 
           <b-field :label="$t('CPU Shares')">
@@ -886,7 +892,7 @@ export default {
 
           <b-field :label="$t('Container Capabilities (cap-add)')">
             <b-taginput ref="taginput" v-model="service.cap_add" :allow-new="false" :data="capArray" :open-on-focus="false" autocomplete @typing="getFilteredTags">
-              <template slot-scope="props">
+              <template #default="props">
                 {{ props.option }}
               </template>
               <template #empty>
@@ -900,7 +906,7 @@ export default {
             </b-taginput>
           </b-field>
 
-          <ValidationProvider v-slot="{ errors, valid }" name="Name" rules="ContainerName">
+          <ValidationProvider :value="service.container_name" v-slot="{ errors, valid }" name="Name" rules="ContainerName">
             <b-field :label="$t('Container Name')" :message="$t(errors)" :type="{ 'is-danger': errors[0], 'is-success': valid && service.container_name }">
               <b-input v-model="service.container_name" :placeholder="$t('Name of app container')" value="" />
             </b-field>
@@ -912,6 +918,10 @@ export default {
 </template>
 
 <style lang="scss" scoped>
+.memory-limit input {
+  width: 100%;
+}
+
 .b-tabs {
   margin-bottom: 0;
 

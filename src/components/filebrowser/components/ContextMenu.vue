@@ -88,11 +88,11 @@
 
 					<template v-if="!isShared && !isMounted">
 						<hr class="dropdown-divider">
-						<b-dropdown-item v-if="!isConfirmed" aria-role="menuitem" class="has-text-danger"
+						<b-dropdown-item v-show="!isConfirmed" aria-role="menuitem" class="has-text-danger"
 							@click="isConfirmed = true">
 							{{ $t('Delete') }}
 						</b-dropdown-item>
-						<b-dropdown-item v-else aria-role="menuitem" class="has-text-danger" @click="deleteItem(items)">
+						<b-dropdown-item v-show="isConfirmed" aria-role="menuitem" class="has-text-danger" @click="deleteItem(items)">
 							{{ $t('Are you sure?') }}
 						</b-dropdown-item>
 					</template>

@@ -56,7 +56,7 @@
 				</div>
 			</div>
 		</div>
-		<b-progress :type="usePercent | getProgressType" :value="usePercent" class="ml-5 mr-5"
+		<b-progress :type="getProgressType(usePercent)" :value="usePercent" class="ml-5 mr-5"
 					size="is-small"></b-progress>
 	</div>
 </template>
@@ -67,6 +67,7 @@ import MergeStorages from "@/components/Storage/MergeStorages.vue";
 import cToolTip      from "@/components/basicComponents/tooltip/tooltip.vue";
 
 export default {
+	emits: ['reload'],
 	name: "storage-combination",
 	mixins: [mixin],
 	components: {
@@ -129,7 +130,6 @@ export default {
 			}
 
 			this.$buefy.modal.open({
-				parent: this,
 				component: MergeStorages,
 				hasModalCard: true,
 				trapFocus: true,

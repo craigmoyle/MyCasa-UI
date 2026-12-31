@@ -10,11 +10,8 @@
 
 <script>
 export default {
+	emits: ['close', 'update:open'],
 	name: "AppSideBar",
-	model: {
-		prop: 'open',
-		event: 'update:open'
-	},
 	props: {
 		open: Boolean,
 		type: [String, Object],
@@ -166,7 +163,7 @@ export default {
 
 
 	},
-	beforeDestroy() {
+	beforeUnmount() {
 		if (typeof window !== 'undefined') {
 			document.removeEventListener('keyup', this.keyPress)
 			document.removeEventListener('click', this.clickedOutside)

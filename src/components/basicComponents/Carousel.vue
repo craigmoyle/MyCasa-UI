@@ -6,6 +6,7 @@
 import { nearest, snapPositions } from '@/utils/carousel.js'
 
 export default {
+	emits: ['arrow', 'change'],
 	name: 'Carousel',
 	props: {
 		autoplay: { type: Boolean, default: false },
@@ -28,7 +29,7 @@ export default {
 	updated() {
 		this.measure()
 	},
-	beforeDestroy() {
+	beforeUnmount() {
 		this.observer.disconnect()
 		this.stop()
 	},

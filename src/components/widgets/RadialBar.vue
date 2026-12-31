@@ -35,6 +35,7 @@
 
 <script>
 export default {
+	emits: ['extendContentClick'],
 	props: {
 		dotDiameter: {
 			type: String,

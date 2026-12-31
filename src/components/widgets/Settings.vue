@@ -28,7 +28,7 @@
 						</div>
 						<b-field>
 							<b-switch v-model="item.show" class="is-flex-direction-row-reverse mr-0" size="is-small"
-								type="is-dark" @input="handleInput"></b-switch>
+								type="is-dark" @update:model-value="handleInput"></b-switch>
 						</b-field>
 					</div>
 				</b-dropdown-item>
@@ -39,12 +39,14 @@
 </template>
 
 <script>
+import { markRaw } from "vue";
 import find from 'lodash/find';
 
 const widgetsComponents = import.meta.glob('@/widgets/*.vue', { eager: true })
 
 
 export default {
+	emits: ['change', 'update:widgetsSettings'],
 	// eslint-disable-next-line vue/multi-word-component-names
 	name: "settings",
 	data() {
@@ -53,10 +55,6 @@ export default {
 			settingsData: [],
 			position: "is-top-left"
 		}
-	},
-	model: {
-		prop: 'widgetsSettings',
-		event: 'change'
 	},
 	props: {
 		widgetsSettings: Array
@@ -80,7 +78,7 @@ export default {
 	created() {
 		this.settingsData = JSON.parse(JSON.stringify(this.widgetsSettings))
 		Object.values(widgetsComponents).forEach(componentConfig => {
-			this.apps.push({ app: componentConfig })
+			this.apps.push({ app: markRaw(componentConfig) })
 		});
 	},
 	mounted() {
@@ -101,14 +99,15 @@ export default {
 			return obj.app.default.title;
 		},
 		handleInput() {
-			this.$emit('change', this.settingsData)
+			this.$emit('update:widgetsSettings', this.settingsData)
+				this.$emit('change', this.settingsData)
 		},
 		onRezise() {
 			// let container = document.querySelector(".scroll-area")
 			//console.log(container.offsetHeight);
 		}
 	},
-	destroyed() {
+	unmounted() {
 		window.addEventListener('resize', this.onRezise);
 	},
 }

@@ -6,8 +6,10 @@ export function createSocketsMixin(socket) {
 			listeners.forEach(([event, fn]) => socket.on(event, fn))
 			this.$socketListeners = listeners
 		},
-		beforeDestroy() {
+		beforeUnmount() {
 			this.$socketListeners.forEach(([event, fn]) => socket.off(event, fn))
 		},
 	}
 }
+
+export const mergeSockets = (inherited, own) => (inherited || own ? { ...inherited, ...own } : undefined)

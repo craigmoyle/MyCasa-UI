@@ -1,4 +1,5 @@
 <script>
+import { markRaw } from "vue";
 import lowerFirst from 'lodash/lowerFirst'
 import camelCase from 'lodash/camelCase'
 import find from 'lodash/find'
@@ -55,7 +56,7 @@ export default {
         ),
       )
       this.comps.push(componentName)
-      this.apps.push({ app: module.default })
+      this.apps.push({ app: markRaw(module.default) })
     })
   },
   mounted() {
@@ -160,7 +161,7 @@ export default {
         <component :is="item.app" :class="{ 'last-block': index === activeApps.length - 1 }" />
       </div>
     </div>
-    <Settings v-model="widgetsSettings" :class="{ 'mt-4': activeApps.length > 0 }" @change="handleChange" />
+    <Settings v-model:widgetsSettings="widgetsSettings" :class="{ 'mt-4': activeApps.length > 0 }" @change="handleChange" />
   </div>
 </template>
 

@@ -1,6 +1,6 @@
 // v-animate-css="{classes, duration, delay}": plays an animate.css animation once when the element appears.
 export default {
-	bind(el, { value }) {
+	beforeMount(el, { value }) {
 		const { classes, duration, delay } = typeof value === 'string' ? { classes: value } : value
 		if (duration) el.style.animationDuration = `${duration}ms`
 		if (delay) el.style.animationDelay = `${delay}ms`

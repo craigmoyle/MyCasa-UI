@@ -8,7 +8,7 @@ import { formatTime } from './formatTime.js'
 
 const render = (value, arg) => {
 	const el = document.createElement('div')
-	sanitizedHtml.inserted(el, { value, arg })
+	sanitizedHtml.mounted(el, { value, arg })
 	return el.innerHTML
 }
 const attack = '<p onclick="x()"><img src=x onerror=alert(1)><script>alert(1)</script><a href="javascript:alert(1)">j</a><a href="https://a.b" target="_blank">ok</a></p>'
@@ -26,8 +26,8 @@ describe('sanitised HTML', () => {
 	test('renders nothing for no value, and re-renders only on change', () => {
 		expect(render(undefined)).toBe('')
 		const el = document.createElement('div')
-		sanitizedHtml.update(el, { value: '<p>a</p>', oldValue: 'x' })
-		sanitizedHtml.update(el, { value: '<p>b</p>', oldValue: '<p>b</p>' })
+		sanitizedHtml.updated(el, { value: '<p>a</p>', oldValue: 'x' })
+		sanitizedHtml.updated(el, { value: '<p>b</p>', oldValue: '<p>b</p>' })
 		expect(el.innerHTML).toBe('<p>a</p>')
 	})
 })
@@ -65,7 +65,7 @@ describe('socket option', () => {
 		const [event, fn] = socket.on.mock.calls[0]
 		fn()
 		expect([event, seen]).toEqual(['app:end', ['vm']])
-		mixin.beforeDestroy.call(vm)
+		mixin.beforeUnmount.call(vm)
 		expect(socket.off).toHaveBeenCalledWith('app:end', fn)
 	})
 })
@@ -86,13 +86,13 @@ describe('full-window element', () => {
 		document.body.innerHTML = '<div id="modal"><i></i><div id="card"></div><b></b></div>'
 		const modal = document.getElementById('modal')
 		const card = document.getElementById('card')
-		pageFullscreen.update(card, { value: true })
-		pageFullscreen.update(card, { value: true })
+		pageFullscreen.updated(card, { value: true })
+		pageFullscreen.updated(card, { value: true })
 		expect(card.parentNode).toBe(document.body)
-		pageFullscreen.update(card, { value: false })
+		pageFullscreen.updated(card, { value: false })
 		expect([...modal.children].map((e) => e.tagName)).toEqual(['I', 'DIV', 'B'])
-		pageFullscreen.update(card, { value: true })
-		pageFullscreen.unbind(card)
+		pageFullscreen.updated(card, { value: true })
+		pageFullscreen.unmounted(card)
 		expect(card.isConnected).toBe(false)
 	})
 })

@@ -17,7 +17,7 @@
 						<div class="tr-wrapper">
 							<div class="tr">
 								<div class="th"></div>
-								<div v-for="header in headerList" class="th" v-if="isMobile ? header.showOnMobile : true"
+								<div v-for="header in headerList.filter((h) => !isMobile || h.showOnMobile)" :key="header.sort" class="th"
 									@click="onHeaderClick(header)">
 									<div class="one-line">{{ $t(header.text) }}</div>
 									<b-icon v-show="sort === header.sort" icon="expand-down" class="is-18 ml-1"
@@ -42,7 +42,7 @@
 									<b-field :class="{ show: isMobile || item.isSelected }"
 										class="checkbox-container is-flex mr-0 mb-0 is-flex-grow-1">
 										<b-checkbox v-model="item.isSelected" size="is-small" class="mr-0"
-											@input="handleCheckboxInput($event, index)"></b-checkbox>
+											@update:model-value="handleCheckboxInput($event, index)"></b-checkbox>
 									</b-field>
 									<!-- CheckBox End -->
 								</div>
@@ -52,8 +52,7 @@
 									</div>
 									<div class="text is-flex-grow-1">
 										{{ item.name }}
-										<span v-if="isMobile" class="is-size-7 is-block has-text-grey-light">{{ item.date |
-											dateFmt }}</span>
+										<span v-if="isMobile" class="is-size-7 is-block has-text-grey-light">{{ dateFmt(item.date) }}</span>
 									</div>
 									<div class="action-wrapper is-flex-shrink-0">
 										<action-button :class="{ show: isMobile }" @click.stop="openContextMenu($event, item)" />
@@ -63,11 +62,11 @@
 									<div v-show="!item.is_dir" class="one-line is-size-7">{{ getFileExt(item) }}</div>
 								</div>
 								<div v-if="!isMobile" class="td">
-									<div class="one-line is-size-7">{{ item.date | dateFmt }}</div>
+									<div class="one-line is-size-7">{{ dateFmt(item.date) }}</div>
 								</div>
 								<div v-if="!isMobile" class="td">
 									<div v-if="!item.is_dir" class="one-line is-size-7">
-										{{ item.size | renderSize }}
+										{{ renderSize(item.size) }}
 									</div>
 								</div>
 							</div>
@@ -97,6 +96,7 @@ import ContextMenu from "./ContextMenu.vue";
 import ListIconContainer from "./ListIconContainer.vue";
 
 export default {
+	emits: ['reload', 'reorder'],
 	name: "list-view",
 	components: {
 		ActionButton,

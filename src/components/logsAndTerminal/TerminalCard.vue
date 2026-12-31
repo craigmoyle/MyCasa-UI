@@ -12,18 +12,18 @@
 							{{ $t(message) }}
 						</b-notification>
 						<b-field :label="$t('Username')">
-							<b-input v-model="sshUser" name="username" v-on:keyup.enter.native="checkLogin"></b-input>
+							<b-input v-model="sshUser" name="username" v-on:keyup.enter="checkLogin"></b-input>
 						</b-field>
 
 						<b-field :label="$t('Password')">
 							<b-input v-model="sshPassword" name="password" password-reveal type="password"
-								v-on:keyup.enter.native="checkLogin">
+								v-on:keyup.enter="checkLogin">
 							</b-input>
 						</b-field>
 
 						<b-field :label="$t('Port')">
 							<b-input v-model="sshPort" name="port" type="number"
-								v-on:keyup.enter.native="checkLogin"></b-input>
+								v-on:keyup.enter="checkLogin"></b-input>
 						</b-field>
 						<div class="buttons mt-5">
 							<b-button :loading="isConnecting" expanded rounded type="is-primary" @click="checkLogin">{{
@@ -41,6 +41,7 @@
 </template>
 
 <script>
+import { markRaw } from "vue";
 import qs from 'qs'
 import 'xterm/css/xterm.css'
 import { Terminal } from 'xterm'
@@ -81,9 +82,6 @@ export default {
 		}
 	},
 	mounted() {
-		this.rows = document.getElementById('terminal').offsetHeight / 16 - 6;
-		this.cols = document.getElementById('terminal').offsetWidth / 14;
-
 		if (this.initWsUrl != "") {
 			this.isVaild = true
 			this.wsUrl = this.initWsUrl;
@@ -91,7 +89,7 @@ export default {
 		}
 
 	},
-	beforeDestroy() {
+	beforeUnmount() {
 		if (this.isVaild) {
 			this.socket.close()
 		}
@@ -132,6 +130,10 @@ export default {
 			this.fullscreen = !this.fullscreen
 		},
 		initTerm() {
+			// measured when the terminal opens: while mounting, a tab's contents are not on the page yet
+			const box = this.$el.querySelector('#terminal')
+			this.rows = box.offsetHeight / 16 - 6
+			this.cols = box.offsetWidth / 14
 			const term = new Terminal({
 				// rendererType: 'canvas',
 				fontSize: 13,
@@ -149,7 +151,7 @@ export default {
 			term.open(document.getElementById('xterm'));
 			fitAddon.fit();
 			term.focus();
-			this.term = term
+			this.term = markRaw(term)
 			window.addEventListener('resize', this.onWindowResize)
 
 			this.socket.send(JSON.stringify({

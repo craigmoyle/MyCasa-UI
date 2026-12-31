@@ -84,12 +84,14 @@
 </template>
 
 <script>
+import { markRaw } from "vue";
 import { mixin } from '@/mixins/mixin';
 import 'viewerjs/dist/viewer.css'
 import { component as Viewer } from "v-viewer"
 
 const XIMAGES = ['png', 'jpg', 'jpeg', 'bmp', 'gif', 'webp', 'svg', 'tiff']
 export default {
+	emits: ['close'],
 	mixins: [mixin],
 	props: {
 		item: {
@@ -102,7 +104,7 @@ export default {
 			}
 		},
 
-		list: []
+		list: Array
 	},
 	components: {
 		Viewer
@@ -160,7 +162,7 @@ export default {
 			this.$emit("close");
 		},
 		inited(viewer) {
-			this.viewer = viewer
+			this.viewer = markRaw(viewer)
 			this.viewer.show()
 			this.onMouseMove()
 		},

@@ -1,4 +1,5 @@
 <script>
+import { defineAsyncComponent } from "vue";
 import { nanoid } from 'nanoid'
 import SideBar from '@/components/SideBar.vue'
 import TopBar from '@/components/TopBar.vue'
@@ -182,7 +183,6 @@ export default {
           return
         }
         this.$buefy.modal.open({
-          parent: this,
           component: UpdateCompleteModal,
           hasModalCard: true,
           customClass: 'network-storage-modal',
@@ -201,8 +201,7 @@ export default {
     async showStorageManagerPanelModal() {
       this.$messageBus('widget_storagemanager')
       this.$buefy.modal.open({
-        parent: this,
-        component: () => import('@/components/Storage/StorageManagerPanel.vue'),
+        component: defineAsyncComponent(() => import('@/components/Storage/StorageManagerPanel.vue')),
         hasModalCard: true,
         customClass: 'storage-modal',
         trapFocus: true,
