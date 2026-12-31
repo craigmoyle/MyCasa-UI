@@ -12,8 +12,8 @@
 		<section class="modal-card-body ">
 			<div class="preview-card">
 				<div :style="backgroundStyleObj" class="preview-image">
-					<b-image :src="require('@/assets/background/preview-widget.svg')" class="preview-widget"></b-image>
-					<b-image :src="require('@/assets/background/blank.png')"></b-image>
+					<b-image :src="$asset('background/preview-widget.svg')" class="preview-widget"></b-image>
+					<b-image :src="$asset('background/blank.png')"></b-image>
 				</div>
 			</div>
 
@@ -52,6 +52,7 @@
 </template>
 
 <script>
+import { WALLPAPERS } from '@/utils/wallpapers'
 const wallpaperConfig = "wallpaper"
 import Uploader from 'simple-uploader.js'
 
@@ -67,11 +68,11 @@ export default {
 			wallpaperItems: [
 				{
 					name: "Built-in wallpaper 1",
-					path: require('@/assets/background/wallpaper01.jpg')
+					path: WALLPAPERS[0]
 				},
 				{
 					name: "Built-in wallpaper 2",
-					path: require('@/assets/background/wallpaper02.jpg')
+					path: WALLPAPERS[1]
 				}
 			],
 			backgroundStyleObj: {

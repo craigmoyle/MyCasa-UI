@@ -37,7 +37,7 @@
 
 <script>
 import { mixin } from '@/mixins/mixin';
-import path from 'path'
+import { joinPath } from '@/utils/joinPath'
 
 export default {
 	mixins: [mixin],
@@ -59,7 +59,7 @@ export default {
 
 	methods: {
 		saveNewName() {
-			let newPath = path.join(this.$store.state.currentPath, this.fileName)
+			let newPath = joinPath(this.$store.state.currentPath, this.fileName)
 			if (this.item.name === this.fileName) {
 				this.$emit("close")
 				return false

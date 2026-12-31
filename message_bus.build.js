@@ -7,7 +7,6 @@
  * Copyright (c) 2022 by IceWhale, All Rights Reserved.
  */
 
-const events = require('./src/events/message_bus.js');
 const fs = require('fs');
 const path = require('path');
 
@@ -17,8 +16,10 @@ const registerShellPath = './build/sysroot/etc/casaos/start.d/';
 const array = [];
 
 // Parse the event to array
-Object.keys(events).forEach((key) => {
-	events[key]().then(eventObj => {
+// The event list is an ES module (the app bundles it too).
+import('./src/events/message_bus.mjs').then(async ({default: events}) => {
+await Promise.all(Object.keys(events).map(async (key) => {
+	await events[key]().then(eventObj => {
 		eventObj.propertyTypeList = Object.keys(eventObj.properties)
 		eventObj.propertyTypeList = eventObj.propertyTypeList.map((key) => {
 			return {
@@ -30,8 +31,7 @@ Object.keys(events).forEach((key) => {
 		delete eventObj.properties
 		array.push(eventObj);
 	});
-});
-
+}));
 
 // Create the output folder
 fs.mkdir(outPath, {recursive: true}, (err) => {
@@ -65,4 +65,4 @@ fs.mkdir(registerShellPath, {recursive: true}, (err) => {
 		});
 	}
 });
-
+});

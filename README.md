@@ -30,7 +30,7 @@ Upstream's guide says Node 18 and pnpm 9.0.6; the release build uses Node 24.
 
 ```bash
 pnpm install
-pnpm dev      # dev server; to use a CasaOS server on your LAN, copy .env.dev to .env.dev.local and set VUE_APP_DEV_IP
+pnpm dev      # Vite dev server; to use your CasaOS server, set VITE_DEV_IP in .env.development.local
 pnpm test
 pnpm build
 ```

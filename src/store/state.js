@@ -1,3 +1,4 @@
+import { WALLPAPERS } from '@/utils/wallpapers'
 const state = {
   // User
   access_token: '',
@@ -32,7 +33,7 @@ const state = {
 
   // Wallpaper
   wallpaperObject: {
-    path: require('@/assets/background/wallpaper01.jpg'),
+    path: WALLPAPERS[0],
     from: 'Built-in', // Built-in, Upload, Files
   },
 

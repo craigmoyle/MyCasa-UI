@@ -10,6 +10,7 @@ import messageBus from '@/events/index.js'
 import messageBusSocket from '@/service/messageBusSocket.js'
 import { createSocketsMixin } from '@/plugins/sockets.js'
 import { createEmitter } from '@/utils/emitter.js'
+import { asset } from '@/utils/asset.js'
 import sanitizedHtml from '@/directives/sanitizedHtml.js'
 import animate from '@/directives/animate.js'
 import pageFullscreen from '@/directives/pageFullscreen.js'
@@ -18,11 +19,11 @@ import pageFullscreen from '@/directives/pageFullscreen.js'
 // Import Styles
 import '@/assets/scss/app.scss'
 
-const isDev = process.env.NODE_ENV === 'dev';
+const isDev = import.meta.env.DEV;
 const protocol = document.location.protocol
 const wsProtocol = protocol === 'https:' ? 'wss:' : 'ws:'
-const devIp = process.env.VUE_APP_DEV_IP
-const devPort = process.env.VUE_APP_DEV_PORT
+const devIp = import.meta.env.VITE_DEV_IP
+const devPort = import.meta.env.VITE_DEV_PORT
 const localhost = document.location.host
 const localhostName = document.location.hostname
 const baseIp = isDev ? `${devIp}` : `${localhostName}`
@@ -40,6 +41,7 @@ messageBusSocket.connect();
 Vue.directive('dompurify-html', sanitizedHtml)
 
 Vue.config.productionTip = false
+Vue.prototype.$asset = asset;
 Vue.prototype.$api = api;
 Vue.prototype.$openAPI = openAPI;
 Vue.prototype.$baseIp = baseIp;
