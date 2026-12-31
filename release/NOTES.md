@@ -2,6 +2,10 @@
 
 Released versions are described in the [README](../README.md). This file has the details of the changes (newest first).
 
+## v0.4.37
+
+Internal: the UI is built with Vite instead of Vue CLI, ahead of Vue 3. No visible change intended. The oldest supported Safari is now 14.
+
 ## v0.4.36
 
 Internal: add-ons replaced by the browser's own features or small local code ahead of Vue 3 (sockets, HTML sanitizing, animations, full-window terminal and logs, tooltips and pop-ups, scrolling, file saving, clock). Some panels resize without an animation.
