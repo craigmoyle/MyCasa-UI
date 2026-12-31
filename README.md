@@ -6,7 +6,7 @@ The web UI of CasaOS, built with Vue. It is static files that the gateway serves
 
 ## Version
 
-v0.4.37, based on upstream tag `v0.4.25`. Release: [v0.4.37](https://github.com/craigmoyle/MyCasa-UI/releases/tag/v0.4.37); asset `linux-all-casaos-v0.4.37.tar.gz` (with a `.sha256` file next to it). Earlier: v0.4.31 (form fixes, MyCasa branding), v0.4.30 (update dialog no longer hangs), v0.4.29 (dependencies, hidden files), v0.4.28 (update toasts), v0.4.27 (image update awareness), v0.4.26 (Socket.IO token and dependency cleanup only).
+v0.5.0, based on upstream tag `v0.4.25`. Release: [v0.5.0](https://github.com/craigmoyle/MyCasa-UI/releases/tag/v0.5.0); asset `linux-all-casaos-v0.5.0.tar.gz` (with a `.sha256` file next to it). Earlier: v0.4.31 (form fixes, MyCasa branding), v0.4.30 (update dialog no longer hangs), v0.4.29 (dependencies, hidden files), v0.4.28 (update toasts), v0.4.27 (image update awareness), v0.4.26 (Socket.IO token and dependency cleanup only).
 
 ## What MyCasa changed
 

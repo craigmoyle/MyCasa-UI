@@ -2,6 +2,10 @@
 
 Released versions are described in the [README](../README.md). This file has the details of the changes (newest first).
 
+## v0.5.0
+
+Moved to Vue 3 (Vue 2 is end of life), with Buefy 1.0.2, Vue Router 4, Vuex 4 and Vue I18n 11. Built to look and behave as 0.4.37 did. The memory limit in an app's settings is now a plain slider.
+
 ## v0.4.37
 
 Internal: the UI is built with Vite instead of Vue CLI, ahead of Vue 3. No visible change intended. The oldest supported Safari is now 14.
