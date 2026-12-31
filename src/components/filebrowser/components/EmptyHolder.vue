@@ -37,6 +37,7 @@
 import {mixin} from '@/mixins/mixin';
 
 export default {
+	emits: ['newFile', 'newFolder'],
 	mixins: [mixin],
 	inject: ['filePanel'],
 	mounted() {

@@ -1,6 +1,5 @@
 <script>
-import { ValidationObserver, ValidationProvider } from 'vee-validate'
-import '@/plugins/vee-validate'
+import { ValidationObserver, ValidationProvider } from '@/components/basicComponents/validation.js'
 import { Cropper, Preview } from 'vue-advanced-cropper'
 import 'vue-advanced-cropper/dist/style.css'
 import 'vue-advanced-cropper/dist/theme.compact.css'
@@ -99,7 +98,7 @@ export default {
       return this.state === 1 ? 'is-justify-content-center' : 'is-justify-content-end'
     },
   },
-  destroyed() {
+  unmounted() {
     if (this.image.src) {
       URL.revokeObjectURL(this.image.src)
     }
@@ -278,9 +277,9 @@ export default {
         </template>
 
         <template v-else-if="state === 2">
-          <ValidationProvider v-slot="{ errors, valid }" name="User" rules="required">
+          <ValidationProvider :value="user.username" v-slot="{ errors, valid }" name="User" rules="required">
             <b-field :message="$t(errors)" :type="{ 'is-danger': errors[0], 'is-success': valid }" class="mb-0 has-text-light">
-              <b-input v-model="user.username" type="text" @keyup.enter.native="handleSubmit(saveUser)" />
+              <b-input v-model="user.username" type="text" @keyup.enter="handleSubmit(saveUser)" />
             </b-field>
           </ValidationProvider>
         </template>
@@ -289,19 +288,19 @@ export default {
           <b-notification v-model="notificationShow" aria-close-label="Close notification" auto-close role="alert" type="is-danger">
             {{ message }}
           </b-notification>
-          <ValidationProvider v-slot="{ errors, valid }" name="oriPassword" rules="required|min:5" vid="oriPassword">
+          <ValidationProvider :value="oriPassword" v-slot="{ errors, valid }" name="oriPassword" rules="required|min:5" vid="oriPassword">
             <b-field :message="$t(errors)" :type="{ 'is-danger': errors[0], 'is-success': valid }" class="mb-5 has-text-light">
               <b-input v-model="oriPassword" :placeholder="$t('Original password')" password-reveal type="password" />
             </b-field>
           </ValidationProvider>
-          <ValidationProvider v-slot="{ errors, valid }" name="Password" rules="required|min:5" vid="password">
+          <ValidationProvider :value="password" v-slot="{ errors, valid }" name="Password" rules="required|min:5" vid="password">
             <b-field :message="$t(errors)" :type="{ 'is-danger': errors[0], 'is-success': valid }" class="mb-5 has-text-light">
               <b-input v-model="password" :placeholder="$t('New password')" password-reveal type="password" />
             </b-field>
           </ValidationProvider>
-          <ValidationProvider v-slot="{ errors, valid }" name="Password Confirmation" rules="required|confirmed:password">
+          <ValidationProvider :value="confirmation" v-slot="{ errors, valid }" name="Password Confirmation" rules="required|confirmed:password">
             <b-field :message="$t(errors)" :type="{ 'is-danger': errors[0], 'is-success': valid }" class="mb-0">
-              <b-input v-model="confirmation" :placeholder="$t('Confirm the new password again')" password-reveal type="password" @keyup.enter.native="savePassword(savePassword)" />
+              <b-input v-model="confirmation" :placeholder="$t('Confirm the new password again')" password-reveal type="password" @keyup.enter="savePassword(savePassword)" />
             </b-field>
           </ValidationProvider>
         </template>

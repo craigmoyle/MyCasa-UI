@@ -39,6 +39,7 @@
 
 <script>
 export default {
+	emits: ['showNewFileModal', 'showNewFolderModal'],
 	name: "global-action-button",
 	inject: ['filePanel'],
 	mounted() {

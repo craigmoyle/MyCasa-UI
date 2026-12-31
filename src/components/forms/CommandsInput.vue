@@ -14,9 +14,9 @@
 
 		<div class="port-item  mr-4" v-for="(item, index) in items" :key="'port' + index">
 			<b-icon icon="close-outline" pack="casa" size="is-small" class="is-clickable"
-				@click.native="removeItem(index)"></b-icon>
+				@click="removeItem(index)"></b-icon>
 			<b-field expanded>
-				<b-input placeholder="Commands" v-model="items[index]" expanded @input="handleInput"></b-input>
+				<b-input placeholder="Commands" v-model="items[index]" expanded @update:model-value="handleInput"></b-input>
 			</b-field>
 		</div>
 
@@ -26,6 +26,7 @@
 <script>
 
 export default {
+	emits: ['update:vdata'],
 	name: 'commands-input',
 	components: {},
 	data() {
@@ -34,10 +35,6 @@ export default {
 			items: this.vdata,
 			min: 0
 		}
-	},
-	model: {
-		prop: 'vdata',
-		event: 'change'
 	},
 	props: {
 		vdata: Array,
@@ -63,7 +60,7 @@ export default {
 			this.filterArray()
 		},
 		filterArray() {
-			this.$emit('change', this.items)
+			this.$emit('update:vdata', this.items)
 		},
 	},
 }

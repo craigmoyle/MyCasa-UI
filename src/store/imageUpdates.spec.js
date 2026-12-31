@@ -1,9 +1,6 @@
-import Vue from 'vue'
-import Vuex from 'vuex'
+import {createStore} from 'vuex'
 import {describe, expect, it, vi} from 'vitest'
 import {createImageUpdatesModule, parseUpdateEvent, refLabel, shortDigest, updateLines} from './imageUpdates.js'
-
-Vue.use(Vuex)
 
 const D1 = 'sha256:' + 'a'.repeat(64)
 const D2 = 'sha256:' + 'b'.repeat(64)
@@ -31,7 +28,7 @@ const summary = (extra = {}) => ({
 
 function setup(api) {
 	const mod = createImageUpdatesModule(() => api, {sleep: () => Promise.resolve()})
-	return new Vuex.Store({modules: {imageUpdates: mod}})
+	return createStore({modules: {imageUpdates: mod}})
 }
 const httpError = (status) => Object.assign(new Error('x'), {response: {status}})
 

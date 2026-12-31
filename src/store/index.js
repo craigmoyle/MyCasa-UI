@@ -8,8 +8,7 @@
  * 
  * Copyright (c) 2022 by IceWhale, All Rights Reserved. 
  */
-import Vue       from 'vue';
-import Vuex      from 'vuex';
+import { createStore } from 'vuex';
 import state     from './state';
 import getters   from './getters';
 import mutations from './mutations';
@@ -17,9 +16,7 @@ import actions   from './actions';
 import {createImageUpdatesModule} from './imageUpdates';
 import imageUpdatesApi from '@/service/imageUpdates.js';
 
-Vue.use(Vuex)
-
-export default new Vuex.Store({
+export default createStore({
 	state,
 	getters,
 	mutations,

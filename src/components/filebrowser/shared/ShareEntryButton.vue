@@ -29,6 +29,7 @@ const sharedInitData = "shared_init_data";
 import events from '@/events/events';
 
 export default {
+	emits: ['open'],
 	props: {
 		active: {
 			type: Boolean,
@@ -89,7 +90,7 @@ export default {
 	transition: opacity 1s;
 }
 
-.fade-enter,
+.fade-enter-from,
 .fade-leave-to {
 	opacity: 0;
 }

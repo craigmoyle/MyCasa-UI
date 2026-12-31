@@ -1,13 +1,13 @@
 // The real socket handlers of CoreService.vue, run against the events a "Check then update" sends.
-// vitest has no Vue 2 plugin, so the <script> block is evaluated with its imports stubbed.
+// the component is not mounted here, so the <script> block is evaluated with its imports stubbed.
 import {readFileSync} from 'node:fs'
-import {parseComponent} from 'vue-template-compiler'
+import {parse} from 'vue/compiler-sfc'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 import * as progressCards from '../store/progressCards.js'
 
 function loadCoreService() {
 	const source = readFileSync(new URL('./CoreService.vue', import.meta.url), 'utf8')
-	const script = parseComponent(source).script.content
+	const script = parse(source).descriptor.script.content
 	const names = [...script.matchAll(/^import\s+(?:\{([^}]*)\}|(\w+))\s+from\s.*$/gm)]
 		.flatMap((m) => (m[1] ?? m[2]).split(',').map((n) => n.trim()))
 	const stubs = {

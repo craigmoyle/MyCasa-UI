@@ -65,6 +65,7 @@ import trimStart from 'lodash/trimStart'
 import dropRight from 'lodash/dropRight'
 
 export default {
+	emits: ['close', 'updatePath'],
 	name: "file-panel",
 	components: {
 		ListItem,
@@ -160,7 +161,6 @@ export default {
 		// show create folder or file panel
 		showCreatePanel(isFolder) {
 			this.$buefy.modal.open({
-				parent: this,
 				component: CreatePanel,
 				hasModalCard: true,
 				customClass: 'file-sel-modal',

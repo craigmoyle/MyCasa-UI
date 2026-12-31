@@ -6,7 +6,7 @@
 			<div class="is-flex-grow-1">
 				<h3 class="title is-header">{{ $t('Connect Network Storage') }}</h3>
 			</div>
-			<b-icon class="close-button" icon="close-outline" pack="casa" @click.native="$emit('close');" />
+			<b-icon class="close-button" icon="close-outline" pack="casa" @click="$emit('close');" />
 		</header>
 		<!-- Modal-Card Header End -->
 
@@ -18,7 +18,7 @@
 						<b-autocomplete ref="inputs" v-model="host" :data="filteredDataObj"
 							:placeholder="$t('eg : smb://192.168.1.1')" append-to-body field="host" max-height="120px"
 							open-on-focus @select="option => selected = option">
-							<template slot-scope="props">
+							<template #default="props">
 								<div class="media is-align-items-center smb-media">
 									<div class="media-left is-flex is-align-items-center">
 										<b-icon icon="history"></b-icon>
@@ -78,6 +78,7 @@
 import events from '@/events/events';
 
 export default {
+	emits: ['close'],
 	props: {
 		item: {
 			type: Object,

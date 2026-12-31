@@ -56,12 +56,11 @@ export default {
 		}
 	},
 
-	filters: {
+	methods: {
 		toPercentText: function (value) {
 			return (100 * value).toFixed(1) + "%";
-		},
-
-	}
+		}
+	},
 }
 </script>
 

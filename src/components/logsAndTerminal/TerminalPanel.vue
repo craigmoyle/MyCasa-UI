@@ -8,9 +8,9 @@
 			</div>
 			<b-tooltip label="Download logs" position="is-bottom" size="is-small" type="is-black">
 				<b-icon v-show="showTabName === 'logs'" class="close-button" icon="downloads-outline" pack="casa"
-					@click.native="downloadSystemLog" />
+					@click="downloadSystemLog" />
 			</b-tooltip>
-			<b-icon class="close-button ml-2" icon="close-outline" pack="casa" @click.native="$emit('close');" />
+			<b-icon class="close-button ml-2" icon="close-outline" pack="casa" @click="$emit('close');" />
 
 		</header>
 		<!-- Modal-Card Header End -->
@@ -18,7 +18,7 @@
 		<!-- Modal-Card Body Start -->
 		<section class="modal-card-body " style="overflow:hidden">
 			<div class="is-flex-grow-1">
-				<b-tabs :animated="false" @input="onInput">
+				<b-tabs :animated="false" @update:model-value="onInput">
 					<b-tab-item :label="$t('Terminal')" value="terminal">
 						<terminal-card ref="terminal" :initWsUrl="wsUrl"></terminal-card>
 					</b-tab-item>
@@ -42,6 +42,7 @@ import LogsCard from './LogsCard.vue';
 import qs from "qs";
 
 export default {
+	emits: ['close'],
 	name: 'terminal-panel',
 	components: {
 		TerminalCard,
@@ -90,7 +91,7 @@ export default {
 			window.open(`/v2/casaos/health/logs?${qs.stringify(parameters)}`, '_self');
 		},
 	},
-	destroyed() {
+	unmounted() {
 		clearInterval(this.timer);
 	}
 }

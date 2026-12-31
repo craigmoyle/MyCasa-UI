@@ -1,10 +1,10 @@
 <script>
-import { ValidationObserver, ValidationProvider } from 'vee-validate'
-import '@/plugins/vee-validate'
+import { ValidationObserver, ValidationProvider } from '@/components/basicComponents/validation.js'
 import Business_ShowNewAppTag from '@/mixins/app/Business_ShowNewAppTag'
 import Business_LinkApp from '@/mixins/app/Business_LinkApp'
 
 export default {
+  emits: ['close', 'updateState'],
   components: { ValidationProvider, ValidationObserver },
   mixins: [Business_ShowNewAppTag, Business_LinkApp],
   props: {
@@ -163,7 +163,7 @@ export default {
           {{ panelTitle }}
         </h3>
       </div>
-      <b-icon class="close-button" icon="close-outline" pack="casa" @click.native="$emit('close');" />
+      <b-icon class="close-button" icon="close-outline" pack="casa" @click="$emit('close');" />
     </header>
     <!-- Modal-Card Header End -->
     <!-- Modal-Card Body Start -->
@@ -171,7 +171,7 @@ export default {
       <div class="node-card">
         <div class="mb-0">
           <ValidationObserver ref="ob1">
-            <ValidationProvider v-slot="{ errors, valid }" rules="required">
+            <ValidationProvider :value="hostname" v-slot="{ errors, valid }" rules="required">
               <b-field
                 :message="$t(errors)" :type="{ 'is-danger': errors[0], 'is-success': valid }"
                 class="is-flex-wrap-nowrap"
@@ -197,7 +197,7 @@ export default {
               </div>
             </div>
 
-            <ValidationProvider v-slot="{ errors, valid }" rules="required">
+            <ValidationProvider :value="name" v-slot="{ errors, valid }" rules="required">
               <b-field
                 :message="$t(errors)" :type="{ 'is-danger': errors[0], 'is-success': valid }"
                 class="is-flex-wrap-nowrap"

@@ -12,18 +12,18 @@
 				{{ message }}
 			</b-notification>
 			<ValidationObserver ref="observer" v-slot="{ handleSubmit }">
-				<ValidationProvider v-slot="{ errors, valid }" name="User" rules="required">
+				<ValidationProvider :value="username" v-slot="{ errors, valid }" name="User" rules="required">
 					<b-field :label="$t('Username')" :message="errors"
 							 :type="{ 'is-danger': errors[0], 'is-success': valid }"
 							 class="mt-3">
-						<b-input v-model="username" :autofocus="!username" type="text" v-on:keyup.enter.native="handleSubmit(login)"></b-input>
+						<b-input v-model="username" :autofocus="!username" type="text" v-on:keyup.enter="handleSubmit(login)"></b-input>
 					</b-field>
 				</ValidationProvider>
-				<ValidationProvider v-slot="{ errors, valid }" name="Password" rules="required|min:5" vid="password">
+				<ValidationProvider :value="password" v-slot="{ errors, valid }" name="Password" rules="required|min:5" vid="password">
 					<b-field :label="$t('Password')" :message="$t(errors)"
 							 :type="{ 'is-danger': errors[0], 'is-success': valid }" class="mt-2">
 						<b-input v-model="password" :autofocus="username" password-reveal
-								 type="password" v-on:keyup.enter.native="handleSubmit(login)"></b-input>
+								 type="password" v-on:keyup.enter="handleSubmit(login)"></b-input>
 					</b-field>
 				</ValidationProvider>
 				<b-button class="mt-5" expanded rounded type="is-primary" @click="handleSubmit(login)">{{ $t('Login') }}
@@ -35,8 +35,7 @@
 
 <script>
 import messageBusSocket from '@/service/messageBusSocket.js'
-import {ValidationObserver, ValidationProvider} from "vee-validate";
-import "@/plugins/vee-validate";
+import { ValidationObserver, ValidationProvider } from '@/components/basicComponents/validation.js'
 
 export default {
 
@@ -69,7 +68,7 @@ export default {
 			this.updateNotice = this.$buefy.snackbar.open({message: this.$t('Update finished. Please sign in again.'), type: 'is-success', indefinite: true})
 		}
 	},
-	beforeDestroy() {
+	beforeUnmount() {
 		// signed in: the notice would otherwise follow to the dashboard
 		this.updateNotice?.close()
 	},

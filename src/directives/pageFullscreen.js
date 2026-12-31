@@ -1,5 +1,5 @@
 // v-page-fullscreen="on": while on, the element lives in <body> so a transformed pop-up cannot clip it.
-// Vue 3's <Teleport :disabled> replaces this.
+// (A directive, not <Teleport>: it moves a component root without wrapping the template.)
 function apply(el, on) {
 	if (on && !el.pagePlaceholder) {
 		el.pagePlaceholder = document.createComment('page-fullscreen')
@@ -12,8 +12,8 @@ function apply(el, on) {
 }
 
 export default {
-	update: (el, { value }) => apply(el, value),
-	unbind(el) {
+	updated: (el, { value }) => apply(el, value),
+	unmounted(el) {
 		if (el.pagePlaceholder) el.remove()
 	},
 }

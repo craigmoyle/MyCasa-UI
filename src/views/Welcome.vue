@@ -37,28 +37,28 @@
 					</div>
 				</div>
 				<ValidationObserver ref="observer" v-slot="{ handleSubmit }">
-					<ValidationProvider v-slot="{ errors, valid }" name="User" rules="required">
+					<ValidationProvider :value="username" v-slot="{ errors, valid }" name="User" rules="required">
 						<b-field :label="$t('Username')" :message="$t(errors)"
 								 :type="{ 'is-danger': errors[0], 'is-success': valid }">
 							<b-input v-model="username" type="text"
-									 v-on:keyup.enter.native="handleSubmit(register)"></b-input>
+									 v-on:keyup.enter="handleSubmit(register)"></b-input>
 						</b-field>
 					</ValidationProvider>
-					<ValidationProvider v-slot="{ errors, valid }" name="Password" rules="required|min:5"
+					<ValidationProvider :value="password" v-slot="{ errors, valid }" name="Password" rules="required|min:5"
 										vid="password">
 						<b-field :label="$t('Password')" :message="$t(errors)"
 								 :type="{ 'is-danger': errors[0], 'is-success': valid }"
 								 class="mt-4">
 							<b-input v-model="password" password-reveal type="password"
-									 v-on:keyup.enter.native="handleSubmit(register)"></b-input>
+									 v-on:keyup.enter="handleSubmit(register)"></b-input>
 						</b-field>
 					</ValidationProvider>
-					<ValidationProvider v-slot="{ errors, valid }" name="Password Confirmation"
+					<ValidationProvider :value="confirmation" v-slot="{ errors, valid }" name="Password Confirmation"
 										rules="required|confirmed:password">
 						<b-field :label="$t('Confirm Password')" :message="$t(errors)"
 								 :type="{ 'is-danger': errors[0], 'is-success': valid }" class="mt-4">
 							<b-input v-model="confirmation" password-reveal type="password"
-									 v-on:keyup.enter.native="handleSubmit(register)"></b-input>
+									 v-on:keyup.enter="handleSubmit(register)"></b-input>
 						</b-field>
 					</ValidationProvider>
 					<b-button class="mt-5" expanded rounded type="is-primary" @click="handleSubmit(register)">
@@ -80,9 +80,8 @@
 
 <script>
 import messageBusSocket from '@/service/messageBusSocket.js'
-import {ValidationObserver, ValidationProvider} from "vee-validate";
-import "@/plugins/vee-validate";
-import LottieAnimation                          from "lottie-web-vue";
+import { ValidationObserver, ValidationProvider } from '@/components/basicComponents/validation.js'
+import LottieAnimation                          from "@/components/basicComponents/LottieAnimation.js";
 
 export default {
 

@@ -6,7 +6,7 @@ export default antfu(
     // Configures for antfu's config
     typescript: false,
     vue: {
-      vueVersion: 2
+      vueVersion: 3
     },
     unocss: false,
     markdown: true,

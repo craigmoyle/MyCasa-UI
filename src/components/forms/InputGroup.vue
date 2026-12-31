@@ -13,11 +13,11 @@
 
 		<div v-for="(item, index) in items" :key="'port' + index" class="port-item  mr-4">
 			<b-icon class="is-clickable" icon="close-outline" pack="casa" size="is-small"
-				@click.native="removeItem(index)"></b-icon>
+				@click="removeItem(index)"></b-icon>
 			<template v-if="index < 1">
 				<b-field grouped>
 					<b-field :label="$t(name2)" expanded>
-						<icon-input v-model="item.host" :placeholder="$t(name2)" :type="type" expanded></icon-input>
+						<icon-input v-model:vdata="item.host" :placeholder="$t(name2)" :type="type" expanded></icon-input>
 					</b-field>
 					<b-field :label="$t(name1)" expanded>
 						<b-input v-model="item.container" :placeholder="$t(name1)" expanded></b-input>
@@ -28,7 +28,7 @@
 			<template v-else>
 				<b-field grouped>
 					<b-field expanded>
-						<icon-input v-model="item.host" :placeholder="$t(name2)" :type="type" expanded></icon-input>
+						<icon-input v-model:vdata="item.host" :placeholder="$t(name2)" :type="type" expanded></icon-input>
 					</b-field>
 					<b-field expanded>
 						<b-input v-model="item.container" :placeholder="$t(name1)" expanded></b-input>

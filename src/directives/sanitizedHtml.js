@@ -12,8 +12,8 @@ function render(el, { value, arg }) {
 }
 
 export default {
-	inserted: render,
-	update(el, binding) {
+	mounted: render,
+	updated(el, binding) {
 		if (binding.value !== binding.oldValue) render(el, binding)
 	},
 }

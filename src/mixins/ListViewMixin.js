@@ -4,10 +4,7 @@ import events from '@/events/events';
 import VueBreakpointMixin from "@/mixins/breakpoint";
 
 export default {
-	model: {
-		prop: 'listData',
-		event: 'change'
-	},
+	emits: ['change', 'gotoFolder', 'showDetailModal', 'update:listData'],
 	mixins: [VueBreakpointMixin],
 	props: {
 		listData: Array,
@@ -268,7 +265,8 @@ export default {
 		 */
 		updateDatas() {
 			// this.$forceUpdate()
-			this.$emit("change", this.listData)
+			this.$emit('update:listData', this.listData)
+			this.$emit('change', this.listData) // the file panel counts the selection from this
 		},
 		/**
 		 * @description: Check file or folder state
@@ -286,7 +284,7 @@ export default {
 		},
 	},
 
-	beforeDestroy() {
+	beforeUnmount() {
 		document.body.removeEventListener('mousemove', this.onDragSelection)
 		document.body.removeEventListener('mouseup', this.onDragSelectionStop)
 		this.parentBox.removeEventListener("scroll", this.onScroll)

@@ -13,6 +13,7 @@
 </template>
 
 <script>
+import { markRaw } from "vue";
 import Uploader from 'simple-uploader.js'
 import { kebabCase } from '../common/utils'
 import UploaderBtn from './btn.vue'
@@ -83,13 +84,14 @@ export default {
 				return false
 			}
 		},
+		// Copies: the library changes its arrays in place, which Vue cannot see.
 		fileRemoved() {
-			this.files = this.uploader.files
-			this.fileList = this.uploader.fileList
+			this.files = [...this.uploader.files]
+			this.fileList = [...this.uploader.fileList]
 		},
 		filesSubmitted() {
-			this.files = this.uploader.files
-			this.fileList = this.uploader.fileList
+			this.files = [...this.uploader.files]
+			this.fileList = [...this.uploader.fileList]
 			this.$api.sys.getVersion().then(res => {
 				if (this.autoStart && res.status === 200) {
 					this.uploader.opts.headers.Authorization = this.$store.state.access_token || localStorage.getItem("access_token")
@@ -128,7 +130,7 @@ export default {
 		// eslint-disable-next-line vue/no-mutating-props
 		this.options.initialPaused = !this.autoStart
 		const uploader = new Uploader(this.options)
-		this.uploader = uploader
+		this.uploader = markRaw(uploader)
 		this.uploader.fileStatusText = this.fileStatusText
 		uploader.on('catchAll', this.allEvent)
 		uploader.on(FILE_ADDED_EVENT, this.fileAdded)
@@ -137,7 +139,7 @@ export default {
 		uploader.on('filesSubmitted', this.filesSubmitted)
 		uploader.on('fileError', this.fileErrorHandle)
 	},
-	destroyed() {
+	unmounted() {
 		const uploader = this.uploader
 		uploader.off('catchAll', this.allEvent)
 		uploader.off(FILE_ADDED_EVENT, this.fileAdded)

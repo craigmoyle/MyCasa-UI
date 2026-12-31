@@ -11,7 +11,7 @@
 			>
 				<h3 class="title is-header mb-0">{{ $t("Shared Folders") }}</h3>
 			</div>
-			<b-icon class="close-button" icon="close-outline" pack="casa" @click.native="$emit('close');" />
+			<b-icon class="close-button" icon="close-outline" pack="casa" @click="$emit('close');" />
 		</header>
 		<!-- Header End -->
 
@@ -41,10 +41,12 @@
 </template>
 
 <script>
+import { defineAsyncComponent } from "vue";
 import ShareListView from "./ShareListView.vue";
 import events        from "@/events/events";
 
 export default {
+	emits: ['close'],
 	data() {
 		return {
 			list: [],
@@ -54,7 +56,7 @@ export default {
 
 	components: {
 		ShareListView,
-		SidebarMenuButton: () => import("../components/SidebarMenuButton.vue"),
+		SidebarMenuButton: defineAsyncComponent(() => import("../components/SidebarMenuButton.vue")),
 	},
 
 	mounted() {

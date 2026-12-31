@@ -39,6 +39,7 @@
 
 <script>
 export default {
+	emits: ['close', 'reloadPath'],
 
 	props: {
 		initPath: String,

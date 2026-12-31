@@ -6,7 +6,7 @@
 			<div class="is-flex-grow-1">
 				<h3 class="title is-header">{{$t('Update completed')}}</h3>
 			</div>
-			<b-icon class="close-button" icon="close-outline" pack="casa" @click.native="$emit('close');" />
+			<b-icon class="close-button" icon="close-outline" pack="casa" @click="$emit('close');" />
 		</header>
 		<!-- Modal-Card Header End -->
 		<!-- Modal-Card Body Start -->
@@ -23,6 +23,7 @@
 import { marked } from 'marked'
 
 export default {
+	emits: ['close'],
 	props: {
 		changeLog: {
 			type: String,

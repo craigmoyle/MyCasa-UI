@@ -10,9 +10,8 @@
 				</transition>
 				<!-- Viewer End -->
 
-				<template>
 					<!-- NavBar Start -->
-					<b-sidebar ref="sidebar" :open.sync="isSideBarOpen" :overlay="isMobile" :position="sideBarPosition"
+					<b-sidebar ref="sidebar" v-model="isSideBarOpen" :overlay="isMobile" :position="sideBarPosition"
 						fullheight>
 						<div class="nav-bar is-flex is-flex-direction-column">
 							<div class="is-flex-grow-1 is-flex-shrink-1 nav-bar-top scrollbars-light">
@@ -130,7 +129,7 @@
 									<div class="is-flex-grow-1 has-text-left is-flex is-align-items-center">
 										<b-field class="ml-1 is-flex is-size-14px mb-0" expanded >
 											<b-checkbox v-model="isSelectAll" :class="selectState" size="is-small"
-												@input="handleSelect">
+												@update:model-value="handleSelect">
 												{{
 													selectState != "none"
 													? $t("select-items", selectLabel)
@@ -165,7 +164,7 @@
 									</div>
 									<!-- Drag and Drop Mask End -->
 
-									<component :is="listView" ref="listview" v-model="listData" :isLoading="isLoading"
+									<component :is="listView" ref="listview" v-model:listData="listData" :isLoading="isLoading"
 										@change="handelListChange" @gotoFolder="getFileList" @reload="reload"
 										@showDetailModal="showDetailModal">
 										<empty-holder v-if="isEmpty" @newFile="showNewFileModal"
@@ -203,7 +202,7 @@
 								<!-- Upload List End-->
 							</uploader>
 							<!-- Toolbar Start -->
-							<operation-toolbar v-model="isToolbarShow" @close="handleClose" @copy="handleCopy"
+							<operation-toolbar v-model:active="isToolbarShow" @close="handleClose" @copy="handleCopy"
 								@download="handleDownload" @move="handleMove" @remove="handleRemove"></operation-toolbar>
 							<!-- Toolbar End -->
 						</div>
@@ -215,7 +214,6 @@
 					</template>
 					<!-- Share Page End -->
 
-				</template>
 				<!-- Main Content End -->
 			</section>
 			<!-- Modal-Card Body End -->
@@ -227,6 +225,7 @@
 </template>
 
 <script>
+import { defineAsyncComponent, markRaw } from "vue";
 import orderBy from "lodash/orderBy";
 import dropRight from "lodash/dropRight";
 import isEqual from "lodash/isEqual";
@@ -271,6 +270,7 @@ import MergeStorages from "@/components/Storage/MergeStorages.vue";
 import { filterHidden, loadShowHidden, saveShowHidden } from "@/utils/hiddenFiles";
 
 export default {
+	emits: ['close'],
 	name: "file-panel",
 	mixins: [mixin, VueBreakpointMixin],
 	provide() {
@@ -286,9 +286,9 @@ export default {
 		Uploader,
 		UploaderUnsupport,
 		UploaderList,
-		CodeEditor: () => import("./viewers/CodeEditor.vue"),
-		VideoPlayer: () => import("./viewers/VideoPlayer.vue"),
-		ImageViewer: () => import("./viewers/ImageViewer.vue"),
+		CodeEditor: defineAsyncComponent(() => import("./viewers/CodeEditor.vue")),
+		VideoPlayer: defineAsyncComponent(() => import("./viewers/VideoPlayer.vue")),
+		ImageViewer: defineAsyncComponent(() => import("./viewers/ImageViewer.vue")),
 		EmptyHolder,
 		ErrorHolder,
 		OperationToolbar,
@@ -465,7 +465,7 @@ export default {
 		this.$EventBus.$on(events.SHOW_FILES_SIDEBAR, this.handleShowSideBar);
 		this.$EventBus.$on(events.HIDE_FILES_SIDEBAR, this.handleHideSideBar);
 	},
-	destroyed() {
+	unmounted() {
 		this.$EventBus.$off(events.SHOW_FILES_SIDEBAR, this.handleShowSideBar);
 		this.$EventBus.$off(events.HIDE_FILES_SIDEBAR, this.handleHideSideBar);
 		this.destroyedAction();
@@ -732,7 +732,8 @@ export default {
 		 * @return {*}
 		 */
 		setUploaderOpts() {
-			this.uploaderInstance = this.$refs.uploader.uploader;
+			// the library's own object: a reactive proxy would not be the object it compares against
+			this.uploaderInstance = markRaw(this.$refs.uploader.uploader);
 			this.assignUploadButtons();
 
 			this.uploaderInstance.on("fileAdded", (file) => {
@@ -806,7 +807,6 @@ export default {
 				this.isShowDetial = true;
 			} else {
 				this.$buefy.modal.open({
-					parent: this,
 					component: DetailModal,
 					hasModalCard: true,
 					customClass: "detail-panel file-modal",
@@ -833,7 +833,6 @@ export default {
 		showNewFolderModal() {
 			this.isModalOpen = true;
 			this.$buefy.modal.open({
-				parent: this,
 				component: NewFolderModal,
 				hasModalCard: true,
 				customClass: "new-folder-panel file-modal",
@@ -862,7 +861,6 @@ export default {
 		showNewFileModal() {
 			this.isModalOpen = true;
 			this.$buefy.modal.open({
-				parent: this,
 				component: NewFileModal,
 				hasModalCard: true,
 				customClass: "new-folder-panel file-modal",
@@ -892,7 +890,6 @@ export default {
 		showRenameModal(item) {
 			this.isModalOpen = true;
 			this.$buefy.modal.open({
-				parent: this,
 				component: RenameModal,
 				hasModalCard: true,
 				customClass: "rename-panel file-modal",
@@ -1028,7 +1025,6 @@ export default {
 
 		handleSelectShare() {
 			this.$buefy.modal.open({
-				parent: this,
 				component: SelectShareModal,
 				hasModalCard: true,
 				customClass: "share-detial-panel file-modal",
@@ -1048,7 +1044,6 @@ export default {
 		},
 		getShareLink(item) {
 			this.$buefy.modal.open({
-				parent: this,
 				component: ShareDetial,
 				hasModalCard: true,
 				customClass: "share-detial-panel file-modal",
@@ -1084,7 +1079,6 @@ export default {
 				console.log(e);
 			}
 			this.$buefy.modal.open({
-				parent: this,
 				component: MergeStorages,
 				hasModalCard: true,
 				canCancel: false,

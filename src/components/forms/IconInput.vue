@@ -1,7 +1,7 @@
 
 <template>
 	<b-input v-model="path" :placeholder="placeholder" expanded icon-right="image-filter-center-focus-strong"
-		icon-right-clickable @input="handleInput" @icon-right-click="selectFile"></b-input>
+		icon-right-clickable @update:model-value="handleInput" @icon-right-click="selectFile"></b-input>
 </template>
 
 <script>
@@ -10,15 +10,12 @@ import FilePanel from '../fileList/FilePanel.vue'
 const DATA_PATH = "/"
 const DEV_PATH = "/dev"
 export default {
+	emits: ['update:vdata'],
 	name: "iconInput",
 	props: {
 		vdata: String,
 		type: String,
 		placeholder: String
-	},
-	model: {
-		prop: 'vdata',
-		event: 'change'
 	},
 	data() {
 		return {
@@ -50,15 +47,14 @@ export default {
 	},
 	methods: {
 		handleInput() {
-			this.$emit('change', this.path)
-			this.$emit('input', this.path)
+			this.$emit('update:vdata', this.path)
+			this.$emit('update:vdata', this.path)
 		},
 		selectFile() {
 			this.showFileModal();
 		},
 		showFileModal() {
 			this.$buefy.modal.open({
-				parent: this,
 				component: FilePanel,
 				hasModalCard: true,
 				customClass: 'file-sel-modal',
@@ -69,8 +65,8 @@ export default {
 				events: {
 					'updatePath': (e) => {
 						this.path = e
-						this.$emit('change', this.path)
-						this.$emit('input', this.path)
+						this.$emit('update:vdata', this.path)
+						this.$emit('update:vdata', this.path)
 					}
 				},
 				props: {
