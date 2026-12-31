@@ -18,10 +18,12 @@ export default defineConfig(({ mode }) => {
 		css: {
 			preprocessorOptions: {
 				scss: {
-					api: 'legacy',
-					includePaths: [path('./node_modules'), path('./src/assets')],
+					api: 'modern-compiler',
+					loadPaths: [path('./node_modules'), path('./src/assets')],
 					additionalData: '@import "@/assets/scss/common/_variables.scss";\n@import "@/assets/scss/common/_color.scss";\n',
-					silenceDeprecations: ['legacy-js-api'],
+					// Bulma 0.9 is written in the old Sass dialect; these stay quiet until the move to Bulma 1.
+					quietDeps: true,
+					silenceDeprecations: ['import', 'global-builtin', 'color-functions', 'slash-div', 'if-function'],
 				},
 			},
 		},

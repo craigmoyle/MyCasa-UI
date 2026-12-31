@@ -47,7 +47,6 @@ const widgetsComponents = import.meta.glob('@/widgets/*.vue', { eager: true })
 
 export default {
 	emits: ['change', 'update:widgetsSettings'],
-	// eslint-disable-next-line vue/multi-word-component-names
 	name: "settings",
 	data() {
 		return {

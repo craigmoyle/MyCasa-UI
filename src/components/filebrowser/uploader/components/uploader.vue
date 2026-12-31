@@ -127,7 +127,6 @@ export default {
 		}
 	},
 	created() {
-		// eslint-disable-next-line vue/no-mutating-props
 		this.options.initialPaused = !this.autoStart
 		const uploader = new Uploader(this.options)
 		this.uploader = markRaw(uploader)

@@ -1,23 +1,17 @@
-// @ts-check
-import antfu from '@antfu/eslint-config'
+// Catches mistakes, not style: the Vue rules that flag code which would break at run time.
+import vue from 'eslint-plugin-vue'
+import globals from 'globals'
 
-export default antfu(
-  {
-    // Configures for antfu's config
-    typescript: false,
-    vue: {
-      vueVersion: 3
-    },
-    unocss: false,
-    markdown: true,
-  },
-  {
-    // Configures for eslint
-    name: 'vue2-apps',
-    rules: {
-      'vue/v-on-event-hyphenation': 'off',
-      'vue/require-explicit-emits': 'off',
-      "vue/no-deprecated-v-on-native-modifier": 'off',
-    },
-  },
-)
+export default [
+	{ ignores: ['build/**', 'public/**'] },
+	...vue.configs['flat/essential'],
+	{
+		files: ['**/*.{js,mjs,vue}'],
+		languageOptions: { ecmaVersion: 'latest', sourceType: 'module', globals: { ...globals.browser } },
+		rules: {
+			'vue/multi-word-component-names': 'off',
+			// Forms edit fields inside the objects they are given; only reassigning the prop itself fails.
+			'vue/no-mutating-props': ['error', { shallowOnly: true }],
+		},
+	},
+]

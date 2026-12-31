@@ -30,7 +30,6 @@ export const typeMap = {
 }
 const hasThumbImageType = ['png', 'jpg', 'jpeg', 'bmp', 'gif', 'webp', 'svg']
 
-// eslint-disable-next-line no-unused-vars
 const filePanelMap = {
 	'code-editor': union(typeMap['text-x-generic'], typeMap['text-markdown'], typeMap['application-vnd.ms-excel'].filter(e => e === 'csv'), typeMap['text-css'], typeMap['text-html'], typeMap['text-x-cmake'], typeMap['text-dockerfile']),
 	"video-player": union(typeMap['video-x-generic'], typeMap['audio-x-generic']),

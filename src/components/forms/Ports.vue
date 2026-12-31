@@ -13,7 +13,7 @@
 		</div>
 		<div v-for="(item, index) in items" :key="'port' + index + item.protocol" class="port-item mr-4">
 			<b-icon class="is-clickable" icon="close-outline" pack="casa" size="is-small" @click="removeItem(index)"></b-icon>
-			<ValidationObserver ref="ob" v-slot="{ invalid }" slim>
+			<ValidationObserver ref="ob" slim>
 					<b-field grouped >
 						<validation-provider :value="item.host_ip ? `${item.host_ip}:${item.published}` : item.published" v-if="showHostPost" v-slot="{ errors, valid }"
 							:rules="'yaml_port|not_in_ports:' + invalidPortsInUse(item.published, item.protocol)" slim>
