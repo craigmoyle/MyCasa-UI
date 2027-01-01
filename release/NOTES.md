@@ -2,6 +2,10 @@
 
 Released versions are described in the [README](../README.md). This file has the details of the changes (newest first).
 
+## v0.5.1
+
+The new-drive card no longer shows NaN, links to casaos.io pages are gone, and unused code is removed.
+
 ## v0.5.0
 
 Moved to Vue 3 (Vue 2 is end of life), with Buefy 1.0.2, Vue Router 4, Vuex 4 and Vue I18n 11. Built to look and behave as 0.4.37 did. The memory limit in an app's settings is now a plain slider.
