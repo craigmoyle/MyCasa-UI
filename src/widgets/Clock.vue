@@ -12,7 +12,6 @@
 import { formatTime } from "@/utils/formatTime";
 
 export default {
-	// eslint-disable-next-line vue/multi-word-component-names
 	name: "clock",
 	icon: "time-outline",
 	title: "Time",

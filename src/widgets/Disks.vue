@@ -75,7 +75,6 @@ import StorageManagerPanel from '@/components/Storage/StorageManagerPanel.vue'
 import { mixin } from '@/mixins/mixin';
 
 export default {
-	// eslint-disable-next-line vue/multi-word-component-names
 	name: 'disks',
 	icon: "storage-outline",
 	title: "Storage Status",

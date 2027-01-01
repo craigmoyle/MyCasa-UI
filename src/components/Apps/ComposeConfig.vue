@@ -391,7 +391,6 @@ export default {
       composeServicesItem.ports = this.makeArray(composeServicesItemInput.ports).map((item) => {
         if (isString(item)) {
           const regex
-            // eslint-disable-next-line regexp/no-misleading-capturing-group
             = /(^(?<host>(\d{1,3}\.){1,3}\d{1,3}):?)?(?<published>(\d{1,5})(-(\d{1,5}))?)(:(?<target>(\d{1,5})(-(\d{1,5}))?))?(\/(?<protocol>.*)$)?/
           const match = item.match(regex).groups
           const host_ip = match.host

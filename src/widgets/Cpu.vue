@@ -69,7 +69,6 @@ import { mixin } from "@/mixins/mixin";
 import RadialBar from "@/components/widgets/RadialBar.vue";
 
 export default {
-	// eslint-disable-next-line vue/multi-word-component-names
 	name: "cpu",
 	icon: "system-outline",
 	title: "System Status",

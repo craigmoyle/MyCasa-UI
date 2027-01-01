@@ -210,7 +210,6 @@ export default {
 			let res = message
 			try {
 				res = JSON.parse(message)
-				// eslint-disable-next-line no-empty
 			} catch (e) {
 
 			}
