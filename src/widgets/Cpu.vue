@@ -80,12 +80,10 @@ export default {
 
 	data() {
 		return {
-			timmer: null,
 			activeTab: 0,
 			showMore: false,
 			cpuCores: 0,
 			totalMemory: 0,
-			barHeight: 132,
 			cpuSeries: 0,
 			ramSeries: 0,
 			containerCpuList: [],

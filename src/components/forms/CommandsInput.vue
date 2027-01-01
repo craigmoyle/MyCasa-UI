@@ -31,9 +31,7 @@ export default {
 	components: {},
 	data() {
 		return {
-			isLoading: false,
 			items: this.vdata,
-			min: 0
 		}
 	},
 	props: {

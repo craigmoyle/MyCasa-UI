@@ -14,7 +14,6 @@
     "@icewhale/casaos-appmanagement-openapi": "0.4.10-alpha2",
     "@mdi/font": "^6.9.96",
     "@vueuse/components": "^10.2.1",
-    "@vueuse/core": "^10.2.1",
     "apexcharts": "^3.54.0",
     "axios": "^0.36.0",
     "buefy": "1.0.2",
@@ -37,7 +36,6 @@
     "viewerjs": "^1.11.7",
     "vue": "^3.5.0",
     "vue-advanced-cropper": "^2.8.9",
-    "vue-demi": "0.14.6",
     "vue-i18n": "^11.0.0",
     "vue-router": "^4.5.0",
     "vue3-apexcharts": "~1.7.0",
@@ -46,8 +44,7 @@
     "xterm": "^4.19.0",
     "xterm-addon-attach": "^0.6.0",
     "xterm-addon-fit": "^0.5.0",
-    "yaml": "^1.10.3",
-    "yamljs": "^0.3.0"
+    "yaml": "^1.10.3"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.2.0",

@@ -62,14 +62,6 @@ export default {
 	inject: ["filePanel"],
 
 	props: {
-		path: {
-			type: String,
-			default: "",
-		},
-		autoLoad: {
-			type: Boolean,
-			default: false,
-		},
 		isActive: {
 			type: Boolean,
 			default: true,
@@ -106,7 +98,6 @@ export default {
 	methods: {
 		getStorageList() {
 			this.getLocalStorage();
-			// this.getUsbStorage()
 			this.getNetworkStorage();
 		},
 		// Local Storage (include Mergerfs)
@@ -230,32 +221,6 @@ export default {
 				console.log(error.reponse.message);
 			}
 		},
-		// USB Storage
-		async getUsbStorage() {
-			try {
-				const usbListRes = await this.$api.disks.getUsbs();
-				const usbStorageArray = [];
-				usbListRes.data.data.forEach((item) => {
-					item.children.forEach((part) => {
-						usbStorageArray.push(part);
-					});
-				});
-				this.usbStorageList = usbStorageArray.map((storage) => {
-					return {
-						name: storage.name,
-						icon: "storage-USB",
-						pack: "casa",
-						path: storage.mount_point,
-						visible: true,
-						selected: true,
-						extensions: null,
-					};
-				});
-			} catch (error) {
-				this.isLoading = false;
-				console.log(error.reponse.message);
-			}
-		},
 
 
 		// umount usb storage
@@ -338,13 +303,11 @@ export default {
 	sockets: {
 		"local-storage:disk:added"() {
 			setTimeout(() => {
-				// this.getUsbStorage()
 				this.getLocalStorage();
 			}, 500);
 		},
 		"local-storage:disk:removed"() {
 			setTimeout(() => {
-				// this.getUsbStorage()
 				this.getLocalStorage();
 			}, 500);
 		},

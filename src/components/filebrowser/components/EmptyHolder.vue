@@ -47,9 +47,6 @@ export default {
 		});
 	},
 	methods: {
-		freshPath() {
-			this.filePanel.uploaderInstance.opts.query.path = this.filePanel.currentPath
-		}
 	}
 }
 </script>

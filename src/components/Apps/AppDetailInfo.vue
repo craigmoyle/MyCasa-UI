@@ -6,7 +6,6 @@ import YAML from 'yaml'
 import business_OpenThirdApp from '@/mixins/app/Business_OpenThirdApp'
 import business_ShowNewAppTag from '@/mixins/app/Business_ShowNewAppTag'
 import commonI18n from '@/mixins/base/common-i18n'
-import app from '@/App.vue'
 
 export default {
   emits: ['install', 'switchAppConfigContent'],
@@ -48,9 +47,6 @@ export default {
     }
   },
   computed: {
-    app() {
-      return app
-    },
     archTitle() {
       // 如果是 arm 默认显示 armv7
       if (this.arch === 'arm') {

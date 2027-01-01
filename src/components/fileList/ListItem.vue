@@ -35,13 +35,6 @@ export default {
 		}
 	},
 	computed: {
-		icon() {
-			if (this.IsDir) {
-				return "folder"
-			} else {
-				return "file"
-			}
-		}
 	},
 	methods: {
 		activeSelf() {

@@ -129,9 +129,6 @@ export default {
 	},
 
 	computed: {
-		close() {
-			return this.item == undefined
-		},
 		isWallpaperType() {
 			return this.item.is_dir ? false : wallpaperType.includes(this.getFileExt(this.item))
 		},

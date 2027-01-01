@@ -15,11 +15,7 @@ export default {
   inject: ['homeShowFiles'],
   data() {
     return {
-      notice: 'local-storage',
-      isLoading: false,
       noticesData: {},
-      dockerProgress: {},
-      totalPercentage: 0,
     }
   },
   computed: {
@@ -55,16 +51,10 @@ export default {
     this.getMessageFromLetter()
     this.initUIEventBus()
   },
-  mounted() {
-    this.WSHub = this.initMessageBus()
-  },
   beforeUnmount() {
     this.progressCards.stop()
   },
   beforeUnmount() {
-    for (const key in this.WSHub) {
-      this.WSHub[key].close()
-    }
     this.destroyUIEventBus()
   },
   methods: {
@@ -103,25 +93,6 @@ export default {
       const mounted = avail > 0 || /[^,]/.test(mount_point)
       return mounted ? `${this.renderSize(size - avail)} / ${this.renderSize(size)}` : this.renderSize(Number(size))
     },
-    createWS(domain) {
-      let socket
-      // reference:
-      socket = new WebSocket(`${this.$wsProtocol}//${this.$baseURL}/v2/message_bus/event/${domain}`)
-      socket.onopen = () => {
-        console.log('socket open')
-      }
-      socket.onclose = () => {
-        console.log('close socket')
-      }
-      socket.onerror = (e) => {
-        console.log('socket failure', e)
-      }
-      socket.onmessage = (event) => {
-        const eventJson = JSON.parse(event.data)
-        this.patchTransform(eventJson)
-      }
-      return socket
-    },
     initUIEventBus() {
       this.$EventBus.$on('casaUI:openInFiles', (path) => {
         this.homeShowFiles(path)
@@ -134,19 +105,6 @@ export default {
     destroyUIEventBus() {
       this.$EventBus.$off('casaUI:openInFiles')
       // this.$EventBus.$off('casaUI:openStorageManager');
-    },
-    triggerUIEventBus(event) {
-      const eventJson = JSON.parse(event)
-      this.$emit(eventJson.name, eventJson.propertyTypeList)
-    },
-    initMessageBus() {
-      // config files
-      const subscriptionMessageSourse = ['local-storage']
-      const WSHub = Object.create(null)
-      // subscriptionMessageSourse.forEach((item) => {
-      // 	WSHub[item] = this.createWS(item)
-      // })
-      return WSHub
     },
     getMessageFromLetter() {
       this.$api.users.getLetter().then((res) => {

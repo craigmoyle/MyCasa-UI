@@ -1,23 +1,15 @@
 <script>
-import { parse } from 'yaml'
 import { addTitleToYaml } from '@/utils/composeYaml'
 import composerize from 'composerize'
 
 export default {
-  props: {
-    netWorks: Array,
-    oriNetWorks: Array,
-    deviceMemory: Number,
-  },
   emits: ['update', 'close'],
   data() {
     return {
       activeTab: 0,
-      file: {},
       dropFiles: {},
       dockerCliCommands: '',
       dockerComposeCommands: '',
-      appFileLoaded: false,
       errors: '',
       dropText: this.$t('Drop your Docker Compose file here or click to upload'),
       uploadIcon: 'upload',
@@ -45,80 +37,9 @@ export default {
           this.$emit('close')
           break
         }
-        case 2:
-          if (this.appFileLoaded) {
-            this.errors = ''
-            this.$emit('close')
-          }
-          else {
-            this.errors = this.$t('Please import a valid App file')
-            this.parseError = true
-          }
-          break
       }
     },
 
-    volumeAutoCheck(containerPath, hostPath, appName) {
-      let finalHostPath = hostPath
-      const rootDir = '/DATA'
-      const checkArray = [
-        {
-          keywords: ['config'],
-          value: `/AppData/${appName}${containerPath}`,
-        },
-        {
-          keywords: ['tvshows', 'TV', 'tv'],
-          value: `/Media/TV Shows`,
-        },
-        {
-          keywords: ['movies', 'Movie', 'movie'],
-          value: `/Media/Movies`,
-        },
-        {
-          keywords: ['Music', 'music'],
-          value: `/Media/Music`,
-        },
-        {
-          keywords: ['download'],
-          value: `/Downloads`,
-        },
-        {
-          keywords: ['pictures', 'photo'],
-          value: `/Gallery`,
-        },
-        {
-          keywords: ['media'],
-          value: `/Media`,
-        },
-      ]
-      checkArray.forEach((item) => {
-        if (item.keywords.some((keywordsItem) => {
-          return containerPath.includes(keywordsItem)
-        })) {
-          finalHostPath = rootDir + item.value
-        }
-      })
-      return finalHostPath
-    },
-
-    /**
-     * @description: Make String to Array
-     * @param {*} foo
-     * @return {Array}
-     */
-    makeArray(foo) {
-      const newArray = (typeof (foo) == 'string') ? [foo] : foo
-      return (newArray === undefined) ? [] : newArray
-    },
-
-    checkYAML() {
-      const yaml = parse(this.dockerComposeCommands)
-      if (!(yaml?.name in yaml.services)) {
-        this.errors = this.$t('Please select a service name in the "services" and add it as the value of the top-level attribute "name" to serve as the main application.')
-        return false
-      }
-      return true
-    },
     onSelect(val) {
       const _this = this
       const reader = new FileReader()
@@ -135,25 +56,7 @@ export default {
         _this.dockerComposeCommands = this.result
       }
     },
-    clearInput() {
-      this.uploadIcon = 'upload'
-      this.dropText = this.$t('Drop your Docker Compose file here or click to upload')
-      this.appFileLoaded = false
-      this.$refs.importUpload.clearInput()
-      this.$buefy.toast.open({
-        duration: 3000,
-        message: this.$t('This is not a valid json file.'),
-        type: 'is-danger',
-      })
-      this.appFileLoaded = false
-    },
 
-    getNetworkModel(netName) {
-      const network = this.oriNetWorks.filter((net) => {
-        return net.name === netName
-      })
-      return (network.length > 0) ? network[0].name : this.oriNetWorks[0].name
-    },
   },
 }
 </script>
@@ -177,7 +80,7 @@ export default {
             <b-input v-model="dockerComposeCommands" :placeholder="$t('Notice: If there are multiple services, only the first set can be analyzed correctly')" class="import-area" type="textarea" />
           </b-field>
 
-          <b-upload ref="importUpload" v-model="dropFiles" accept=".yaml,.yml" drag-drop expanded @update:model-value="onSelect">
+          <b-upload v-model="dropFiles" accept=".yaml,.yml" drag-drop expanded @update:model-value="onSelect">
             <section class="section">
               <div class="content has-text-centered">
                 <p>
@@ -196,20 +99,6 @@ export default {
           </b-field>
         </b-tab-item>
 
-        <b-tab-item v-if="false" :label="$t('AppFile')">
-          <b-field :message="errors" :type="{ 'is-danger': !!errors }">
-            <b-upload ref="importUpload" v-model="dropFiles" accept="application/json" drag-drop expanded @update:model-value="onSelect">
-              <section class="section">
-                <div class="content has-text-centered">
-                  <p>
-                    <b-icon :icon="uploadIcon" size="is-large" />
-                  </p>
-                  <p>{{ dropText }}</p>
-                </div>
-              </section>
-            </b-upload>
-          </b-field>
-        </b-tab-item>
       </b-tabs>
     </section>
     <!-- Modal-Card Body End -->

@@ -31,7 +31,6 @@ export default {
     return {
       isLoading: true,
       hardwareInfoLoading: true,
-      user_id: localStorage.getItem('user_id') ? localStorage.getItem('user_id') : 1,
       isFileActive: false,
       barData: {},
       topBarAni: {
@@ -240,7 +239,7 @@ export default {
 
               <!-- Apps Start -->
               <section>
-                <AppSection ref="apps" />
+                <AppSection />
               </section>
               <!-- Apps End -->
 
@@ -288,24 +287,6 @@ export default {
 
     @include until-widescreen {
         width: calc(100% - 18rem);
-    }
-}
-
-.dark-bg {
-    position: fixed;
-    transition: all 0.3s ease;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 1);
-    z-index: 19;
-    opacity: 0;
-    visibility: hidden;
-
-    &.open {
-        opacity: 1;
-        visibility: visible;
     }
 }
 

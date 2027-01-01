@@ -22,9 +22,6 @@ export default {
 		data: String,
 	},
 	computed: {
-		buttonSzie() {
-			return this.$store.state.device == "mobile" ? 'is-small' : ''
-		},
 		buttonIcon() {
 			return this.fullscreen ? "fullscreen-exit" : "fullscreen"
 		}

@@ -50,24 +50,13 @@ export default {
 
 	async created() {
 		this.appDetailData = JSON.parse(this.$route.query.appDetailData)
-		const startRes = await this.startContainer()
+		await this.startContainer()
 		this.timer && clearInterval(this.timer)
 		this.timer = setInterval(this.check, 1000)
 		this.check()
 	},
 
 	methods: {
-		// Get container running state
-		async getContainerState() {
-			try {
-				let res = await this.$api.container.getState(this.appDetailData.name)
-				return res.data.data
-			} catch (error) {
-				return {
-					state: "error"
-				}
-			}
-		},
 		// Start container
 		async startContainer() {
 			try {

@@ -61,8 +61,6 @@ export default {
 	},
 	data() {
 		return {
-			isLoading: false,
-			min: 0
 		}
 	},
 	props: {
@@ -136,14 +134,6 @@ export default {
 			return false;
 		},
 
-		invalidPortsInUseRule(type) {
-			if (type === 'both') {
-				return (this.ports_in_use?.["udp"] || []).concat((this.ports_in_use?.["tcp"] || [])).join(',')
-			}
-			if (type) {
-				return (this.ports_in_use?.[type] || []).join(',')
-			}
-		},
 	},
 }
 </script>

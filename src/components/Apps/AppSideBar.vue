@@ -1,7 +1,7 @@
 <template>
 	<div class="app-sidebar" :class="{ 'no-event': isOpen }">
 		<transition :name="transitionName" @before-enter="beforeEnter" @after-enter="afterEnter" @enter="enter">
-			<div v-show="isOpen" ref="sidebarContent" class="sidebar-content" :class="rootClasses">
+			<div v-show="isOpen" class="sidebar-content" :class="rootClasses">
 				<slot :close="close"></slot>
 			</div>
 		</transition>
@@ -15,7 +15,6 @@ export default {
 	props: {
 		open: Boolean,
 		type: [String, Object],
-		overlay: Boolean,
 		position: {
 			type: String,
 			default: 'fixed',
@@ -40,15 +39,6 @@ export default {
 			type: Number,
 			default: () => 0
 		},
-		canCancel: {
-			type: [Array, Boolean],
-			default: () => ['escape', 'outside']
-		},
-		onCancel: {
-			type: Function,
-			default: () => {
-			}
-		},
 
 	},
 	data() {
@@ -56,9 +46,7 @@ export default {
 			isOpen: this.open,
 			isDelayOver: false,
 			transitionName: null,
-			animating: true,
-			savedScrollTop: null,
-			hasLeaved: false
+			animating: true
 		}
 	},
 	computed: {
@@ -78,15 +66,6 @@ export default {
 				'is-hidden-mobile': this.mobile === 'hide',
 				'is-fullwidth-mobile': this.mobile === 'fullwidth'
 			}]
-		},
-		cancelOptions() {
-			let options;
-			if (typeof this.canCancel === 'boolean') {
-				options = this.canCancel ? ['escape', 'outside'] : [];
-			} else {
-				options = this.canCancel;
-			}
-			return options;
 		},
 		isStatic() {
 			return this.position === 'static'
@@ -129,30 +108,6 @@ export default {
 
 		},
 
-		onHover() {
-			if (this.delay) {
-				this.hasLeaved = false
-				this.timer = setTimeout(() => {
-					if (!this.hasLeaved) {
-						this.isDelayOver = true
-					}
-					this.timer = null
-				}, this.delay)
-			} else {
-				this.isDelayOver = false
-			}
-		},
-		onHoverLeave() {
-			this.hasLeaved = true
-			this.timer = null
-			this.isDelayOver = false
-		}
-	},
-	created() {
-		if (typeof window !== 'undefined') {
-			document.addEventListener('keyup', this.keyPress)
-			document.addEventListener('click', this.clickedOutside)
-		}
 	},
 	mounted() {
 		if (typeof window !== 'undefined') {
@@ -160,16 +115,6 @@ export default {
 				document.body.appendChild(this.$el)
 			}
 		}
-
-
-	},
-	beforeUnmount() {
-		if (typeof window !== 'undefined') {
-			document.removeEventListener('keyup', this.keyPress)
-			document.removeEventListener('click', this.clickedOutside)
-
-		}
-
 	}
 }
 </script>
@@ -186,14 +131,6 @@ export default {
 
 	&.no-event {
 		pointer-events: all;
-	}
-
-	&.h-100 {
-		height: 100% !important;
-	}
-
-	&.w-100 {
-		width: 100% !important;
 	}
 
 	.sidebar-content {

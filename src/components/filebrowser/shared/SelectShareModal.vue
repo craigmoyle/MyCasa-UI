@@ -205,11 +205,6 @@ export default {
 			align-items: center;
 			font-size: 14px;
 
-			.arrow-container {
-				width: 24px;
-				height: 24px;
-			}
-
 			span {
 				overflow: hidden;
 				white-space: nowrap;

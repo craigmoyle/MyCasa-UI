@@ -26,24 +26,9 @@ const folder = {
 		});
 	},
 
-	// rename folder
-	rename(old_path, new_path) {
-		return api.put(`${PREFIX}/name`, {
-			old_path: old_path,
-			new_path: new_path
-		});
-	},
-
 	// get folder size
 	getFolderSize(path) {
 		return api.get(`${PREFIX}/size`, {
-			path: path
-		});
-	},
-
-	// count folder
-	getFolderCount(path) {
-		return api.get(`${PREFIX}/count`, {
 			path: path
 		});
 	},

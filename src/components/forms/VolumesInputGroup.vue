@@ -54,8 +54,6 @@ export default {
 	},
 	data() {
 		return {
-			isLoading: false,
-			min: 0
 		}
 	},
 	props: {

@@ -34,7 +34,6 @@ export default {
 	},
 	data() {
 		return {
-			isWelcome: false,
 			backgroundStyleObj: {
 				backgroundImage: localStorage.getItem("wallpaper") ? `url(${this.parseUrl(localStorage.getItem("wallpaper"))})` : `url(${this.$store.state.wallpaperObject.path})`
 			},

@@ -4,7 +4,6 @@ import AppSideBar from './AppSideBar.vue'
 import ImportPanel from '../forms/ImportPanel.vue'
 import LottieAnimation from '@/components/basicComponents/LottieAnimation.js'
 import uniq from 'lodash/uniq'
-import isNull from 'lodash/isNull'
 import orderBy from 'lodash/orderBy'
 import debounce from 'lodash/debounce'
 import { saveFile } from '@/utils/saveFile'
@@ -19,7 +18,6 @@ import AppDetailInfo from '@/components/Apps/AppDetailInfo.vue'
 import ComposeConfig from '@/components/Apps/ComposeConfig.vue'
 import business_OpenThirdApp from '@/mixins/app/Business_OpenThirdApp'
 import business_ShowNewAppTag from '@/mixins/app/Business_ShowNewAppTag'
-import AppsInstallationLocation from '@/components/Apps/AppsInstallationLocation'
 
 const data = [
   'AUDIT_CONTROL',
@@ -59,7 +57,6 @@ export default {
     AppSideBar,
     LottieAnimation,
     Carousel,
-    AppsInstallationLocation,
     ComposeConfig,
     ValidationObserver,
     ValidationProvider,
@@ -94,19 +91,14 @@ export default {
   data() {
     return {
       timer: 0,
-      data: [],
       isLoading: true,
-      isFetching: false,
       isLoadError: false,
       loadErrorStep: 0,
       isFirst: true,
-      errorType: 1,
       currentInstallAppName: null,
       currentInstallAppError: false,
       currentInstallAppType: null,
       currentInstallAppText: '',
-      currentInstallAppProgress: {},
-      currentInstallAppProgressTotals: {},
 
       sidebarOpen: false,
       cancelButtonText: 'Cancel',
@@ -122,11 +114,7 @@ export default {
       dockerComposeCommands: '',
       dockerComposeServiceName: '',
 
-      pageIndex: 1,
-      pageSize: 5,
-      listTotal: 0,
       pageList: {},
-      communityList: {},
       recommendList: {},
       currentSlide: 0,
       currentInstallId: '',
@@ -148,14 +136,6 @@ export default {
         { icon: '', slash: 'new', name: 'New' },
         { icon: '', slash: 'name', name: 'Name' },
       ],
-      storeQueryData: {
-        index: 1,
-        category: 'All',
-        authorType: 'All',
-        type: 'rank',
-        key: this.searchKey,
-        pageSize: 5,
-      },
       //  App Detail info
       appDetailData: {
         title: { en_us: '' },
@@ -166,27 +146,6 @@ export default {
       // unusable: false, // computer unusable
       architectures: [],
 
-      // APPs Installation Location - requirement document
-      storageData: [
-        {
-          name: 12,
-          isSystem: true,
-          fsType: 'fsType',
-          diskName: 'diakname',
-          availSize: '1024',
-          disk_type: 'type',
-          path: 'path',
-          mount_point: 'mount_point',
-          usePercent: 20,
-          model: 'model',
-          size: 123,
-          health: true,
-          temperature: 100,
-        },
-      ],
-      storage_item_scence: 'select installation location',
-      isFirstInstall: false,
-      installationLocation: '',
       totalPercentage: 0,
       installedList: [],
       counterPatchGetStoreList: 0,
@@ -228,18 +187,6 @@ export default {
     },
     currentInstallAppTextClass() {
       return this.currentInstallAppError ? 'has-text-danger' : 'has-text-black'
-    },
-    unuseable() {
-      if (this.architectures.length === 0 || !this.arch) {
-        return false
-      }
-      return !this.architectures.includes(this.arch)
-    },
-    archTitle() {
-      if (this.arch === 'arm') {
-        return 'armv7'
-      }
-      return this.arch
     },
     filteredPageList() {
       if (Object.keys(this.pageList).length === 0)
@@ -342,13 +289,6 @@ export default {
       this.showAppDetial(this.storeId)
     }
 
-    // 这是 选择应用安装位置。 这块功能不被使用，暂且保留。
-    // close the function - APPs Installation Location
-    // prepare data - APPs Installation Location requirement document
-    // this.getDiskList();
-    // close the function - APPs Installation Location
-    // this.askInstallationLocation();
-
     // get architecture
     this.arch = localStorage.getItem('arch')
     if (!this.arch) {
@@ -405,13 +345,6 @@ export default {
     setCSSVHVar() {
       const vh = window.innerHeight * 0.01
       document.documentElement.style.setProperty('--vh', `${vh}px`)
-    },
-
-    // this.cateMenu : {name: 'appstore', title: 'App Store', icon: 'mdi-apps', component: 'AppStore'}
-    // param : this.cateMenu.name
-    getCateIcon(name) {
-      const tempO = this.cateMenu.find(item => item.name == name) || { font: 'mdi-apps' }
-      return tempO.font
     },
 
     /**
@@ -638,24 +571,6 @@ export default {
           })
         })
     },
-    /**
-     * @description: Format AppStore tip datas
-     * @param {data}
-     * @return {html} Str
-     */
-    formatTips(data) {
-      let html = ''
-      if (!isNull(data) && data != '') {
-        JSON.parse(data).forEach((item) => {
-          html += `<span class=' is-size-14px un-break-word'>${item.content}</span>`
-          if (item.value != '') {
-            html += `<span class='tag is-primary ml-1'>${item.value}</span>`
-          }
-          html += '<br/>'
-        })
-      }
-      return html
-    },
 
     /**
      * @description: Back to prev Step
@@ -664,16 +579,6 @@ export default {
      */
     prevStep() {
       this.currentSlide--
-    },
-
-    /**
-     * @description: Validate form async
-     * @param {object} ref ref of component
-     * @return {boolean}
-     */
-    async checkStep(ref) {
-      const isValid = await ref.validate()
-      return isValid
     },
 
     /**
@@ -887,39 +792,6 @@ export default {
     },
 
     /**
-     * @description: change uuid to var
-     * @param {*} function
-     * @return {data} Object
-     */
-
-    uuid2var(data) {
-      data.volumes.forEach((item) => {
-        item.host = item.host.replace(this.id, '$AppID')
-      })
-      data.devices.forEach((item) => {
-        item.host = item.host.replace(this.id, '$AppID')
-      })
-      return data
-    },
-
-    /**
-     * @description: Get Network name from network list
-     * @param {*}
-     * @return {*} String
-     */
-    getNetworkName(netId) {
-      if (netId == '') {
-        return 'bridge'
-      }
-      else {
-        const network = this.tempNetworks.filter((net) => {
-          return net.name == netId
-        })
-        return network[0].name
-      }
-    },
-
-    /**
      * @description: Show Terminal & Logs panel
      * @return {*} void
      */
@@ -948,94 +820,6 @@ export default {
         })
         .catch((err) => {
           console.log('$openAPI.appManagement.compose.composeAppContainers', err.response)
-        })
-    },
-
-    async getDiskList() {
-      try {
-        const storageRes = await this.$api.storage.list({ system: 'show' })
-        const storageArray = []
-        storageRes.data.data.forEach((item) => {
-          item.children.forEach((part) => {
-            part.disk = item.path
-            part.diskName = item.disk_name
-            storageArray.push(part)
-          })
-        })
-        this.storageData = storageArray.map((storage) => {
-          return {
-            name: storage.label,
-            isSystem: storage.diskName == 'System',
-            fsType: storage.type,
-            size: storage.size,
-            availSize: storage.avail,
-            usePercent: 100 - Math.floor((storage.avail * 100) / storage.size),
-            diskName: storage.drive_name,
-            path: storage.path,
-            mount_point: storage.mount_point,
-            disk: storage.disk,
-          }
-        })
-      }
-      catch (error) {
-        console.log(error.response.message)
-      }
-    },
-
-    getSelection(val) {
-      this.installationLocation = val
-    },
-
-    async askInstallationLocation() {
-      try {
-        // get docker info
-        const { data } = await this.$api.container.getInstallationLocation()
-        switch (data.success) {
-          case 200:
-          case 400:
-          default:
-            this.isFirstInstall = !data.data.docker_root_dir
-            break
-        }
-      }
-      catch (err) {
-        console.log(`${err} in askInstallationLocation`)
-      }
-    },
-
-    async submitInstallationLocation(val) {
-      this.isLoading = true
-      let path = ''
-      if (val === '/') {
-        path = `${val}var/lib/docker`
-      }
-      else {
-        path = `${val}/docker`
-      }
-      try {
-        await this.$api.folder.create(path)
-      }
-      catch (e) {
-        this.$buefy.toast.open({
-          message: this.$t('Error when creating installation path for apps'),
-          type: 'is-danger',
-        })
-        return
-      }
-
-      this.$api.container
-        .putInstallationLocation(path)
-        .then((data) => {
-          this.isLoading = false
-          this.isFirstInstall = data.data.docker_root_dir
-        })
-        .catch((err) => {
-          this.isLoading = false
-          console.log(`${err} in submitInstallationLocation`)
-          this.$buefy.toast.open({
-            message: err.message,
-            type: 'is-danger',
-          })
         })
     },
 
@@ -1145,48 +929,11 @@ export default {
 
 <template>
   <div
-    :class="{ 'narrow': currentSlide > 0, 'card-width': isFirstInstall, '_stepStoreList': currentSlide === 0 }"
+    :class="{ 'narrow': currentSlide > 0, '_stepStoreList': currentSlide === 0 }"
     class="modal-card"
   >
-    <!--    first setting！！ apps installation location -->
-    <template v-if="isFirstInstall">
-      <header class="modal-card-head b-line">
-        <div class="is-flex-grow-1">
-          <h3 class="is-flex-grow-1 title is-3 pri-line-height has-text-black">
-            {{ $t('Apps Installation Location') }}
-          </h3>
-        </div>
-        <b-icon
-          class="close-button"
-          icon="close-outline"
-          pack="casa"
-          @click="
-            $emit('close');
-            $messageBus('appstore_close')
-          "
-        />
-      </header>
-      <p class="modal-card-body">
-        {{ $t('Please choose a location with enough storage space and stable connection.') }}
-        <span class="has-text-danger">
-          {{ $t('(Cannot be changed)') }}
-        </span>
-      </p>
-
-      <section class="modal-card-body is-overlay">
-        <AppsInstallationLocation
-          v-for="(item, index) in storageData"
-          :key="`storage${index}`"
-          :item="item"
-          :scence="storage_item_scence"
-          @selection="getSelection"
-        />
-      </section>
-    </template>
-    <!--    first setting have done!! -->
-    <template v-else>
       <!-- Sidebar Start -->
-      <AppSideBar v-model:open="sidebarOpen" :overlay="true" :right="true" position="absolute">
+      <AppSideBar v-model:open="sidebarOpen" :right="true" position="absolute">
         <template #default="{ close }">
           <AppDetailInfo
             :app-detail-data="appDetailData"
@@ -1530,83 +1277,6 @@ export default {
 
           <!-- App list End -->
 
-          <!-- Community App List Start -->
-          <template v-if="communityList.length > 0">
-            <h3 class="title is-5 has-text-weight-normal">
-              {{ $t('Community Apps') }}
-            </h3>
-            <h3 class="subtitle is-7 has-text-grey-light">
-              {{
-                $t(
-                  'From community contributors, not optimized for CasaOS, but provides a basic App nexperience.',
-                )
-              }}
-            </h3>
-
-            <div class="columns f-list is-multiline is-mobile pb-3 mb-5">
-              <div
-                v-for="(item, index) in communityList"
-                :key="index + item.title + item.id"
-                class="column is-one-quarter"
-              >
-                <div class="is-flex is-align-items-center">
-                  <div class="mr-4 is-clickable" @click="showAppDetial(item.id)">
-                    <b-image
-                      :src="item.icon"
-                      :src-fallback="$asset('img/app/default.svg')"
-                      class="is-64x64 icon-shadow"
-                      webp-fallback=".jpg"
-                    />
-                  </div>
-                  <div
-                    class="is-flex-grow-1 mr-4 is-clickable"
-                    @click="
-                      showAppDetial(item.id);
-                      $messageBus('appstorecommunity_detail', item.title)
-                    "
-                  >
-                    <h6 class="title is-6 mb-2">
-                      {{ item.title }}
-                    </h6>
-                    <p class="is-size-7 two-line">
-                      {{ item.tagline }}
-                    </p>
-                  </div>
-                </div>
-                <div class="mt-1 ml-7 is-flex is-align-items-center">
-                  <div class="is-flex-grow-1 is-size-7 has-text-grey-light">
-                    {{ item.category }}
-                  </div>
-                  <b-button
-                    v-if="installedList.includes(item.id)"
-                    :loading="item.id == currentInstallId"
-                    rounded
-                    size="is-small"
-                    type="is-primary is-light"
-                    @click="openThirdContainerByAppInfo(item)"
-                  >
-                    {{ $t('launch-and-open') }}
-                  </b-button>
-                  <b-button
-                    v-else
-                    :disabled="!item.architectures?.includes(arch)"
-                    :loading="item.id == currentInstallId"
-                    rounded
-                    size="is-small"
-                    type="is-primary is-light"
-                    @click="
-                      quickInstall(item.id);
-                      $messageBus('appstorecommunity_install', item.title)
-                    "
-                  >
-                    {{ $t('Install') }}
-                  </b-button>
-                </div>
-              </div>
-            </div>
-          </template>
-
-          <!-- Community App List End -->
         </template>
         <template v-else>
           <div class="is-flex is-align-items-center is-justify-content-center mt-6 mb-6">
@@ -1736,7 +1406,6 @@ export default {
       <!-- App Install Process End -->
       <b-loading v-model="isLoading" :can-cancel="false" :is-full-page="false" />
       <!-- Modal-Card Body End -->
-    </template>
     <!-- Modal-Card Footer Start -->
     <footer
       :class="{ 'is-justify-content-center': currentSlide == 0 }"
@@ -1780,14 +1449,6 @@ export default {
             rounded
             type="is-primary"
             @click="$emit('close')"
-          />
-          <b-button
-            v-if="isFirstInstall"
-            :label="$t('Submit')"
-            :loading="isLoading"
-            rounded
-            type="is-primary"
-            @click="submitInstallationLocation(installationLocation)"
           />
         </div>
     </footer>
@@ -2034,28 +1695,8 @@ export default {
     }
 }
 
-.pri-line-height {
-    line-height: 1.875rem;
-}
-
-.pri-message-alert {
-    height: 2rem;
-    margin-top: 0.5rem;
-    margin-bottom: 1rem;
-    background: #fff6e5;
-    border-radius: 0.25rem;
-    color: #d99000;
-    font-size: 0.875rem;
-    font-style: normal;
-}
-
 .is-overlay {
     overflow: overlay;
-}
-
-.card-width {
-    max-width: 35rem;
-    min-width: 30rem;
 }
 </style>
 
@@ -2100,18 +1741,6 @@ export default {
 ._dropdown {
     height: 2rem;
     border-radius: 0.25rem;
-
-    ._dropdown__typeIcon {
-        margin-left: 0.625rem;
-        width: 18px;
-        height: 18px;
-    }
-
-    ._dropdown__stateIcon {
-        margin-right: 0.625rem;
-        width: 16px;
-        height: 16px;
-    }
 
     ._dropdown__item {
         margin-bottom: 2px;

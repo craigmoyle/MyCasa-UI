@@ -81,8 +81,6 @@ export default {
 	},
 	data() {
 		return {
-			isFormating: false,
-			isRemoving: false
 		}
 	},
 	computed: {
@@ -168,12 +166,6 @@ export default {
 	background-color: hsla(208, 16%, 98%, 1);
 	border: 1px solid hsla(208, 16%, 91%, 1);
 	border-radius: 12px;
-
-	.combination-title {
-		background-color: hsla(208, 16%, 98%, 1);
-		border: 1px solid hsla(208, 16%, 91%, 1);
-		border-radius: 4px;
-	}
 
 	.tag {
 		background-color: hsla(208, 16%, 98%, 1);

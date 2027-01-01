@@ -119,33 +119,6 @@ export default {
 		margin: 1.25rem 0;
 	}
 
-	.circle-btn {
-		background: rgba(123, 123, 123, 0.16);
-		backdrop-filter: blur(24px);
-		color: #fff;
-		font-size: 1rem;
-		height: 2.25rem;
-		width: 2.25rem;
-		padding-left: 0 !important;
-		padding-right: 0 !important;
-
-		&:hover,
-		&:active {
-			outline: none;
-			color: #fff;
-			opacity: 0.8;
-		}
-
-		&:focus {
-			color: #fff;
-			border-color: #fff;
-		}
-
-		&:focus:not(:active) {
-			box-shadow: none;
-		}
-	}
-
 	.dropdown {
 		display: block !important;
 

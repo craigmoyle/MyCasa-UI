@@ -66,7 +66,7 @@
 		<footer class="modal-card-foot is-flex is-align-items-center">
 			<div class="is-flex-grow-1"></div>
 			<div>
-				<b-button :disabled="risk" :label="$t('Connect')" :loading="isConnecting" expaned rounded type="is-primary"
+				<b-button :label="$t('Connect')" :loading="isConnecting" expaned rounded type="is-primary"
 					@click="connect" />
 			</div>
 		</footer>
@@ -80,10 +80,6 @@ import events from '@/events/events';
 export default {
 	emits: ['close'],
 	props: {
-		item: {
-			type: Object,
-			default: () => ({})
-		},
 	},
 	data() {
 		return {
@@ -93,8 +89,6 @@ export default {
 			username: "",
 			password: "",
 			selected: null,
-			risk: false,
-			data: [],
 			guestName: "guest",
 			guestPass: "guest"
 		}

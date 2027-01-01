@@ -27,14 +27,6 @@ export default {
 		TreeListItem,
 	},
 	props: {
-		path: {
-			type: String,
-			default: ""
-		},
-		autoLoad: {
-			type: Boolean,
-			default: false
-		},
 		isActive: {
 			type: Boolean,
 			default: true

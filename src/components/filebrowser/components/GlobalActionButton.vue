@@ -58,9 +58,6 @@ export default {
 				this.filePanel.uploaderInstance.assignBrowse(document.getElementById('upfolder-btn'), true)
 			});
 		},
-		freshPath() {
-			this.filePanel.uploaderInstance.opts.query.path = this.filePanel.currentPath
-		}
 	},
 }
 </script>

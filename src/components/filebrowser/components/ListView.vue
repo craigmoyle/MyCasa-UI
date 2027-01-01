@@ -106,10 +106,6 @@ export default {
 	mixins: [mixin, ListViewMixin, BreakpointMixin],
 	data() {
 		return {
-			cols: 1000,
-			colStyle: {
-				width: "",
-			},
 			headerList: [
 				{
 					text: 'File name',

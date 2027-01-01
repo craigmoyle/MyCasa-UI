@@ -149,16 +149,6 @@ export default {
       }
     },
 
-    async updateUserInfo() {
-      try {
-        const userRes = await this.$api.users.getUserInfo()
-        this.$store.commit('SET_USER', userRes.data.data)
-        this.goto(1)
-      }
-      catch (error) {
-        console.error(error.response.message)
-      }
-    },
     async saveUser() {
       this.isLoading = true
       try {
