@@ -40,7 +40,6 @@ const subscribe = (event, fn) => {
 }
 const componentState = ref("init")
 const ignoreElRef = ref(null)
-const sourceDorpRef = ref(null)
 const onClickOutsideHandler = [
 	(ev) => {
 		changeInputState(true)
@@ -88,13 +87,6 @@ function unregisterAppStore(id) {
 		operationSourceName.value = -1;
 		removeLoadingState.value = false;
 	})
-}
-
-function redirectURL() {
-	if (sourceDorpRef.value) {
-		sourceDorpRef.value.toggle();
-	}
-	window.open("https://awesome.casaos.io/content/3rd-party-app-stores/list.html", "_blank", "noopener");
 }
 
 function activeInput() {
@@ -169,7 +161,7 @@ onBeforeUnmount(() => {
 			</b-button>
 			<div v-else-if="componentState === 'second_list_state'" key="2">
 				<b-dropdown aria-role="menu" position="is-bottom-left" class="file-dropdown source-dropdown"
-					animation="fade1" :close-on-click="false" ref="sourceDorpRef">
+					animation="fade1" :close-on-click="false">
 					<template #trigger="{ active }">
 						<b-button icon-pack="casa" :icon-right="active ? 'up-outline' : 'down-outline'">
 							{{ props.totalApps }} apps
@@ -198,23 +190,12 @@ onBeforeUnmount(() => {
 						}}
 						</span>
 					</b-dropdown-item>
-					<b-dropdown-item @click="redirectURL">
-						<span class="one-line"> {{
-							$t("More")
-						}}
-						</span>
-					</b-dropdown-item>
 				</b-dropdown>
 			</div>
 			<div v-else-if="componentState === 'active_input_state'" key="3" class="is-flex is-align-items-center">
 				<b-field class="mb-0">
 					<b-input class="_sources_input" ref="inputSourceURL" v-model="url" :disabled="addLoadingState"
 						v-on:keyup.enter="registerAppStore(url)"></b-input>
-					<b-tooltip label="Get more apps" position="is-bottom" class="add-tooltip" type="is-dark"
-						:class="{ disabled: addLoadingState }">
-						<b-icon class="is-clickable" icon="question-outline" pack="casa" size="is-small"
-							@click="redirectURL" />
-					</b-tooltip>
 					<p class="control">
 						<b-button class="_sources_input" @click="registerAppStore(url)" :loading="addLoadingState">{{
 							$t("Add") }}</b-button>
@@ -229,17 +210,6 @@ onBeforeUnmount(() => {
 .source-dropdown {
 	::v-deep .dropdown-menu {
 		min-width: 11rem !important;
-	}
-}
-
-.add-tooltip {
-	border-top: 1px solid #CFCFCF !important;
-	border-bottom: 1px solid #CFCFCF !important;
-	align-items: center !important;
-	padding-right: 0.25rem;
-
-	&.disabled {
-		background-color: hsl(0, 0%, 96%) !important;
 	}
 }
 

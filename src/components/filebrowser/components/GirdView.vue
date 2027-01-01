@@ -68,7 +68,7 @@
 		</div>
 
 		<!-- Context Menu Start -->
-		<context-menu ref="ctxMenu" @reload="$emit('reload')"></context-menu>
+		<context-menu ref="ctxMenu"></context-menu>
 		<!-- Context Menu End -->
 	</div>
 </template>
@@ -81,7 +81,6 @@ import ContextMenu   from "./ContextMenu.vue";
 import IconContainer from "./IconContainer.vue";
 
 export default {
-	emits: ['reload'],
 	name: "gird-view",
 	mixins: [mixin, ListViewMixin],
 	components: {

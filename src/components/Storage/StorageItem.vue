@@ -38,9 +38,6 @@
 						  rounded size="is-small" @click="removeStorage(item.disk)"> {{ $t('Remove') }}
 				</b-button>
 			</div>
-			<p v-else-if="item.usePercent >= 80" class="has-text-right is-flex is-flex-direction-column-reverse">
-				<a rel="noopener" href="https://wiki.casaos.io/zh/guides" target="_blank">{{ $t("Free up storage") }}</a>
-			</p>
 		</div>
 		<b-progress :type="getProgressType(item.usePercent)" :value="item.usePercent || 0"
 					class="ml-3 mr-3" size="is-small"></b-progress>

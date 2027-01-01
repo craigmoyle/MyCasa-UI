@@ -21,9 +21,9 @@ test('no source file references a removed external host', () => {
 })
 
 // MyCasa links to its own repository: no IceWhale GitHub or Discord link may come back (translations included).
-const UPSTREAM_LINKS = /discord\.(gg|com)|(github|githubusercontent)\.com\/IceWhaleTech/i
+const UPSTREAM_LINKS = /discord\.(gg|com)|(github|githubusercontent)\.com\/IceWhaleTech|(awesome|wiki)\.casaos\.io/i
 
-test('no upstream GitHub or Discord link', () => {
+test('no upstream GitHub, Discord, wiki or store-list link', () => {
 	const files = [...walk('src', [], /\.(vue|js|json|css|scss)$/), ...walk('public', [], /\.(html|js|json|css|webmanifest|xml)$/)]
 	expect(files.filter((f) => UPSTREAM_LINKS.test(readFileSync(f, 'utf8')))).toEqual([])
 })

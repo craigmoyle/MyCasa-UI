@@ -44,7 +44,7 @@
 
 			</div>
 			<!-- Context Menu Start -->
-			<context-menu ref="ctxMenu" @reload="$emit('reload')"></context-menu>
+			<context-menu ref="ctxMenu"></context-menu>
 			<!-- Context Menu End -->
 
 		</div>
@@ -60,7 +60,6 @@ import ContextMenu from './ContextMenu.vue';
 import ListIconContainer from "../components/ListIconContainer.vue"
 
 export default {
-	emits: ['reload'],
 	props: {
 		listData: Array,
 		isLoading: Boolean
