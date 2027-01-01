@@ -107,10 +107,6 @@ export default {
      * @param {*}
      * @return {*} void
      */
-    showSideBar() {
-      console.log('showSidebar')
-    },
-
     /**
      * @description: Show Files
      * @param {*}
@@ -219,7 +215,7 @@ export default {
 <template>
   <div v-if="!isLoading" class="out-container">
     <!-- NavBar Start -->
-    <TopBar v-animate-css="topBarAni" :init-bar-data="barData" @showSideBar="showSideBar" />
+    <TopBar v-animate-css="topBarAni" :init-bar-data="barData" />
     <!-- NavBar End -->
 
     <!-- Content Start -->

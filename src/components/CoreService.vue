@@ -6,7 +6,6 @@ import { mixin } from '@/mixins/mixin'
 import events from '@/events/events'
 import { createProgressCards } from '@/store/progressCards'
 import Business_ShowNewAppTag from '@/mixins/app/Business_ShowNewAppTag'
-import DiskLearnMore from '@/components/Storage/DiskLearnMore.vue'
 import { ice_i18n } from '@/mixins/base/common-i18n'
 
 export default {
@@ -99,6 +98,11 @@ export default {
 
       return true
     },
+    // free space comes from mounted partitions, so a blank or unmounted drive only has a size
+    _driveUsage({ size, avail, mount_point = '' }) {
+      const mounted = avail > 0 || /[^,]/.test(mount_point)
+      return mounted ? `${this.renderSize(size - avail)} / ${this.renderSize(size)}` : this.renderSize(Number(size))
+    },
     createWS(domain) {
       let socket
       // reference:
@@ -123,25 +127,12 @@ export default {
         this.homeShowFiles(path)
       })
 
-      this.$EventBus.$on('casaUI:openDiskLearnMore', () => {
-        this.$buefy.modal.open({
-          component: DiskLearnMore,
-          hasModalCard: true,
-          customClass: 'storage-modal',
-          trapFocus: true,
-          canCancel: [],
-          scroll: 'keep',
-          animation: 'zoom-in',
-        })
-      })
-
       // this.$EventBus.$on('casaUI:openStorageManager', () => {
       //  this.showStorageSettingsModal();
       // });
     },
     destroyUIEventBus() {
       this.$EventBus.$off('casaUI:openInFiles')
-      this.$EventBus.$off('casaUI:openDiskLearnMore')
       // this.$EventBus.$off('casaUI:openStorageManager');
     },
     triggerUIEventBus(event) {
@@ -203,9 +194,6 @@ export default {
         case 'usb':
           this.transformUSB(eventJson, operateType, entityUUID)
           break
-        case 'newDisk':
-          this.transformNewDisk(eventJson, operateType, entityUUID)
-          break
         default:
           this.transformLocalStorage(eventJson, operateType, entityUUID)
           break
@@ -233,7 +221,7 @@ export default {
         }
       }
       if (operateType === 'added') {
-        const percent = eventJson.properties.avail ? `${this.renderSize(eventJson.properties.size - eventJson.properties.avail)} / ${this.renderSize(eventJson.properties.size)}` : 'NaN'
+        const percent = this._driveUsage(eventJson.properties)
         this.noticesData[eventType].content[entityUUID] = {
           title: eventJson.properties.model || 'Found a new drive',
           icon: '/storage/USB.png',
@@ -280,9 +268,7 @@ export default {
         }
       }
       if (operateType === 'added') {
-        const availValue = eventJson.properties.avail > 0 ? this.renderSize(eventJson.properties.size - eventJson.properties.avail) : 'NaN'
-        const percent = `${availValue} / ${this.renderSize(eventJson.properties.size)}`
-        // let percent = eventType.toUpperCase();
+        const percent = this._driveUsage(eventJson.properties)
         this.noticesData[driveType].content[entityUUID] = {
           title: eventJson.properties.model || 'Found a new drive',
           icon: '/storage/storage.png',
@@ -303,52 +289,6 @@ export default {
         this.$api.users.delLetter(eventJson.uuid)
         if (Object.keys(this.noticesData[driveType].content).length === 0) {
           delete this.noticesData[driveType]
-        }
-      }
-    },
-    transformNewDisk(eventJson, operateType) {
-      const eventType = eventJson.properties.tran
-      const entityUUID = eventJson.properties.serial || eventJson.properties['local-storage:uuid']
-      if (!this.noticesData[eventType]) {
-        this.noticesData[eventType] = {
-          prelude: {
-            title: 'Need to add a new disk',
-            icon: '',
-          },
-          content: {},
-          contentType: 'list',
-          operate: {
-            type: 'casaUI:eventBus',
-            title: 'Learn more',
-            event: 'casaUI:openDiskLearnMore',
-            path: '/Storage',
-            icon: 'mdi-arrow-right',
-          },
-        }
-      }
-      if (operateType === 'added') {
-        const percent = eventJson.properties.avail ? `${this.renderSize(eventJson.properties.used)} / ${this.renderSize(eventJson.properties.size)}` : 'NaN'
-        this.noticesData[eventType].content[entityUUID] = {
-          title: eventJson.properties.model || 'Found a new drive',
-          icon: '/storage/disk.png',
-          color: 'is-primary',
-          path: eventJson.properties['local-storage:path'],
-          uuid: entityUUID,
-          value: percent,
-          messageUUID: eventJson.uuid,
-        }
-        this.noticesData[eventType].operate.path = eventJson.properties.mount_point
-      }
-      else if (operateType === 'removed') {
-        // Delete according to the uuid with this.noticesData[eventType]['content'] from BackEnd-DB
-        if (this.noticesData[eventType] && this.noticesData[eventType].content[entityUUID]) {
-          this.$api.users.delLetter(this.noticesData[eventType].content[entityUUID].messageUUID)
-          delete this.noticesData[eventType].content[entityUUID]
-        }
-
-        this.$api.users.delLetter(eventJson.uuid)
-        if (Object.keys(this.noticesData[eventType].content).length === 0) {
-          delete this.noticesData[eventType]
         }
       }
     },

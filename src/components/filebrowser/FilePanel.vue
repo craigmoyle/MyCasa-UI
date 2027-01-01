@@ -463,11 +463,9 @@ export default {
 		this.$EventBus.$on(events.SELECT_SHARE, this.handleSelectShare);
 		this.$EventBus.$on(events.UN_SHARE, this.handleUnShare);
 		this.$EventBus.$on(events.SHOW_FILES_SIDEBAR, this.handleShowSideBar);
-		this.$EventBus.$on(events.HIDE_FILES_SIDEBAR, this.handleHideSideBar);
 	},
 	unmounted() {
 		this.$EventBus.$off(events.SHOW_FILES_SIDEBAR, this.handleShowSideBar);
-		this.$EventBus.$off(events.HIDE_FILES_SIDEBAR, this.handleHideSideBar);
 		this.destroyedAction();
 	},
 
@@ -1092,9 +1090,6 @@ export default {
 
 		handleShowSideBar() {
 			this.isSideBarOpen = true;
-		},
-		handleHideSideBar() {
-			this.isSideBarOpen = false;
 		},
 
 		hideMobileSidebar() {

@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs'
 import {parse} from 'vue/compiler-sfc'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 import * as progressCards from '../store/progressCards.js'
+import {renderSize} from '../mixins/file_utils.js'
 
 function loadCoreService() {
 	const source = readFileSync(new URL('./CoreService.vue', import.meta.url), 'utf8')
@@ -73,4 +74,24 @@ describe('CoreService update cards', () => {
 		send('app:install-end', 'radarr')
 		expect(cards()).toEqual(['radarrerror'])
 	})
+})
+
+describe('CoreService new-drive cards', () => {
+	const GB = 1024 ** 3
+	// what LocalStorage sends: avail and mount_point cover the drive's partitions, so both are empty for a blank drive
+	const added = (name, props) => ({name, uuid: 'm1', properties: {serial: 'S1', size: String(8 * GB), path: '/dev/sdb', ...props}})
+	const value = (event) => {
+		const component = loadCoreService()
+		const vm = {noticesData: {}, renderSize, $api: {users: {delLetter: () => {}}}}
+		for (const [name, fn] of Object.entries(component.methods)) vm[name] = fn.bind(vm)
+		vm.patchTransform(event)
+		return Object.values(vm.noticesData)[0].content.S1.value
+	}
+	const cases = [
+		['a blank drive shows its size only', added('local-storage:disk:added', {'children:num': '0', avail: '0', mount_point: '', tran: 'sata'}), renderSize(8 * GB)],
+		['an unmounted drive is not reported as full', added('local-storage:disk:added', {'children:num': '2', avail: '0', mount_point: ',', tran: 'usb'}), renderSize(8 * GB)],
+		['a mounted drive shows used of total', added('local-storage:disk:added', {'children:num': '1', avail: String(6 * GB), mount_point: '/mnt/a', tran: 'usb'}), `${renderSize(2 * GB)} / ${renderSize(8 * GB)}`],
+		['a full mounted drive still shows used of total', added('local-storage:disk:added', {'children:num': '1', avail: '0', mount_point: '/mnt/a', tran: 'sata'}), `${renderSize(8 * GB)} / ${renderSize(8 * GB)}`],
+	]
+	it.each(cases)('%s', (_, event, expected) => expect(value(event)).toBe(expected))
 })
