@@ -2,6 +2,10 @@
 
 Released versions are described in the [README](../README.md). This file has the details of the changes (newest first).
 
+## v0.5.2
+
+Redundant code removed: nothing you used changes.
+
 ## v0.5.1
 
 The new-drive card no longer shows NaN, links to casaos.io pages are gone, and unused code is removed.
