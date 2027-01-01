@@ -1,6 +1,6 @@
 {
   "name": "casaos-main",
-  "version": "v0.5.1",
+  "version": "v0.5.2",
   "private": true,
   "scripts": {
     "dev": "vite",
