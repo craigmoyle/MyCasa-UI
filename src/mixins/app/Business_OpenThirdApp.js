@@ -7,6 +7,8 @@
  * Copyright (c) 2022 by IceWhale, All Rights Reserved.
  */
 
+import { webUrl } from '@/utils/webUrl'
+
 export default {
 	methods: {
 		openAppToNewWindow(appInfo) {
@@ -18,10 +20,11 @@ export default {
 				const hostIp = appInfo.hostname || this.$baseIp
 				const scheme = appInfo.scheme || 'http'
 				const port = appInfo.port ? `:${appInfo.port}` : ''
-				const url = `${scheme}://${hostIp}${port}${appInfo.index}`
+				const url = webUrl(`${scheme}://${hostIp}${port}${appInfo.index}`)
+				if (!url) return
 
 				if (isNewWindows) {
-					window.open(url);
+					window.open(url, '_blank', 'noopener,noreferrer');
 				} else {
 					let html = document.createElement('a');
 					html.href = url;
