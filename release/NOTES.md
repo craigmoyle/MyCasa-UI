@@ -2,6 +2,10 @@
 
 Released versions are described in the [README](../README.md). This file has the details of the changes (newest first).
 
+## v0.5.3
+
+Security and data-safety fixes.
+
 ## v0.5.2
 
 Redundant code removed: nothing you used changes.
