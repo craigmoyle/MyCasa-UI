@@ -165,7 +165,7 @@
 									<!-- Drag and Drop Mask End -->
 
 									<component :is="listView" ref="listview" v-model:listData="listData" :isLoading="isLoading"
-										@change="handelListChange" @gotoFolder="getFileList"
+										@change="handelListChange" @gotoFolder="getFileList" @reload="reload"
 										@showDetailModal="showDetailModal">
 										<empty-holder v-if="isEmpty" @newFile="showNewFileModal"
 											@newFolder="showNewFolderModal"></empty-holder>
