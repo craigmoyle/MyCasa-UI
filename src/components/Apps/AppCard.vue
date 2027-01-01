@@ -1,4 +1,5 @@
 <script>
+import { webUrl } from '@/utils/webUrl'
 import YAML from 'yaml'
 import { saveFile } from '@/utils/saveFile'
 import events from '@/events/events'
@@ -173,7 +174,8 @@ export default {
         this.openSystemApps(item)
       }
       else if (this.isLinkApp) {
-        window.open(item.hostname, '_blank')
+        const url = webUrl(item.hostname)
+        if (url) window.open(url, '_blank', 'noopener,noreferrer')
         this.removeIdFromSessionStorage(item.name)
       }
       else {

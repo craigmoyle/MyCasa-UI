@@ -6,6 +6,7 @@ import i18n, { tolerateNonStrings } from '@/plugins/i18n'
 import api from '@/service/api.js'
 import openAPI from '@/service/index.js'
 import Buefy from 'buefy'
+import safePopups from './plugins/safePopups'
 import messageBus from '@/events/index.js'
 import messageBusSocket from '@/service/messageBusSocket.js'
 import { createSocketsMixin, mergeSockets } from '@/plugins/sockets.js'
@@ -54,6 +55,7 @@ Object.assign(app.config.globalProperties, {
 app.use(router).use(store).use(i18n)
 tolerateNonStrings(app)
 app.use(Buefy)
+app.use(safePopups)
 
 // An update replaces the hashed chunk files under a page that is still open, so a lazy screen fails to load:
 // load the new build instead of staying on the old one. The timestamp stops a reload loop.
