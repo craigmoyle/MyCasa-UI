@@ -19,9 +19,7 @@ const state = {
   sidebarOpen: false,
 
   // System Config
-  existingAppsSwitch: true,
 
-  siteLoading: true,
   needInitialization: false,
   hardwareInfo: {},
   isMobile: false,
@@ -47,6 +45,5 @@ const state = {
   device_id: 'xxx',
   access_id: 'dsdad',
   casaos_lang: 'zh',
-  notImportList: [],
 }
 export default state

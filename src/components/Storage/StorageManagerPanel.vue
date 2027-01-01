@@ -198,7 +198,6 @@ export default {
 			unDiskData: [],
 			storageData: [],
 			mergeConbinationsStorageData: [],
-			hasMergeState: false,
 		}
 	},
 
@@ -374,22 +373,6 @@ export default {
 			}
 
 			this.isLoading = false
-		},
-
-		disksSort(array) {
-			array.sort((a, b) => {
-				if (a.diskName == "System") {
-					return -1
-				} else if (b.diskName == "System") {
-					return 1
-				} else if (a.label > b.label) {
-					return 1
-				} else if (a.label < b.label) {
-					return -1
-				} else {
-					return 0
-				}
-			})
 		},
 
 		/**

@@ -201,9 +201,6 @@ export default {
 		}
 	},
 	computed: {
-		extended() {
-			return this.checkBoxGroup.join(":")
-		},
 		isSplit() {
 			return !this.mergeStorageList.every(item => this.checkBoxGroup.includes(item) || this.storageMissData.includes(item))
 		}
@@ -212,15 +209,12 @@ export default {
 		return {
 			storageData: [],
 			storageMissData: [],
-			diskData: {},
-			unDiskData: {},
 			checkBoxGroup: [],
 			checkBoxMissGroup: [],
 			isConnecting: false,
 			currentStep: 0,
 			title: "Merge Storages",
 			affirm: "Submit",
-			mergeInfo: [],
 			password: '',
 			runName: '',
 			notEmpty: false
@@ -359,16 +353,6 @@ export default {
 		}
 		,
 
-		// get the storage list be mounted of mergerfs
-		async getMerageStorage() {
-			try {
-				// TODO merge can't be used
-				this.mergeInfo = await this.$api.local_storage.getMergerfsInfo().then(res => res.data.data[0]["source_volume_uuids"]).catch(() => [])
-				this.checkBoxGroup.push(...this.mergeInfo)
-			} catch (e) {
-				console.log(e)
-			}
-		},
 		cancel() {
 			this.$emit('close')
 		},
@@ -502,26 +486,6 @@ export default {
 	border-bottom: rgba(0, 0, 0, 0.1) 1px solid !important;
 }
 
-.pri-margin {
-	margin: 2rem;
-}
-
-.pri-mrl-2rem {
-	margin-left: 2rem;
-	margin-right: 2rem;
-
-	.pri-mtr-3px {
-		margin-top: 0.1875rem;
-		margin-bottom: 0.1875rem;
-		min-height: 2.75rem;
-		border-radius: 0.25rem;
-	}
-
-	div:hover {
-		background: hsla(215, 89%, 93%, 1);
-	}
-}
-
 ._is-normal {
 	/* Text 400Regular/Text03 */
 
@@ -626,10 +590,6 @@ export default {
 	border: 0 solid rgba(0, 0, 0, 0);
 }
 
-.pri-text-color {
-	color: hsla(0, 0%, 0%, 0.4);
-}
-
 .message-danger {
 	color: hsla(348, 86%, 61%, 1);
 }
@@ -647,19 +607,6 @@ export default {
 	background: hsla(40, 100%, 95%, 1);
 }
 
-.pri-message-danger {
-	height: 2rem;
-	margin-top: 0;
-	margin-bottom: 1rem;
-	margin-left: 2rem;
-	margin-right: 2rem;
-	border-radius: 0.25rem;
-	color: hsla(348, 86%, 61%, 1);
-	font-size: 0.875rem;
-	font-style: normal;
-	background: hsla(348, 100%, 95%, 1);
-}
-
 .t-line {
 	border-top: rgba(0, 0, 0, 0.1) 1px solid !important;
 }
@@ -675,10 +622,5 @@ export default {
 
 ._max-width-320 {
 	max-width: 20rem;
-}
-</style>
-<style lang="scss">
-.pri-mtr-3px .control-label {
-	display: none;
 }
 </style>

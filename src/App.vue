@@ -66,8 +66,6 @@ export default {
 	mixins: [mixin],
 	data() {
 		return {
-			//isLoading: true,
-			steps: [],
 			noneAni: {
 				classes: 'fadeIn',
 				duration: 500
@@ -86,9 +84,6 @@ export default {
 
 
 	computed: {
-		isLoading() {
-			return this.$store.state.siteLoading
-		},
 		isWelcome() {
 			return this.$store.state.needInitialization
 		}

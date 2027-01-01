@@ -30,8 +30,7 @@
 										</div>
 									</div>
 									<div class="list-container scrollbars-light pt-0 is-flex-grow-1">
-										<tree-list ref="navBar" :autoLoad="true" :isActive="pageType == `file`"
-											:path="rootPath"></tree-list>
+										<tree-list :isActive="pageType == `file`"></tree-list>
 									</div>
 								</div>
 								<!-- Files End -->
@@ -50,9 +49,8 @@
 									</div>
 
 									<div class="list-container pt-0 is-flex-grow-1">
-										<mount-list ref="mountedList" :autoLoad="true"
-											:hasMergerFunction="hasMergerFunction" :isActive="pageType == `file`"
-											:path="rootPath"></mount-list>
+										<mount-list
+											:hasMergerFunction="hasMergerFunction" :isActive="pageType == `file`"></mount-list>
 									</div>
 								</div>
 								<!-- Mounted End -->
@@ -176,7 +174,7 @@
 
 								<!-- Upload List Start-->
 								<div v-show="showUploadList" class="upload-list">
-									<b-collapse ref="uploadList" v-model="openUploadList" animation="slide1"
+									<b-collapse v-model="openUploadList" animation="slide1"
 										aria-id="contentIdForA11y3" class="card">
 										<template #trigger>
 											<div :aria-expanded="openUploadList" aria-controls="contentIdForA11y3"
@@ -324,7 +322,6 @@ export default {
 			selectedArray: [],
 			file: null,
 			timeout: null,
-			uploadPercentage: 0,
 			hasPasteData: this.$store.state.operateObject != null,
 			uploaderInstance: {},
 			selectState: "none",
@@ -536,7 +533,6 @@ export default {
 			let initPath = path || this.rootPath;
 			if (this.isCreated) {
 				this.getFileList(initPath);
-				// this.$refs.mountedList.getStorageList();
 			} else {
 				this.isCreated = true;
 			}

@@ -20,11 +20,6 @@ const disks = {
 		return api.delete(`${PREFIX}`, data);
 	},
 
-	// Get usbs
-	getUsbs() {
-		return api.get(`${PREFIX}/usb`);
-	},
-
 	// Umount usb
 	umountUsb(data) {
 		return api.delete(`${PREFIX}/usb`, data);

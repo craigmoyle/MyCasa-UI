@@ -17,11 +17,6 @@ const mutations = {
     state.initKey = key
   },
 
-  // Site
-  SET_SITE_LOADING(state, loading) {
-    state.siteLoading = loading
-  },
-
   SET_NEED_INITIALIZATION(state, need) {
     state.needInitialization = need
   },
@@ -52,11 +47,6 @@ const mutations = {
 
 
 
-  SET_EXISTING_APPS_SWITCH(state, val) {
-    state.existingAppsSwitch = val
-  },
-
-
   SET_HARDWARE_INFO(state, val) {
     state.hardwareInfo = val
   },
@@ -82,26 +72,8 @@ const mutations = {
   SET_SHORTCUT_DATA(state, val) {
     state.shortcutData = val
   },
-  GET_SHORTCUT_DATA(state) {
-    return state.shortcutData
-  },
-
-  // public params
-  SET_DEVICE_ID(state, val) {
-    state.device_id = val
-  },
-
   SET_ACCESS_ID(state, val) {
     state.access_id = val
-  },
-
-  SET_LANGUAGE(state, val) {
-    state.casaos_lang = val
-  },
-
-  // TODO v2 does not have.
-  SET_NOTIMPORT_LIST(state, val) {
-    state.notImportList = val
   },
 
 }

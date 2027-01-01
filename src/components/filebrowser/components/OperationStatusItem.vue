@@ -46,20 +46,12 @@ export default {
 		progress() {
 			return this.data.processed_size / this.data.total_size
 		},
-		progressBarStyle() {
-			return {
-				width: (100 * this.progress).toString() + "%"
-			}
-		},
 		opType() {
 			return capitalize(this.data.type)
 		}
 	},
 
 	methods: {
-		toPercentText: function (value) {
-			return (100 * value).toFixed(1) + "%";
-		}
 	},
 }
 </script>

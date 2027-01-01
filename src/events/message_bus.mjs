@@ -51,23 +51,11 @@ export default {
 	dashboardsetting: async () => {
 		return await intermediateProcessor("casaos-ui:topbar:dashboardsetting_setting")
 	},
-	dashboardsetting_showsearchbar: async (isTrue) => {
-		return await intermediateProcessor("casaos-ui:topbar:dashboardsetting_showsearchbar", {value: isTrue})
-	},
-	dashboardsetting_searchengine: async (whichSearchengine) => {
-		return await intermediateProcessor("casaos-ui:topbar:dashboardsetting_searchengine", {value: whichSearchengine})
-	},
-	dashboardsetting_language: async (whichLanguage) => {
-		return await intermediateProcessor("casaos-ui:topbar:dashboardsetting_language", {value: whichLanguage})
-	},
 	dashboardsetting_webuiport: async num => {
 		return await intermediateProcessor("casaos-ui:topbar:dashboardsetting_webuiport", {value: num})
 	},
 	dashboardsetting_wallpaper: async wallpaper => {
 		return await intermediateProcessor("casaos-ui:topbar:dashboardsetting_wallpaper", {value: wallpaper})
-	},
-	dashboardsetting_showexistingapp: async isShow => {
-		return await intermediateProcessor("casaos-ui:topbar:dashboardsetting_showexistingapp", {value: isShow})
 	},
 	dashboardsetting_automountusb: async isShow => {
 		return await intermediateProcessor("casaos-ui:topbar:dashboardsetting_automountusb", {value: isShow})
@@ -125,13 +113,6 @@ export default {
 		return await intermediateProcessor("casaos-ui:widget:widget_widgetsetting")
 	},
 
-	searchbar_show: async () => {
-		return await intermediateProcessor("casaos-ui:searchbar:searchbar_show")
-	},
-	searchbar_search: async () => {
-		return await intermediateProcessor("casaos-ui:searchbar:searchbar_search")
-	},
-
 	youshouldknow_show: async isShow => {
 		return await intermediateProcessor("casaos-ui:youshouldknow:youshouldknow_show", {value: isShow})
 	},
@@ -154,9 +135,6 @@ export default {
 	apps_checkupdate: async (name) => {
 		return await intermediateProcessor("casaos-ui:app:apps_checkupdate", {value: name})
 	},
-	apps_clone: async (name) => {
-		return await intermediateProcessor("casaos-ui:app:apps_checkupdate", {value: name})
-	},
 	apps_uninstall: async (name) => {
 		return await intermediateProcessor("casaos-ui:app:apps_uninstall", {value: name})
 	},
@@ -169,27 +147,11 @@ export default {
 	appsexsiting_open: async (name) => {
 		return await intermediateProcessor("casaos-ui:app:appsexsiting_open", {value: name})
 	},
-	appsexsiting_setting: async (name) => {
-		return await intermediateProcessor("casaos-ui:app:appsexsiting_setting", {value: name})
-	},
-	appscustom_open: async (name) => {
-		return await intermediateProcessor("casaos-ui:app:appscustom_open", {value: name})
-	},
-	appscustom_setting: async (name) => {
-		return await intermediateProcessor("casaos-ui:app:appscustom_setting", {value: name})
-	},
 	apps_custominstall: async () => {
 		return await intermediateProcessor("casaos-ui:app:apps_custominstall")
 	},
 	apps_external: async () => {
 		return await intermediateProcessor("casaos-ui:app:apps_external")
-	},
-
-	connect_feedback: async () => {
-		return await intermediateProcessor("casaos-ui:connect:connect_feedback")
-	},
-	connect_github: async () => {
-		return await intermediateProcessor("casaos-ui:connect:connect_github")
 	},
 
 	appstore_install: async (name) => {
@@ -198,39 +160,10 @@ export default {
 	appstore_detail: async (name) => {
 		return await intermediateProcessor("casaos-ui:appstore:appstore_detail", {value: name})
 	},
-	appstorecommunity_install: async (name) => {
-		return await intermediateProcessor("casaos-ui:appstore:appstorecommunity_install", {value: name})
-	},
-	appstorecommunity_detail: async (name) => {
-		return await intermediateProcessor("casaos-ui:appstore:appstorecommunity_detail", {value: name})
-	},
 	appstore_slide: async () => {
 		return await intermediateProcessor("casaos-ui:appstore:appstore_slide")
 	},
 	appstore_type: async (type) => {
 		return await intermediateProcessor("casaos-ui:appstore:appstore_type", {value: type})
-	},
-	appstore_sort: async (type) => {
-		return await intermediateProcessor("casaos-ui:appstore:appstore_sort", {value: type})
-	},
-	appstore_custominstall: async () => {
-		return await intermediateProcessor("casaos-ui:appstore:appstore_custominstall")
-	},
-	appstore_close: async () => {
-		return await intermediateProcessor("casaos-ui:appstore:appstore_close")
-	},
-	//files
-	files_open: async (peerid) => {
-		return await intermediateProcessor("casaos-ui:app:apps_open:files", {value: peerid})
-	},
-	// cloud
-	files_addlocation_googledrive: async () => {
-		return await intermediateProcessor("casaos-ui:files:files_addlocation_googledrive")
-	},
-	files_addlocation_onedrive: async () => {
-		return await intermediateProcessor("casaos-ui:files:files_addlocation_onedrive")
-	},
-	files_addlocation_dropbox: async () => {
-		return await intermediateProcessor("casaos-ui:files:files_addlocation_dropbox")
 	},
 }

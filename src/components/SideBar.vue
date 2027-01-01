@@ -39,11 +39,6 @@ export default {
     sidebarOpen() {
       return this.$store.state.sidebarOpen
     },
-    showWidgets() {
-      return this.widgetsSettings.filter((item) => {
-        return item.show
-      })
-    },
   },
   created() {
     Object.entries(widgetsComponents).forEach(([fileName, module]) => {
@@ -204,27 +199,5 @@ export default {
         height: 100% !important;
     }
 }
-
-
-.ps:hover>.ps__rail-x,
-.ps:hover>.ps__rail-y,
-.ps--focus>.ps__rail-x,
-.ps--focus>.ps__rail-y,
-.ps--scrolling-x>.ps__rail-x,
-.ps--scrolling-y>.ps__rail-y {
-    opacity: 0.6;
-    width: 8px;
-}
-
-.ps .ps__rail-x:hover,
-.ps .ps__rail-y:hover,
-.ps .ps__rail-x:focus,
-.ps .ps__rail-y:focus,
-.ps .ps__rail-x.ps--clicking,
-.ps .ps__rail-y.ps--clicking {
-    background-color: transparent;
-    opacity: 0.6;
-}
-
 
 </style>

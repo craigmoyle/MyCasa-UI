@@ -37,9 +37,6 @@ export default {
 		return {
 			timer: 0,
 			isLoading: false,
-			confirmation: "",
-			message: "",
-			notificationShow: false,
 			port: this.initPort,
 			errorType: "is-success",
 			errors: ""
@@ -81,7 +78,6 @@ export default {
 				if (res.data.success == 200) {
 					this.errorType = "is-success";
 					this.errors = "";
-					// this.$api.sys.stopCasaOS();
 					this.checkUpdate();
 				} else {
 					this.isLoading = false;

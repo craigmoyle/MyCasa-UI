@@ -51,10 +51,6 @@ export default {
 			type: Boolean,
 			default: false
 		},
-		isShow: {
-			type: Boolean,
-			default: true
-		},
 		isActive: {
 			type: Boolean,
 			default: false

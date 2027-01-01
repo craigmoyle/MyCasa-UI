@@ -44,8 +44,6 @@ export default {
 	name: 'env-input-group',
 	data() {
 		return {
-			isLoading: false,
-			min: 0
 		}
 	},
 	props: {

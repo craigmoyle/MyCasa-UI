@@ -78,9 +78,6 @@ export default {
 		},
 	},
 	computed: {
-		dropMenu() {
-			return this.$refs.breadDrop[0]
-		}
 	},
 	created() {
 		this.pathCollection = this.buildPathArray(this.$store.state.currentPath)

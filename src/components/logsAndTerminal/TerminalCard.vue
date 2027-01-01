@@ -52,8 +52,6 @@ const fitAddon = new FitAddon();
 export default {
 	name: "terminal-card",
 	props: {
-		id: String,
-		label: String,
 		initWsUrl: String
 	},
 	data() {
@@ -74,9 +72,6 @@ export default {
 		}
 	},
 	computed: {
-		buttonSzie() {
-			return this.$store.state.device == "mobile" ? 'is-small' : ''
-		},
 		buttonIcon() {
 			return this.fullscreen ? "fullscreen-exit" : "fullscreen"
 		}

@@ -4,15 +4,6 @@ const PREFIX = "/users"
 const PREFIX2 = "/v2/users"
 
 const users = {
-	// get all user name [OK]
-	getAllUserName() {
-		return api.get(`${PREFIX}/name`);
-	},
-
-	// delete all user [NOT USE]
-	deleteAllUser() {
-		return api.delete(`${PREFIX}`);
-	},
 	// get user status [OK]
 	getUserStatus() {
 		return api.get(`${PREFIX}/status`);
@@ -40,30 +31,10 @@ const users = {
 		return api.post(`${PREFIX}/current/custom/link`, data);
 	},
 
-	// delete user [NOT USE]
-	deleteUser(id) {
-		return api.delete(`${PREFIX}/${id}`);
-	},
-
-	// get user image [NOT USE]
-	getUserImage(path) {
-		return api.get(`${PREFIX}/image`, {
-			path: path
-		});
-	},
-
 	// create or update user image from upload
 	setUserImage(key, data) {
 		return api.put(`${PREFIX}/current/image/${key}`, data);
 	},
-
-	// delete user image [NOT USE]
-	deleteUserImage(path) {
-		return api.delete(`${PREFIX}/current/image`, {
-			path: path
-		});
-	},
-
 
 	// get custom storage [OK]
 	// free store GET
@@ -76,17 +47,6 @@ const users = {
 	setCustomStorage(key, data) {
 		return api.post(`${PREFIX}/current/custom/${key}`, data);
 	},
-
-	// delete custom storage  [NOT USE]
-	deleteCustomStorage(key) {
-		return api.delete(`${PREFIX}/current/custom/${key}`);
-	},
-
-	// get user info by user name  [NOT USE]
-	getUserInfoByName(username) {
-		return api.get(`${PREFIX}/${username}`);
-	},
-
 
 	// register [OK]
 	register(username, password, key) {
@@ -102,13 +62,6 @@ const users = {
 		return api.post(`${PREFIX}/login`, {
 			username: username,
 			password: password
-		});
-	},
-
-	// refresh token [OK]
-	refreshToken(refresh_token) {
-		return api.post(`${PREFIX}/refresh`, {
-			refresh_token: refresh_token
 		});
 	},
 

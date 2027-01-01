@@ -4,14 +4,6 @@ const PREFIX = "/file"
 
 const file = {
 
-	// get file content
-	getContent(path) {
-		return api.get(`${PREFIX}/content`, {
-			path: path,
-			timestamp: Date.now()
-		});
-	},
-
 	// download single file
 	download(path) {
 		return api.get(`${PREFIX}`, {

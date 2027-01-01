@@ -1,6 +1,4 @@
 <script>
-import debounce from 'lodash/debounce'
-import axios from 'axios'
 import { ValidationObserver, ValidationProvider } from '@/components/basicComponents/validation.js'
 import YAML from 'yaml'
 import lowerFirst from 'lodash/lowerFirst'
@@ -137,7 +135,6 @@ export default {
       // set when the compose file could not be read into the form: saving would drop what is missing from it
       parseError: '',
 
-      memory_min: 256,
       // other level_config
       volumes: [],
     }
@@ -264,34 +261,6 @@ export default {
       return Math.max(0, this.markData.findLastIndex(mark => mark <= value))
     },
     ice_i18n,
-    // ****** migration !!! start !!!
-    /**
-     * @description: Get remote synchronization information
-     * @param {*} function
-     * @return {*} void
-     */
-    getAsyncData: debounce(function (name) {
-      if (!name.length) {
-        this.data = []
-        return
-      }
-      this.isFetching = true
-      axios
-        .get(
-          `https://hub.docker.com/api/content/v1/products/search?source=community&q=${name}&page=1&page_size=4`,
-        )
-        .then(({ data }) => {
-          this.data = []
-          data.summaries.forEach(item => this.data.push(item.name))
-        })
-        .catch((error) => {
-          this.data = []
-          throw error
-        })
-        .finally(() => {
-          this.isFetching = false
-        })
-    }, 500),
 
     /**
      * @description:
@@ -302,11 +271,6 @@ export default {
       return data.filter((option) => {
         return option.toString().includes(text.toUpperCase())
       })
-    },
-
-    async checkStepItem(ref) {
-      const isValid = await ref.validate()
-      return isValid
     },
 
     /**
@@ -703,12 +667,6 @@ export default {
       }
       return result
     },
-    // unused
-    filteredBeidgePort(service) {
-      return this.bridgePorts(service).filter((port) => {
-        return port.host.includes(service.port_map)
-      })
-    },
     // networks or network_mode
     patchNetworkValue(value, service) {
       if (value === 'host' || value === 'bridge') {
@@ -954,22 +912,5 @@ export default {
       height: 2.5rem;
     }
   }
-}
-
-::v-deep .vue-slider-mark-step {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  -webkit-box-shadow: 0 0 0 2px #ccc;
-  box-shadow: 0 0 0 2px #ccc;
-  background-color: #fff;
-}
-
-::v-deep .vue-slider-mark-label {
-  font-size: 0.75rem;
-}
-
-::v-deep .vue-slider-dot-tooltip-text {
-  font-size: 0.75rem;
 }
 </style>

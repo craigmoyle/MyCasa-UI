@@ -115,7 +115,6 @@ import AppPanel from './AppPanel.vue'
 import ExternalLinkPanel from '@/components/Apps/ExternalLinkPanel'
 import AppSectionTitleTip from './AppSectionTitleTip.vue'
 import draggable from 'vuedraggable'
-import xor from 'lodash/xor'
 import concat from 'lodash/concat'
 import events from '@/events/events'
 import last from 'lodash/last'
@@ -123,7 +122,6 @@ import business_ShowNewAppTag from '@/mixins/app/Business_ShowNewAppTag'
 import business_LinkApp from '@/mixins/app/Business_LinkApp'
 import isEqual from 'lodash/isEqual'
 import { ice_i18n } from '@/mixins/base/common-i18n'
-import YAML from 'yamljs'
 import { createUpdateTracker, updateTracker } from '@/store/updateEvents'
 
 // meta_data :: build-in app
@@ -160,15 +158,11 @@ export default {
 	mixins: [business_ShowNewAppTag, business_LinkApp],
 	data () {
 		return {
-			user_id: localStorage.getItem('user_id'),
 			appList: [],
 			oldAppList: [],
-			appConfig: {},
 			drag: false,
 			isLoading: false,
 			isShowing: false,
-			importHelpText: 'Click icon to import.',
-			appHelpText: 'Drag icons to sort.',
 			draggable: '.handle',
 			retryCount: 0,
 			appListErrorMessage: '',
@@ -196,9 +190,6 @@ export default {
 				ghostClass: 'ghost'
 			}
 		},
-		showDragTip () {
-			return this.draggable === '.handle'
-		},
 		updatesVisible () {
 			return this.$store.getters['imageUpdates/visible']
 		},
@@ -208,9 +199,6 @@ export default {
 		updateCount () {
 			return this.$store.getters['imageUpdates/count']
 		},
-		exsitingAppsShow () {
-			return this.$store.state.existingAppsSwitch
-		}
 	},
 	created () {
 		this.getList()
@@ -339,18 +327,6 @@ export default {
 					})
 				}
 			}
-		},
-
-		/**
-		 * @description:
-		 * @param {Array} oriList
-		 * @param {Array} newList
-		 * @return {*}
-		 */
-		getNewSortList (oriList, newList) {
-			let xorList = xor(oriList, newList)
-			// xorList.reverse()
-			return concat(oriList, xorList)
 		},
 
 		/**

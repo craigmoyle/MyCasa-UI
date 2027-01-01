@@ -11,7 +11,7 @@
 							type="is-danger">
 				{{ message }}
 			</b-notification>
-			<ValidationObserver ref="observer" v-slot="{ handleSubmit }">
+			<ValidationObserver v-slot="{ handleSubmit }">
 				<ValidationProvider :value="username" v-slot="{ errors, valid }" name="User" rules="required">
 					<b-field :label="$t('Username')" :message="errors"
 							 :type="{ 'is-danger': errors[0], 'is-success': valid }"
@@ -123,19 +123,6 @@ export default {
 			border-color: transparent;
 		}
 
-		&.step1 {
-			padding: 4rem 6rem;
-		}
-
-		&.step2 {
-			padding: 2.5rem 4rem;
-			width: 32rem;
-		}
-
-		&.step3 {
-			padding: 4rem 8rem;
-		}
-
 		&.step4 {
 			width: 28rem;
 		}
@@ -167,20 +154,6 @@ export default {
 
 		.is-3 {
 			font-size: 1.5rem;
-		}
-
-		&.step1 {
-			.is-2 {
-				font-size: 1.5rem;
-			}
-
-			.subtitle {
-				font-size: 1rem;
-			}
-		}
-
-		&.step3 {
-			padding: 4rem !important;
 		}
 	}
 }

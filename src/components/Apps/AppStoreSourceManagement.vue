@@ -1,7 +1,7 @@
 <script setup>
 import { getCurrentInstance, onBeforeUnmount, onMounted, ref } from "vue";
 
-const emit = defineEmits(["refreshAppStore", "refreshSize", "close"]);
+const emit = defineEmits(["refreshAppStore", "refreshSize"]);
 const props = defineProps(['totalApps']);
 import { vOnClickOutside } from '@vueuse/components'
 import messageBusSocket from '@/service/messageBusSocket.js'
@@ -210,17 +210,6 @@ onBeforeUnmount(() => {
 .source-dropdown {
 	::v-deep .dropdown-menu {
 		min-width: 11rem !important;
-	}
-}
-
-._button-icon {
-	border: 0;
-	box-shadow: none;
-	background-color: transparent;
-
-	&:focus {
-		background-color: transparent;
-		box-shadow: none;
 	}
 }
 

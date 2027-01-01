@@ -26,10 +26,5 @@ const storage = {
 	format(data) {
 		return api.put(`${PREFIX}`, data);
 	},
-
-	// delete storage
-	delete(data) {
-		return api.delete(`${PREFIX}`, data);
-	}
 }
 export default storage;

@@ -13,14 +13,6 @@ import {api} from "./service.js";
 const PREFIX = "/batch"
 
 const batch = {
-	// download
-	download(format, files) {
-		return api.get(`${PREFIX}`, {
-			format: format,
-			files: files
-		});
-	},
-
 	// File operate task TODO:wait for the api
 	task(data) {
 		return api.post(`${PREFIX}/task`, data);

@@ -36,7 +36,7 @@
 								 rounded></b-image>
 					</div>
 				</div>
-				<ValidationObserver ref="observer" v-slot="{ handleSubmit }">
+				<ValidationObserver v-slot="{ handleSubmit }">
 					<ValidationProvider :value="username" v-slot="{ errors, valid }" name="User" rules="required">
 						<b-field :label="$t('Username')" :message="$t(errors)"
 								 :type="{ 'is-danger': errors[0], 'is-success': valid }">
@@ -304,9 +304,5 @@ export default {
 
 .__attached_sub_title {
 	color: hsl(211, 72%, 20%, 60%);
-}
-
-.__op60 {
-	opacity: 0.6;
 }
 </style>

@@ -26,7 +26,6 @@
 <script>
 
 const sharedInitData = "shared_init_data";
-import events from '@/events/events';
 
 export default {
 	emits: ['open'],
@@ -63,10 +62,6 @@ export default {
 			} catch (error) {
 				console.log(error);
 			}
-		},
-		selectShare() {
-			this.$EventBus.$emit(events.SELECT_SHARE);
-			// this.$tours['myTour'].skip()
 		},
 		showTip() {
 			setTimeout(() => {

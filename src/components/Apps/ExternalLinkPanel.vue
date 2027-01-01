@@ -25,9 +25,6 @@ export default {
     return {
       hostname: '',
       name: '',
-      title: {
-        en_us: '',
-      },
       icon: '',
       isLoading: false,
     }
@@ -98,28 +95,6 @@ export default {
           }
           this.saveLinkApp(listLinkApp)
         }
-      })
-    },
-
-    getLinkAppByHost() {
-      this.$api.sys.getProxyRequestContent(this.hostname).then((res) => {
-        this.isLoading = false
-        if (res.status == 200) {
-          this.name = ''
-          this.icon = '' // empty: the dashboard shows the bundled default app icon
-        }
-        else {
-          this.$buefy.toast.open({
-            message: res.data.message,
-            type: 'is-warning',
-          })
-        }
-      }).catch((err) => {
-        this.isLoading = false
-        this.$buefy.toast.open({
-          message: err.response.data.message || 'NOT FOUND',
-          type: 'is-danger',
-        })
       })
     },
 

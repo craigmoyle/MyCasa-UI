@@ -1,5 +1,4 @@
 <script>
-import isNull from 'lodash/isNull'
 import YAML from 'yaml'
 import { saveFile } from '@/utils/saveFile'
 import events from '@/events/events'
@@ -31,7 +30,6 @@ export default {
       hover: false,
       dropState: false,
       isUninstalling: false,
-      isCloning: false,
       isCheckThenUpdate: false,
       isUpdating: false,
       isRestarting: false,
@@ -76,9 +74,6 @@ export default {
       }
       else if (this.isUninstalling) {
         return this.$t('Uninstalling')
-      }
-      else if (this.isCloning) {
-        return this.$t('Cloning')
       }
       else if (this.isRestarting) {
         return this.$t('Restarting')
@@ -426,57 +421,6 @@ export default {
           type: 'is-danger',
           ariaRole: 'alertdialog',
           ariaModal: true,
-        })
-      })
-    },
-
-    appClone(name) {
-      this.isCloning = true
-      this.$api.apps.getAppInfo(name).then((resp) => {
-        if (resp.data.success === 200) {
-          const respData = resp.data.data
-          // messageBus :: apps_clone
-          this.$messageBus('apps_clone', this.item.name.toString())
-
-          const initData = {}
-          initData.protocol = respData.protocol
-          initData.host = respData.host
-          initData.port_map = respData.port_map
-          initData.cpu_shares = 50
-          initData.memory = respData.max_memory
-          initData.restart = 'always'
-          initData.label = respData.title
-          initData.position = true
-          initData.index = respData.index
-          initData.icon = respData.icon
-          initData.network_model = respData.network_model
-          initData.image = respData.image
-          initData.description = respData.description
-          initData.origin = respData.origin
-          initData.ports = isNull(respData.ports) ? [] : respData.ports
-          initData.volumes = isNull(respData.volumes) ? [] : respData.volumes
-          initData.envs = isNull(respData.envs) ? [] : respData.envs
-          initData.devices = isNull(respData.devices) ? [] : respData.devices
-          initData.cap_add = isNull(respData.cap_add) ? [] : respData.cap_add
-          initData.cmd = isNull(respData.cmd) ? [] : respData.cmd
-          initData.privileged = respData.privileged
-          initData.host_name = respData.host_name
-          initData.appstore_id = name
-
-          this.$api.container.install(initData).catch((err) => {
-            this.$buefy.toast.open({
-              message: err.response.data.message,
-              type: 'is-warning',
-            })
-          }).then(() => {
-            this.isCloning = false
-            this.$refs.dro.isActive = false
-          })
-        }
-      }).catch(() => {
-        this.$buefy.toast.open({
-          message: this.$t(`There was an error loading the data, please try again!`),
-          type: 'is-danger',
         })
       })
     },

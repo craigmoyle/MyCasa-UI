@@ -32,9 +32,6 @@ export default {
 	},
 
 	computed: {
-		close() {
-			return this.item == undefined
-		}
 	},
 	mounted() {
 		this.$EventBus.$on(events.SHOW_HOME_CONTEXT_MENU, (data) => {
