@@ -2,6 +2,10 @@
 
 Released versions are described in the [README](../README.md). This file has the details of the changes (newest first).
 
+## v0.5.5
+
+Updates list, phone home screen, contrast and keyboard fixes.
+
 ## v0.5.4
 
 Private data folders, stronger password storage, account-only shares and UI fixes.
