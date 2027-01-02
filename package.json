@@ -14,8 +14,11 @@
     "@icewhale/casaos-appmanagement-openapi": "0.4.10-alpha2",
     "@mdi/font": "^6.9.96",
     "@vueuse/components": "^10.2.1",
+    "@xterm/addon-attach": "^0.12.0",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
     "apexcharts": "^3.54.0",
-    "axios": "^0.36.0",
+    "axios": "^1.23.0",
     "buefy": "1.0.2",
     "bulma": "0.9.4",
     "clipboard-copy": "^4.0.1",
@@ -26,12 +29,11 @@
     "iconfonts-casaos": "^1.0.4",
     "lodash": "^4.18.0",
     "lottie-web": "^5.12.0",
-    "marked": "^4.3.0",
+    "marked": "^18.4.5",
     "mime": "^3.0.0",
     "nanoid": "^5.1.16",
     "qs": "^6.16.1",
     "simple-uploader.js": "^0.6.0",
-    "socket.io-client": "^2.5.0",
     "v-viewer": "^3.0.11",
     "viewerjs": "^1.11.7",
     "vue": "^3.5.0",
@@ -41,9 +43,6 @@
     "vue3-apexcharts": "~1.7.0",
     "vuedraggable": "^4.1.0",
     "vuex": "^4.1.0",
-    "xterm": "^4.19.0",
-    "xterm-addon-attach": "^0.6.0",
-    "xterm-addon-fit": "^0.5.0",
     "yaml": "^1.10.3"
   },
   "devDependencies": {
@@ -61,8 +60,7 @@
     "overrides": {
       "dompurify": "^3.5.2",
       "axios@^1.1.0": "^1.22.0",
-      "axios@^1.2.6": "^1.22.0",
-      "socket.io-parser@~3.3.0": "~3.3.6"
+      "axios@^1.2.6": "^1.22.0"
     },
     "patchedDependencies": {
       "buefy@1.0.2": "patches/buefy@1.0.2.patch"

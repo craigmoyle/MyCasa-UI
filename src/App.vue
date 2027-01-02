@@ -116,12 +116,6 @@ _____             _____ _____
 			this.$store.commit('SET_IS_MOBILE', isMobile)
 		},
 	},
-	sockets: {
-		connect() {
-			console.log('socket connected');
-		},
-
-	},
 }
 </script>
 

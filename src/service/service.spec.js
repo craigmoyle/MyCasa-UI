@@ -44,6 +44,16 @@ describe('401 handling', () => {
 		expect(await settled(instance.get('/v1/a'))).toBe('resolved')
 		expect(refreshes()).toBe(1)
 	})
+	it('retries a YAML install with its body and headers intact', async () => {
+		localStorage.setItem('access_token', 'expired')
+		const sent = []
+		instance.defaults.adapter = (config) => {
+			if (config.url === '/yaml') sent.push([config.data, config.headers['Content-Type'], config.headers.Language])
+			return adapter(config)
+		}
+		expect(await settled(instance.post('/yaml', 'services: {}', {headers: {'Content-Type': 'application/yaml'}}))).toBe('resolved')
+		expect(sent).toEqual([['services: {}', 'application/yaml', 'en_us'], ['services: {}', 'application/yaml', 'en_us']])
+	})
 	it('rejects the waiting requests and logs out when the refresh is refused', async () => {
 		key = 2
 		const all = [instance.get('/v1/a'), instance.get('/v1/b')].map(settled)

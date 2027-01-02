@@ -43,10 +43,11 @@
 <script>
 import { markRaw } from "vue";
 import qs from 'qs'
-import 'xterm/css/xterm.css'
-import { Terminal } from 'xterm'
-import { FitAddon } from 'xterm-addon-fit'
-import { AttachAddon } from 'xterm-addon-attach'
+import '@xterm/xterm/css/xterm.css'
+import { Terminal } from '@xterm/xterm'
+import { FitAddon } from '@xterm/addon-fit'
+import { AttachAddon } from '@xterm/addon-attach'
+import { addTouchScroll } from '@/utils/touchScroll'
 
 const fitAddon = new FitAddon();
 export default {
@@ -134,16 +135,25 @@ export default {
 				fontSize: 13,
 				cursorStyle: 'underline', //光标样式
 				cursorBlink: true, //光标闪烁
-				theme: { background: '#1E1E1E' },
+				theme: {
+					background: '#1E1E1E',
+					scrollbarSliderBackground: 'rgba(255, 255, 255, 0.25)',
+					scrollbarSliderHoverBackground: 'rgba(255, 255, 255, 0.25)',
+					scrollbarSliderActiveBackground: 'rgba(255, 255, 255, 0.25)',
+					overviewRulerBorder: '#00000000',
+				},
+				overviewRuler: { width: 8 }, // the scrollbar's width, also what the fit leaves free for it
 				rows: parseInt(this.rows), //行数
 				cols: parseInt(this.cols), // 不指定行数，自动回车后光标从下一行开始
 				fontFamily: "Consolas, Monaco, monospace",
+				lineHeight: 1.0625, // 17px rows, as xterm 4 drew them
 			});
 			const attachAddon = new AttachAddon(this.socket);
 
 			term.loadAddon(attachAddon);
 			term.loadAddon(fitAddon);
 			term.open(document.getElementById('xterm'));
+			addTouchScroll(term);
 			fitAddon.fit();
 			term.focus();
 			this.term = markRaw(term)
@@ -255,6 +265,10 @@ export default {
 
 	&.sheight {
 		height: 35rem;
+	}
+
+	:deep(.xterm-scrollable-element > .scrollbar > .slider) {
+		border-radius: 10px;
 	}
 }
 </style>
