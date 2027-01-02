@@ -22,7 +22,7 @@ const instance = axios.create({
 // Interception before request initiation
 instance.interceptors.request.use(
 	(config) => {
-		config.headers.common["Language"] = "en_us"
+		config.headers.Language = "en_us"
 		const token = localStorage.getItem("access_token")
 		const rtoken = localStorage.getItem("refresh_token")
 		if (token) {
@@ -64,7 +64,7 @@ instance.interceptors.response.use(
 			const retried = new Promise((resolve, reject) => {
 				requests.push((token) => {
 					if (!token) return reject(error)
-					originalConfig.headers = {}
+					// keep the other headers: a YAML body sent as JSON would be quoted
 					originalConfig.headers.Authorization = token
 					resolve(instance(originalConfig))
 				})
