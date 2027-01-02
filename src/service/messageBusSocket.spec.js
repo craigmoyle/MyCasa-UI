@@ -139,4 +139,22 @@ describe('messageBusSocket', () => {
 		vi.advanceTimersByTime(60000)
 		expect(sockets).toHaveLength(1)
 	})
+
+	it('opens a fresh socket when the page comes back into view, but not one that was never wanted', () => {
+		const page = Object.assign(new EventTarget(), {visibilityState: 'visible'})
+		const bus = createMessageBusSocket({WebSocket: FakeWebSocket, storage: {getItem: () => 't'}, baseUrl: () => 'ws://nas', page})
+		const show = (state) => { page.visibilityState = state; page.dispatchEvent(new Event('visibilitychange')) }
+		show('visible')
+		expect(sockets).toHaveLength(0)
+		bus.connect()
+		last().open()
+		show('hidden')
+		expect(sockets).toHaveLength(1)
+		show('visible')
+		expect(sockets).toHaveLength(2)
+		expect(sockets[0].close).toHaveBeenCalled()
+		bus.disconnect()
+		show('visible')
+		expect(sockets).toHaveLength(2)
+	})
 })

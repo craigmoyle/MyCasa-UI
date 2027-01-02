@@ -7,6 +7,7 @@ export function createMessageBusSocket({
 	WebSocket = globalThis.WebSocket,
 	storage = {getItem: (k) => localStorage.getItem(k)},
 	baseUrl = defaultBaseUrl,
+	page = globalThis.document,
 } = {}) {
 	const listeners = new Map()
 	let ws = null
@@ -43,6 +44,24 @@ export function createMessageBusSocket({
 		return true
 	}
 
+	// Closes without retrying.
+	const drop = () => {
+		clearTimeout(timer)
+		timer = null
+		if (!ws) return
+		ws.onopen = ws.onmessage = ws.onclose = null
+		ws.close()
+		ws = null
+	}
+
+	// A phone that slept can be left with a socket that is dead but never says so: start afresh when the page returns.
+	page?.addEventListener('visibilitychange', () => {
+		if (page.visibilityState !== 'visible' || (!ws && !timer)) return
+		drop()
+		delay = 1000
+		open()
+	})
+
 	return {
 		socket: {
 			on(name, fn) {
@@ -61,13 +80,8 @@ export function createMessageBusSocket({
 			return open()
 		},
 		disconnect() {
-			clearTimeout(timer)
-			timer = null
+			drop()
 			delay = 1000
-			if (!ws) return
-			ws.onopen = ws.onmessage = ws.onclose = null
-			ws.close()
-			ws = null
 		},
 	}
 }
