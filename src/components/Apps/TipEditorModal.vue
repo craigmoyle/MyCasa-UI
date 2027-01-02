@@ -7,7 +7,7 @@
 			</div>
 			<div>
 				<div class="is-flex is-align-items-center">
-					<b-icon class="close-button" icon="close-outline" pack="casa" @click="$emit('close');" />
+					<b-icon class="close-button" icon="close-outline" pack="casa" v-key-click :aria-label="$t('Close')" @click="$emit('close');" />
 				</div>
 			</div>
 		</header>

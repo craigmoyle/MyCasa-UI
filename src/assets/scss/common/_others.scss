@@ -231,3 +231,16 @@ button.dropdown-item.is-active {
 	border-radius: 0.375rem;
 }
 
+
+// The keyboard focus ring. The menu and dialog selectors beat styles that remove the outline.
+[data-key-click]:focus-visible {
+	outline: 3px solid hsla(208, 100%, 45%, 1) !important;
+	outline-offset: 2px;
+}
+
+.dropdown-content .button:focus-visible,
+.dropdown-content .dropdown-item:focus-visible,
+.dialog .modal-card .button:focus-visible {
+	outline: 3px solid hsla(208, 100%, 45%, 1) !important;
+	outline-offset: -1px;
+}

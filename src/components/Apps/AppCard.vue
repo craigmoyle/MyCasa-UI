@@ -12,6 +12,7 @@ import commonI18n, { ice_i18n } from '@/mixins/base/common-i18n'
 import { updateLines } from '@/store/imageUpdates'
 import { updateTracker } from '@/store/updateEvents'
 import { appVersion } from '@/utils/appVersion'
+import { focusFirstItem, menuKeydown } from '@/directives/keyClick'
 
 export default {
   emits: ['configApp', 'importApp', 'updateState'],
@@ -149,11 +150,16 @@ export default {
   },
 
   methods: {
+    menuKeydown,
+
     handleDorpdownPosition(event) {
+      // a key press has no pointer position: place the menu by the button, and move focus into it
+      this.menuByKeyboard = event.detail === 0
+      const { x, y } = this.menuByKeyboard ? event.currentTarget.getBoundingClientRect() : { x: event.clientX, y: event.clientY }
       this.$nextTick(() => {
-        const rightOffset = window.innerWidth - event.clientX - 160
+        const rightOffset = window.innerWidth - x - 160
         const horizontalPos = rightOffset > 0 ? 'right' : 'left'
-        const bottomOffset = window.innerHeight - event.clientY - 212
+        const bottomOffset = window.innerHeight - y - 212
         const verticalPos = bottomOffset > 0 ? 'bottom' : 'top'
         this.dropdownPosition = `is-${verticalPos}-${horizontalPos}`
       })
@@ -211,6 +217,10 @@ export default {
      */
     setDropState(e) {
       this.dropState = e
+      if (!this.menuByKeyboard) return
+      const { dropdownMenu, trigger } = this.$refs.dro.$refs
+      if (e) this.$nextTick(() => focusFirstItem(dropdownMenu))
+      else if (dropdownMenu.contains(document.activeElement)) trigger.querySelector('[data-key-click]').focus()
     },
 
     /**
@@ -264,20 +274,26 @@ export default {
      * @return {*} void
      */
     uninstallConfirm() {
-      this.$messageBus('apps_uninstall', this.item.name)
+      if (!this.isLinkApp)
+        this.$messageBus('apps_uninstall', this.item.name)
       this.$refs.dro.isActive = false
+      const title = this.i18n(this.item.title) || this.item.name
+      const verb = this.isLinkApp ? 'Delete' : 'Uninstall'
       this.$buefy.dialog.confirm({
-        title: this.$t('Attention'),
-        message: this.$t(`Data cannot be recovered after deletion! <br/>Continue on to uninstall this application?<br/>{divS}Delete userdata ( config folder ){divE}`, {
-          divS: `<div class="is-flex is-align-items-center mt-4"><input type="checkbox"  id="checkDelConfig">`,
-          divE: `</input></div>`,
-        }),
-        type: 'is-dark',
-        confirmText: this.$t('Uninstall'),
+        title: this.$t(`${verb} {title}?`, { title }),
+        message: this.isLinkApp
+          ? this.$t('This removes the link from the dashboard.')
+          : this.$t(`Settings are kept unless 'Delete userdata' is ticked. Deleted data cannot be recovered.<br/>{divS}Delete userdata ( config folder ){divE}`, {
+              divS: `<div class="is-flex is-align-items-center mt-4"><input type="checkbox"  id="checkDelConfig">`,
+              divE: `</input></div>`,
+            }),
+        type: 'is-danger',
+        focusOn: 'cancel',
+        confirmText: this.$t(verb),
         cancelText: this.$t('Cancel'),
         onConfirm: () => {
           const checkDelConfig = document.getElementById('checkDelConfig') ? document.getElementById('checkDelConfig').checked : false
-          this.uninstallApp(checkDelConfig)
+          this.uninstallApp(this.isLinkApp || checkDelConfig)
         },
       })
     },
@@ -682,21 +698,21 @@ export default {
     <div v-if="item.app_type !== 'system' && !isContainerApp && !isUninstalling" class="action-btn">
       <b-dropdown
         ref="dro" :mobile-modal="false" :triggers="['contextmenu', 'click']" animation="fade1"
-        append-to-body aria-role="list" class="app-card-drop" :position="dropdownPosition"
+        append-to-body aria-role="list" class="app-card-drop" :position="dropdownPosition" :trigger-tabindex="-1"
         @active-change="setDropState"
       >
         <template #trigger>
-          <p role="button" @click="handleDorpdownPosition">
+          <p v-key-click :aria-label="$t('More actions for {title}', { title: i18n(item.title) || item.name })" @click="handleDorpdownPosition">
             <b-icon class="is-clickable" icon="dots-vertical-outline" pack="casa" />
           </p>
         </template>
 
-        <b-dropdown-item :focusable="false" aria-role="menu-item" custom>
-          <b-button v-if="item.status === 'running'" expanded tag="a" type="is-text" @click="openApp(item)">
+        <b-dropdown-item :focusable="false" aria-role="menu-item" custom @keydown="menuKeydown">
+          <b-button v-if="item.status === 'running'" expanded type="is-text" @click="openApp(item)">
             {{
               $t('Open') }}
           </b-button>
-          <b-button v-else expanded tag="a" type="is-text" @click="openApp(item)">
+          <b-button v-else expanded type="is-text" @click="openApp(item)">
             {{
               $t('launch-and-open') }}
           </b-button>
@@ -733,7 +749,7 @@ export default {
             }}
           </b-button>
 
-          <b-button v-if="isLinkApp" class="mb-1" expanded type="is-text" @click="uninstallApp(true)">
+          <b-button v-if="isLinkApp" class="mb-1" expanded type="is-text" @click="uninstallConfirm">
             {{ $t('Delete') }}
             <b-loading v-model="isUninstalling" :is-full-page="false">
               <img :src="$asset('img/loading/waiting.svg')" alt="pending" class="ml-4 is-24x24">
@@ -750,7 +766,7 @@ export default {
             <div class="columns is-gapless _b-bor is-flex">
               <div class="column is-flex is-justify-content-center is-align-items-center">
                 <b-button
-                  :loading="isRestarting" expanded type="is-text" :disabled="item.status !== 'running'"
+                  :loading="isRestarting" expanded type="is-text" :disabled="item.status !== 'running'" :aria-label="$t('Restart')"
                   @click="restartApp"
                 >
                   <b-icon custom-size="is-size-20px" icon="restart-outline" pack="casa" />
@@ -759,7 +775,7 @@ export default {
               <div class="column is-flex is-justify-content-center is-align-items-center">
                 <b-button
                   :class="item.status" :loading="isStarting" class="has-text-red" expanded
-                  type="is-text" @click="toggle(item)"
+                  type="is-text" :aria-label="item.status === 'running' ? $t('Stop') : $t('Start')" @click="toggle(item)"
                 >
                   <b-icon
                     custom-size="is-size-20px" icon="shutdown-outline" pack="casa"
@@ -784,6 +800,7 @@ export default {
           <div class="is-flex is-justify-content-center">
             <div class="is-relative">
               <b-image
+                v-key-click :aria-label="i18n(item.title) || item.name" :aria-disabled="isLoading"
                 :class="dotClass(item.status, isLoading)" :src="item.icon"
                 :src-fallback="$asset('img/app/default.svg')" class="is-64x64"
                 webp-fallback=".jpg" @click="openApp(item)"
@@ -1084,8 +1101,12 @@ export default {
       margin-right: 0;
     }
 
-    .is-dark {
+    .is-dark,
+    .is-danger {
       margin-left: 1rem;
+    }
+
+    .is-dark {
       background: hsla(208, 100%, 45%, 1);
     }
   }

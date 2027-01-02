@@ -138,7 +138,7 @@ export default {
           {{ panelTitle }}
         </h3>
       </div>
-      <b-icon class="close-button" icon="close-outline" pack="casa" @click="$emit('close');" />
+      <b-icon class="close-button" icon="close-outline" pack="casa" v-key-click :aria-label="$t('Close')" @click="$emit('close');" />
     </header>
     <!-- Modal-Card Header End -->
     <!-- Modal-Card Body Start -->

@@ -994,10 +994,10 @@ export default {
             v-if="currentSlide < 2"
             class="is-flex is-align-items-center modal-close-container modal-close-container-line"
           >
-            <b-icon class="close-button" icon="close-outline" pack="casa" @click="$emit('close')" />
+            <b-icon v-key-click class="close-button" icon="close-outline" pack="casa" :aria-label="$t('Close')" @click="$emit('close')" />
           </div>
           <div v-else-if="currentSlide === 2" class="is-flex is-align-items-center">
-            <b-icon class="close-button" icon="close-outline" pack="casa" @click="$emit('close')" />
+            <b-icon v-key-click class="close-button" icon="close-outline" pack="casa" :aria-label="$t('Close')" @click="$emit('close')" />
           </div>
         </div>
       </header>

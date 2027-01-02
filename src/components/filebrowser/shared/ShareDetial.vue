@@ -16,7 +16,7 @@
 				<h3 class="title is-3">{{ $t('Folder has been shared') }}</h3>
 			</div>
 			<div>
-				<button class="delete" type="button" @click="$emit('close')"/>
+				<button class="delete" type="button" :aria-label="$t('Close')" @click="$emit('close')"/>
 			</div>
 		</header>
 		<!-- Modal-Card Header End -->
@@ -25,6 +25,7 @@
 			<div class="node-card">
 				<div class="is-size-14px mt-5 mb-5">
 					{{ $t('Enter the following link to access the shared folder ( Samba ) .') }}
+					<p class="mt-2">{{ $t('Sign in with a Samba account. To create one, run on the server: sudo smbpasswd -a <your user name>') }}</p>
 				</div>
 				<b-field :label="$t('PC ( Windows explorer )')" class="mb-5" horizontal>
 					<b-input :model-value="pcPath" expanded icon-pack="casa" icon-right="copy" icon-right-clickable name="subject"

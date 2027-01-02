@@ -355,7 +355,7 @@ export default {
           position="is-right"
           type="is-dark"
         >
-          <div role="button" @click="showSideBar">
+          <div v-key-click :aria-label="$t(sidebarIconLabel)" @click="showSideBar">
             <b-icon :icon="sidebarIcon" class="picon" pack="casa" size="is-20" />
           </div>
         </b-tooltip>
@@ -368,6 +368,7 @@ export default {
         aria-role="list"
         class="navbar-item"
         :close-on-click="true"
+        :trigger-tabindex="-1"
         @active-change="getUserInfo"
       >
         <template #trigger>
@@ -378,7 +379,7 @@ export default {
             type="is-dark"
             @click="$messageBus('account_setting')"
           >
-            <p role="button">
+            <p v-key-click :aria-label="$t('Account')">
               <b-icon class="picon" icon="account-outline" pack="casa" size="is-20" />
             </p>
           </b-tooltip>
@@ -396,6 +397,7 @@ export default {
         animation="fade1"
         aria-role="list"
         class="navbar-item"
+        :trigger-tabindex="-1"
         @active-change="onOpen"
       >
         <template #trigger>
@@ -406,7 +408,7 @@ export default {
             type="is-dark"
             @click="$messageBus('dashboardsetting')"
           >
-            <p role="button">
+            <p v-key-click :aria-label="$t('Settings')">
               <b-icon
                 :class="{ 'update-icon-dot': updateInfo.need_update }"
                 class="picon"
@@ -550,7 +552,7 @@ export default {
       <!-- Settings Dropmenu End -->
 
       <!-- Terminal  Start -->
-      <div class="is-flex is-align-items-center ml-3 _fixed-height" @click="showTerminalPanel">
+      <div v-key-click :aria-label="$t('Terminal & Logs')" class="is-flex is-align-items-center ml-3 _fixed-height" @click="showTerminalPanel">
         <b-tooltip
           :active="!$store.state.isMobile"
           :label="$t('Terminal & Logs')"

@@ -50,12 +50,12 @@
 									<div class="cover is-flex-shrink-0">
 										<list-icon-container :item="item"></list-icon-container>
 									</div>
-									<div class="text is-flex-grow-1">
+									<div v-key-click class="text is-flex-grow-1">
 										{{ item.name }}
 										<span v-if="isMobile" class="is-size-7 is-block has-text-grey-light">{{ dateFmt(item.date) }}</span>
 									</div>
 									<div class="action-wrapper is-flex-shrink-0">
-										<action-button :class="{ show: isMobile }" @click.stop="openContextMenu($event, item)" />
+										<action-button :class="{ show: isMobile }" :name="item.name" @click.stop="openContextMenu($event, item)" />
 									</div>
 								</div>
 								<div v-if="!isMobile" class="td">

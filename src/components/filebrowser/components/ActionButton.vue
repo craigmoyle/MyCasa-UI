@@ -18,7 +18,7 @@
 -->
 <template>
 	<div class="action-btn" @click.stop="$emit('click', $event)">
-		<p role="button">
+		<p v-key-click :aria-label="$t('More actions for {title}', { title: name })">
 			<b-icon custom-size="mdi-18px" icon="dots-horizontal" />
 		</p>
 	</div>
@@ -26,6 +26,9 @@
 
 <script>
 export default {
-	emits: ['click']
+	emits: ['click'],
+	props: {
+		name: String,
+	},
 }
 </script>

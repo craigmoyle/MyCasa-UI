@@ -10,7 +10,7 @@
 				<b-icon v-show="showTabName === 'logs'" class="close-button" icon="downloads-outline" pack="casa"
 					@click="downloadSystemLog" />
 			</b-tooltip>
-			<b-icon class="close-button ml-2" icon="close-outline" pack="casa" @click="$emit('close');" />
+			<b-icon class="close-button ml-2" icon="close-outline" pack="casa" v-key-click :aria-label="$t('Close')" @click="$emit('close');" />
 
 		</header>
 		<!-- Modal-Card Header End -->
