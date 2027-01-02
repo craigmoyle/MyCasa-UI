@@ -11,7 +11,8 @@
 <template>
 	<div class="action-btn">
 		<b-dropdown ref="moreBtn" :mobile-modal="false" :triggers="['click','context']" animation="fade1"
-		            append-to-body aria-role="list" class="file-dropdown" close-on-click position="is-bottom-right">
+		            append-to-body aria-role="list" class="file-dropdown" close-on-click position="is-bottom-right"
+		            @active-change="menuFocus($refs.moreBtn, $event)">
 			<template #trigger>
 				<b-button :label="$t('Upload or Create')" class="mr-2" icon-left="book-arrow-up" rounded
 				          size="is-small" type="is-primary"/>
@@ -38,6 +39,8 @@
 </template>
 
 <script>
+import { menuFocus } from '@/directives/keyClick'
+
 export default {
 	emits: ['showNewFileModal', 'showNewFolderModal'],
 	name: "global-action-button",
@@ -46,6 +49,7 @@ export default {
 		this.assignBtn();
 	},
 	methods: {
+		menuFocus,
 		showNewFileModal() {
 			this.$emit('showNewFileModal')
 		},

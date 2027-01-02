@@ -3,10 +3,11 @@
 		<div class="ul">
 			<!-- merge fs storage item -->
 			<div class="li" v-if="hasMergerFunction">
-				<div :class="{ active: isActived }" class="is-flex list-item new-list-item"
+				<div v-key-click :class="{ active: isActived }" class="is-flex list-item new-list-item"
 					@click="filePanel.getFileList('/DATA')">
 					<div class="cover mr-2 is-flex-shrink-0 is-relative">
-						<div class="icon" @click="warning" @mouseleave="hover = false" @mouseover="hover = true">
+						<div v-key-click class="icon" :aria-label="$t('Show merged drives')" :aria-expanded="dorpdown"
+							@click="warning" @mouseleave="hover = false" @mouseover="hover = true">
 							<i :class="{
 								'casa-storage-merger':
 									(!dorpdown && !hover) || mergeStorageList.length === 0,

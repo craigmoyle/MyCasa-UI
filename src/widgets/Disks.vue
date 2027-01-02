@@ -174,7 +174,8 @@ export default {
 
 	&.is-danger {
 		background-color: transparent;
-		color: $red;
+		// light: this one sits on the dark widget
+		color: hsl(348, 100%, 74%);
 		border-color: $red;
 	}
 

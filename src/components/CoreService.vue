@@ -93,6 +93,10 @@ export default {
       const mounted = avail > 0 || /[^,]/.test(mount_point)
       return mounted ? `${this.renderSize(size - avail)} / ${this.renderSize(size)}` : this.renderSize(Number(size))
     },
+    // the model, else the device name ("sdb"): the card's own title already says it is a new drive
+    _driveName({ model, 'local-storage:path': mountPath, path }) {
+      return model || (mountPath || path || '').split('/').pop() || 'Found a new drive'
+    },
     initUIEventBus() {
       this.$EventBus.$on('casaUI:openInFiles', (path) => {
         this.homeShowFiles(path)
@@ -181,7 +185,8 @@ export default {
       if (operateType === 'added') {
         const percent = this._driveUsage(eventJson.properties)
         this.noticesData[eventType].content[entityUUID] = {
-          title: eventJson.properties.model || 'Found a new drive',
+          title: this._driveName(eventJson.properties),
+          size: this.renderSize(Number(eventJson.properties.size)),
           icon: '/storage/USB.png',
           color: 'is-primary',
           path: eventJson.properties['local-storage:path'],
@@ -228,7 +233,8 @@ export default {
       if (operateType === 'added') {
         const percent = this._driveUsage(eventJson.properties)
         this.noticesData[driveType].content[entityUUID] = {
-          title: eventJson.properties.model || 'Found a new drive',
+          title: this._driveName(eventJson.properties),
+          size: this.renderSize(Number(eventJson.properties.size)),
           icon: '/storage/storage.png',
           color: 'is-primary',
           path: eventJson.properties['local-storage:path'],

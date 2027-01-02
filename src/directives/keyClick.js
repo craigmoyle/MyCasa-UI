@@ -22,6 +22,20 @@ const items = (menu) => [...menu.querySelectorAll('button:not([disabled]), a.dro
 
 export const focusFirstItem = (menu) => items(menu)[0]?.focus({ preventScroll: true })
 
+// A b-dropdown opened from the keyboard: focus goes into the menu (append-to-body puts it far away in the Tab order)
+// and back to the trigger when it closes. Use on @active-change.
+export function menuFocus(dropdown, open) {
+	const { dropdownMenu: menu, trigger } = dropdown.$refs
+	const focused = document.activeElement
+	if (open) {
+		if (!trigger.contains(focused) || !focused.matches(':focus-visible')) return
+		menu.addEventListener('keydown', menuKeydown)
+		setTimeout(() => focusFirstItem(menu))
+	} else if (menu.contains(focused)) {
+		trigger.querySelector('[data-key-click], button')?.focus()
+	}
+}
+
 export function menuKeydown(event) {
 	const { key, target } = event
 	if (key === 'Enter' && event.repeat) {
@@ -33,6 +47,7 @@ export function menuKeydown(event) {
 		list[(next + list.length) % list.length]?.focus()
 	} else if ((key === 'Enter' || key === ' ') && target.matches('a.dropdown-item')) {
 		event.preventDefault()
-		target.click()
+		// on release: pressing now would hand this key's keyup to the dialog the item opens, which submits it
+		target.addEventListener('keyup', () => target.click(), { once: true })
 	}
 }

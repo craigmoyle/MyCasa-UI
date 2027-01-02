@@ -244,3 +244,63 @@ button.dropdown-item.is-active {
 	outline: 3px solid hsla(208, 100%, 45%, 1) !important;
 	outline-offset: -1px;
 }
+
+// Fingers: 44px targets on touch devices, without changing how anything looks.
+@media (pointer: coarse) {
+	.close-button,
+	._close-polymorphic,
+	.action-btn > p[data-key-click],
+	.action-wrapper .dropdown-trigger p,
+	.card-header-icon {
+		position: relative;
+		overflow: visible !important;
+
+		&::after {
+			content: "";
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			width: 44px;
+			height: 44px;
+			transform: translate(-50%, -50%);
+		}
+	}
+
+	// .delete draws its cross with both pseudo-elements: widen it with an unpainted border instead.
+	.delete,
+	.modal-close.is-large {
+		box-sizing: content-box;
+		border: 12px solid transparent !important;
+		background-clip: padding-box;
+		margin: -12px;
+	}
+
+	// a file tile sits at the top of its scroll box: grow the tap area downwards
+	.outer-wrapper .action-btn > p[data-key-click]::after {
+		top: -4px;
+		transform: translateX(-50%);
+	}
+
+	.file-panel .action-btn .dropdown-trigger .button {
+		min-height: 44px;
+	}
+}
+
+// No movement for those who ask for none. Spinners keep turning, so that waiting still shows.
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+
+	.loading-icon::after,
+	.button.is-loading::after,
+	.control.is-loading::after {
+		animation-duration: 1.5s !important;
+		animation-iteration-count: infinite !important;
+	}
+}

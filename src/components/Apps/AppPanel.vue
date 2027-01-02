@@ -1244,7 +1244,7 @@ export default {
                 </div>
               </div>
               <div class="mt-1 ml-7 is-flex is-align-items-center">
-                <div class="is-flex-grow-1 is-size-7 has-text-grey-light">
+                <div class="is-flex-grow-1 is-size-7 app-category">
                   {{ item.category }}
                 </div>
                 <b-button
@@ -1479,7 +1479,15 @@ export default {
 
     .input {
         height: 2rem !important;
+
+        &::placeholder {
+            color: hsl(0, 0%, 42%);
+        }
     }
+}
+
+.app-category {
+    color: hsl(0, 0%, 42%);
 }
 
 .app-item {
@@ -1517,7 +1525,7 @@ export default {
 
     .level {
         .footing {
-            color: hsl(0, 0%, 48%);
+            color: hsl(0, 0%, 42%);
         }
     }
 }

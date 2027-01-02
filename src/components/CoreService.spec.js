@@ -80,13 +80,14 @@ describe('CoreService new-drive cards', () => {
 	const GB = 1024 ** 3
 	// what LocalStorage sends: avail and mount_point cover the drive's partitions, so both are empty for a blank drive
 	const added = (name, props) => ({name, uuid: 'm1', properties: {serial: 'S1', size: String(8 * GB), path: '/dev/sdb', ...props}})
-	const value = (event) => {
+	const drive = (event) => {
 		const component = loadCoreService()
 		const vm = {noticesData: {}, renderSize, $api: {users: {delLetter: () => {}}}}
 		for (const [name, fn] of Object.entries(component.methods)) vm[name] = fn.bind(vm)
 		vm.patchTransform(event)
-		return Object.values(vm.noticesData)[0].content.S1.value
+		return Object.values(vm.noticesData)[0].content.S1
 	}
+	const value = (event) => drive(event).value
 	const cases = [
 		['a blank drive shows its size only', added('local-storage:disk:added', {'children:num': '0', avail: '0', mount_point: '', tran: 'sata'}), renderSize(8 * GB)],
 		['an unmounted drive is not reported as full', added('local-storage:disk:added', {'children:num': '2', avail: '0', mount_point: ',', tran: 'usb'}), renderSize(8 * GB)],
@@ -94,4 +95,10 @@ describe('CoreService new-drive cards', () => {
 		['a full mounted drive still shows used of total', added('local-storage:disk:added', {'children:num': '1', avail: '0', mount_point: '/mnt/a', tran: 'sata'}), `${renderSize(8 * GB)} / ${renderSize(8 * GB)}`],
 	]
 	it.each(cases)('%s', (_, event, expected) => expect(value(event)).toBe(expected))
+
+	it('names the drive by its model, else its device, never by repeating the card title; and keeps its size', () => {
+		const props = {'children:num': '1', avail: String(6 * GB), mount_point: '/mnt/a', tran: 'sata'}
+		expect(drive(added('local-storage:disk:added', {...props, model: 'WD Red'})).title).toBe('WD Red')
+		expect(drive(added('local-storage:disk:added', props))).toMatchObject({title: 'sdb', size: renderSize(8 * GB)})
+	})
 })

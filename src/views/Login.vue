@@ -109,13 +109,14 @@ export default {
 
 	.login-panel {
 		text-align: left;
-		background: rgba(255, 255, 255, 0.46);
+		// opaque enough for dark labels over any wallpaper
+		background: rgba(255, 255, 255, 0.7);
 		backdrop-filter: blur(1rem);
 		border-radius: 8px;
 		padding: 2.5rem 4rem;
 
 		.label {
-			color: #dfdfdf;
+			color: #363636;
 		}
 
 		.input {
@@ -132,14 +133,15 @@ export default {
 @media screen and (max-width: 480px) {
 	.login-panel {
 		text-align: left;
-		background: rgba(255, 255, 255, 0.46);
+		// opaque enough for dark labels over any wallpaper
+		background: rgba(255, 255, 255, 0.7);
 		backdrop-filter: blur(1rem);
 		border-radius: 8px;
 		margin: 0 2rem;
 		padding: 2rem !important;
 
 		.label {
-			color: #dfdfdf;
+			color: #363636;
 		}
 
 		.input {
