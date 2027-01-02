@@ -42,8 +42,6 @@ export default {
       port: '',
       autoUsbMount: false,
       deviceModel: '',
-      restart: 'Restart',
-      shutdown: 'Shutdown',
       showPower: false,
       showPowerTitle: '',
       showPowerMessage: '',
@@ -103,12 +101,6 @@ export default {
       if (isOpen) {
         this.$store.commit('SET_SIDEBAR_CLOSE')
         this.checkVersion()
-      }
-      else {
-        // Reset the text when the Settings layer closes
-        // this.resetPower(true)
-        this.restart = 'Restart'
-        this.shutdown = 'Shutdown'
       }
     },
 
@@ -298,23 +290,32 @@ export default {
       })
     },
 
-    power(key) {
-      if (this[key.toLowerCase()] !== 'Are you sure?') {
-        this[key.toLowerCase()] = 'Are you sure?'
-        return
-      }
+    confirmPower(action) {
       this.$refs.settingsDrop.toggle()
+      const shutdown = action === 'Shutdown'
+      this.$buefy.dialog.confirm({
+        title: this.$t(shutdown ? 'Shut down the server?' : 'Restart the server?'),
+        message: this.$t(shutdown
+          ? 'Every app stops, and the server stays off until it is switched on again.'
+          : 'Every app stops until the server is back.'),
+        type: 'is-danger',
+        focusOn: 'cancel',
+        confirmText: this.$t(action),
+        cancelText: this.$t('Cancel'),
+        onConfirm: () => this.power(action),
+      })
+    },
+
+    power(key) {
       this.showPower = true
       switch (key) {
         case 'Restart':
           this.$messageBus('dashboardsetting_reboot')
-          this[key.toLowerCase()] = key
           this.showPowerTitle = 'Restarting now'
           this.showPowerMessage = 'Please wait for about 90 seconds.'
           break
         case 'Shutdown':
           this.$messageBus('dashboardsetting_shutdown')
-          this[key.toLowerCase()] = key
           this.showPowerTitle = 'Now shutting down'
           this.showPowerMessage = 'Please wait for about 30 seconds before cutting off the power.'
           break
@@ -337,8 +338,6 @@ export default {
     },
     resetPower() {
       this.showPower = false
-      this.restart = 'Restart'
-      this.shutdown = 'Shutdown'
     },
   },
 }
@@ -527,15 +526,17 @@ export default {
             class="is-flex is-align-content-center is-justify-content-center _footer mt-4 pl-3 pr-3 pt-2 pb-2"
           >
             <div
+              v-key-click
               class="mr-1 column is-half is-flex is-align-items-center is-justify-content-center hover-effect is-clickable _is-radius _is-normal"
-              @click="power('Restart')"
+              @click="confirmPower('Restart')"
             >
               <b-icon class="mr-1" icon="restart-outline" pack="casa" />
-              {{ $t(restart) }}
+              {{ $t('Restart') }}
             </div>
             <div
+              v-key-click
               class="ml-1 column is-half is-flex is-align-items-center is-justify-content-center is-clickable hover-effect-attention _has-text-attention _is-radius"
-              @click="power('Shutdown')"
+              @click="confirmPower('Shutdown')"
             >
               <b-icon
                 class="mr-1"
@@ -543,7 +544,7 @@ export default {
                 icon="shutdown-outline"
                 pack="casa"
               />
-              {{ $t(shutdown) }}
+              {{ $t('Shutdown') }}
             </div>
           </div>
           <!-- Restart or Shutdown End -->
@@ -643,7 +644,7 @@ export default {
 }
 
 ._has-text-attention {
-	color: hsla(18, 98%, 55%, 1);
+	color: hsla(18, 98%, 38%, 1);
 }
 
 ._has-text-gray {
@@ -809,6 +810,33 @@ export default {
 
 		.picon {
 			color: #fff;
+		}
+	}
+}
+
+// Fingers: each top bar button fills a 44px square.
+@media (pointer: coarse) {
+	.top-bar .navbar-brand {
+		.navbar-item {
+			padding: 0;
+		}
+
+		.dropdown-trigger,
+		.tooltip-trigger,
+		[data-key-click] {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			min-width: 44px;
+			height: 44px;
+		}
+
+		.b-tooltip {
+			height: auto !important;
+		}
+
+		> [data-key-click] {
+			margin-left: 0 !important;
 		}
 	}
 }

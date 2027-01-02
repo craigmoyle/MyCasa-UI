@@ -23,7 +23,7 @@ $orange: hsl(14, 100%, 53%) !default;
 $yellow: hsl(48, 100%, 67%) !default;
 $green: hsla(118, 70%, 45%, 1) !default;
 $turquoise: hsl(171, 100%, 41%) !default;
-$casablue: hsl(216, 90%, 54%) !default;
+$casablue: hsl(216, 90%, 51%) !default;
 $cyan: hsl(204, 86%, 53%) !default;
 $blue: hsla(208, 100%, 45%, 1) !default;
 $purple: hsl(271, 100%, 71%) !default;
@@ -178,12 +178,14 @@ $grey-300: hsla(208, 16%, 91%, 1);
 $grey-600: hsla(208, 14%, 58%, 1);
 $grey-400: hsla(208, 16%, 85%, 1) !default;
 $gray-800: hsla(208, 20%, 20%, 1);
-$gray-font:rgba(144, 149, 153, 1);
+$gray-font:rgba(103, 108, 114, 1);
 
 // Colors
-$casablue: hsl(216, 90%, 54%) !default;
+$casablue: hsl(216, 90%, 51%) !default;
 
 $primary: $casablue;
+// white on it, and it on white, are readable (Bulma's own red is not)
+$danger: hsl(348, 86%, 45%);
 $primary-light: findLightColor($primary);
 $primary-dark: findDarkColor($primary);
 $primary-invert: findColorInvert($primary);
@@ -249,7 +251,8 @@ $link-focus-border: $primary;
 
 
 // BackDrop 
-$backDropColor: rgba(53, 54, 58, 0.4);
+// dark enough for white card text over the bright parts of a wallpaper
+$backDropColor: rgba(53, 54, 58, 0.55);
 $backDropBlur: blur(5px) saturate(180%);
 $backDropBorder: none;
 $backDropBorderRadius: 10px;

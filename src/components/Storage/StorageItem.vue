@@ -12,7 +12,7 @@
 						</b-tag>
 					</h4>
 
-					<p class="has-text-left has-text-full-04 has-text-grey-light mt-1">{{ $t('Single Drive Storage') }},
+					<p class="has-text-left has-text-full-04 has-text-grey-dark mt-1">{{ $t('Single Drive Storage') }},
 						<span class="is-uppercase">{{ item.fsType }}</span>
 						<b-tooltip :label="$t('CasaOS reserves 1% of file space when creating storage in EXT4 format.')"
 								   append-to-body>

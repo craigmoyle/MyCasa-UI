@@ -4,6 +4,7 @@
 -->
 <script>
 import { nearest, snapPositions } from '@/utils/carousel.js'
+import { reducedMotion } from '@/utils/reducedMotion.js'
 
 export default {
 	emits: ['arrow', 'change'],
@@ -19,7 +20,7 @@ export default {
 		// Also fires when a hidden carousel is first shown.
 		this.observer = new ResizeObserver(() => this.measure())
 		this.observer.observe(this.$refs.track)
-		if (this.autoplay) {
+		if (this.autoplay && !reducedMotion()) {
 			this.timer = setInterval(() => {
 				this.goTo(this.index < this.positions.length - 1 ? this.index + 1 : 0)
 			}, 3000)
@@ -49,7 +50,7 @@ export default {
 				if (!this.$refs.track) return
 				this.measure()
 				const left = this.positions[Math.max(0, Math.min(index, this.positions.length - 1))]
-				this.$refs.track.scrollTo({ left, behavior: 'smooth' })
+				this.$refs.track.scrollTo({ left, behavior: reducedMotion() ? 'auto' : 'smooth' })
 			}))
 		},
 		onScroll() {

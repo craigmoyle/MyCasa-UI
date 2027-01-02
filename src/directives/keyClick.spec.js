@@ -1,12 +1,13 @@
 // @vitest-environment jsdom
 import { describe, expect, test, vi } from 'vitest'
-import keyClick, { focusFirstItem, menuKeydown } from './keyClick.js'
+import keyClick, { focusFirstItem, menuFocus, menuKeydown } from './keyClick.js'
 
 const press = (el, key, extra = {}) => {
 	const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...extra })
 	el.dispatchEvent(event)
 	return event
 }
+const release = (el, key) => el.dispatchEvent(new KeyboardEvent('keyup', { key, bubbles: true }))
 
 function tile() {
 	const el = document.createElement('div')
@@ -69,11 +70,56 @@ describe('keys in a drop-down menu', () => {
 		first.addEventListener('click', onLink)
 		last.addEventListener('click', onButton)
 		press(first, 'Enter')
+		// only once the key is up: a dialog that opens must not receive this Enter's keyup and submit itself
+		expect(onLink).not.toHaveBeenCalled()
+		release(first, 'Enter')
 		press(first, ' ')
+		release(first, ' ')
 		expect(press(last, 'Enter').defaultPrevented).toBe(false)
 		expect(onLink).toHaveBeenCalledTimes(2)
 		expect(onButton).not.toHaveBeenCalled()
 		// a held Enter does not run through the menu that just opened
 		expect(press(last, 'Enter', { repeat: true }).defaultPrevented).toBe(true)
+	})
+})
+
+describe('menuFocus', () => {
+	// a b-dropdown, as far as menuFocus looks at it
+	function dropdown() {
+		document.body.innerHTML = '<div><p data-key-click tabindex="0">+</p></div><div><a class="dropdown-item" tabindex="0">One</a></div>'
+		const [trigger, menu] = document.body.children
+		return { $refs: { trigger, dropdownMenu: menu }, button: trigger.firstChild, item: menu.firstChild }
+	}
+	// jsdom has no notion of how focus got there
+	const fromKeyboard = (el, yes) => vi.spyOn(el, 'matches').mockImplementation((s) => (s === ':focus-visible' ? yes : false))
+
+	test('opened from the keyboard: focus goes to the first item, Enter presses it, and comes back on close', () => {
+		vi.useFakeTimers()
+		const d = dropdown()
+		d.button.focus()
+		fromKeyboard(d.button, true)
+		menuFocus(d, true)
+		vi.runAllTimers()
+		expect(document.activeElement).toBe(d.item)
+		const clicked = vi.fn()
+		d.item.addEventListener('click', clicked)
+		// the spy above replaced matches on the button only
+		press(d.item, 'Enter')
+		release(d.item, 'Enter')
+		expect(clicked).toHaveBeenCalledTimes(1)
+		menuFocus(d, false)
+		expect(document.activeElement).toBe(d.button)
+		vi.useRealTimers()
+	})
+
+	test('opened with the pointer: focus is left alone', () => {
+		vi.useFakeTimers()
+		const d = dropdown()
+		d.button.focus()
+		fromKeyboard(d.button, false)
+		menuFocus(d, true)
+		vi.runAllTimers()
+		expect(document.activeElement).toBe(d.button)
+		vi.useRealTimers()
 	})
 })

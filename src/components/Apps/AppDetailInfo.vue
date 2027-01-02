@@ -213,7 +213,8 @@ export default {
         <div class="level-item has-text-centered">
           <div>
             <p class="heading">
-              <span class="is-hidden-mobile">{{ $t('REQUIRE') }} </span>{{ $t('MEMORY') }}
+              <!-- the template compiler drops a space at the end of an element, so it is part of the text -->
+              <span class="is-hidden-mobile">{{ $t('REQUIRE') + ' ' }}</span>{{ $t('MEMORY') }}
             </p>
             <p class="title has-text-weight-normal">
               {{ appDetailData.min_memory }}

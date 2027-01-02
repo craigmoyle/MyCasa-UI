@@ -45,6 +45,13 @@ export default {
 </script>
 
 <style lang="scss">
+// no dragging with a finger (and on a phone the tip covered the updates pill)
+@media (hover: none), (pointer: coarse) {
+	.sort-tip .tooltip-content {
+		display: none !important;
+	}
+}
+
 .home-app-tip {
 	.tooltip-content {
 		display: flex;

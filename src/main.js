@@ -57,6 +57,8 @@ Object.assign(app.config.globalProperties, {
 app.use(router).use(store).use(i18n)
 tolerateNonStrings(app)
 app.use(Buefy)
+// A drop-down's wrapper is not a Tab stop of its own: the button or field inside each trigger is.
+app.component('BDropdown').props.triggerTabindex.default = -1
 app.use(safePopups)
 
 // An update replaces the hashed chunk files under a page that is still open, so a lazy screen fails to load:

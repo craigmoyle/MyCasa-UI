@@ -4,7 +4,7 @@
 		<div class="is-flex is-align-items-center mb-4">
 			<app-section-title-tip
 				id="appTitle1"
-				class="is-flex-grow-1 has-text-sub-04"
+				class="is-flex-grow-1 has-text-sub-04 sort-tip"
 				label="Drag icons to sort."
 				title="Apps"
 			>
@@ -12,23 +12,26 @@
 
 			<!-- Image update awareness: aggregate + "Check now" (hidden with 0 updates; menu keeps a way to check) -->
 			<div v-if="updatesVisible && (updateCount > 0 || updatesBusy)" class="image-updates mr-3">
-				<span v-if="updateCount > 0" class="image-updates-count">
+				<button v-if="updateCount > 0" type="button" class="image-updates-count" aria-haspopup="dialog" @click="showUpdates">
 					{{ $t('{count} update available | {count} updates available', updateCount) }}
-				</span>
+				</button>
 				<a v-if="!updatesBusy" class="image-updates-action" role="button" @click="checkUpdatesNow">
 					{{ $t('Check now') }}
 				</a>
 				<span v-else class="image-updates-action is-busy">{{ $t('Checking for updates…') }}</span>
 			</div>
 
-			<b-dropdown animation="fade1" aria-role="menu" class="file-dropdown" position="is-bottom-left">
+			<b-dropdown ref="addMenu" animation="fade1" aria-role="menu" class="file-dropdown" position="is-bottom-left"
+				@active-change="menuFocus($refs.addMenu, $event)">
 				<template #trigger>
-					<b-icon
-						class="polymorphic is-clickable has-text-grey-100"
-						icon="plus-outline"
-						pack="casa"
-						size="is-24"
-					></b-icon>
+					<p v-key-click :aria-label="$t('Add')">
+						<b-icon
+							class="polymorphic is-clickable has-text-grey-100"
+							icon="plus-outline"
+							pack="casa"
+							size="is-24"
+						></b-icon>
+					</p>
 				</template>
 				<b-dropdown-item aria-role="menuitem" @click="showInstall(0, 'custom')">
 					{{ $t('Custom Install APP') }}
@@ -113,6 +116,7 @@ import AppCard from './AppCard.vue'
 import AppCardSkeleton from './AppCardSkeleton.vue'
 import AppPanel from './AppPanel.vue'
 import ExternalLinkPanel from '@/components/Apps/ExternalLinkPanel'
+import UpdateListModal from './UpdateListModal.vue'
 import AppSectionTitleTip from './AppSectionTitleTip.vue'
 import draggable from 'vuedraggable'
 import concat from 'lodash/concat'
@@ -123,6 +127,8 @@ import business_LinkApp from '@/mixins/app/Business_LinkApp'
 import isEqual from 'lodash/isEqual'
 import { ice_i18n } from '@/mixins/base/common-i18n'
 import { createUpdateTracker, updateTracker } from '@/store/updateEvents'
+import { menuFocus } from '@/directives/keyClick'
+import { reducedMotion } from '@/utils/reducedMotion'
 
 // meta_data :: build-in app
 const builtInApplications = [
@@ -228,11 +234,26 @@ export default {
 		this.getSkCount()
 	},
 	methods: {
+		menuFocus,
+
 		async checkUpdatesNow () {
 			const started = await this.$store.dispatch('imageUpdates/check')
 			if (!started) {
 				this.$buefy.toast.open({message: this.$t('Unable to check for updates right now.'), type: 'is-warning'})
 			}
+		},
+
+		showUpdates () {
+			this.$buefy.modal.open({
+				component: UpdateListModal,
+				hasModalCard: true,
+				customClass: 'account-modal',
+				trapFocus: true,
+				canCancel: ['escape', 'outside'],
+				scroll: 'keep',
+				animation: 'zoom-in',
+				props: {apps: this.appList},
+			})
 		},
 
 		isMobile () {
@@ -512,7 +533,7 @@ export default {
 			// business :: scroll to last position
 			let name = last(this.newAppIds)
 			let showEl = document.getElementById('app-' + name)
-			showEl?.scrollIntoView({ behavior: 'smooth', block: 'end' })
+			showEl?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'end' })
 		},
 
 		messageBusToast (message, type) {
@@ -640,6 +661,16 @@ export default {
 	// Readable on light and dark wallpapers.
 	background: rgba(0, 0, 0, 0.6);
 	white-space: nowrap;
+
+	.image-updates-count {
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		text-decoration: underline;
+		cursor: pointer;
+	}
 
 	.image-updates-action {
 		color: hsla(208, 100%, 80%, 1);

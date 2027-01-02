@@ -5,7 +5,7 @@
 		<div ref="wsettings" class="wsettings">
 			<b-dropdown :mobile-modal="false" :position="position" animation="fade1" aria-role="list">
 				<template #trigger>
-					<div class="widget-content" @click="$messageBus('widget_widgetsetting')">
+					<div v-key-click class="widget-content" @click="$messageBus('widget_widgetsetting')">
 						<!-- Header Start -->
 						<div class="widget-header is-flex is-clickable	">
 							<div class="widget-title is-flex-grow-1">
@@ -27,8 +27,10 @@
 							<b>{{ $t(getTitle(item.name)) }}</b>
 						</div>
 						<b-field>
+							<!-- Safari's Tab skips a bare checkbox, so the switch itself takes the focus -->
 							<b-switch v-model="item.show" class="is-flex-direction-row-reverse mr-0" size="is-small"
-								type="is-dark" @update:model-value="handleInput"></b-switch>
+								tabindex="0" :aria-label="$t(getTitle(item.name))" type="is-dark"
+								@keydown.space.prevent="$event.currentTarget.click()" @update:model-value="handleInput"></b-switch>
 						</b-field>
 					</div>
 				</b-dropdown-item>

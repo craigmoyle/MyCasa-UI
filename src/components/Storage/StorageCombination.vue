@@ -18,7 +18,7 @@
 								<b-tag v-if="item.isSystem" class="ml-2">CasaOS</b-tag>
 							</h4>
 
-							<p class="has-text-left is-size-7 has-text-grey-light	">{{ $t('Single Drive Storage') }},
+							<p class="has-text-left is-size-7 has-text-grey-dark">{{ $t('Single Drive Storage') }},
 								<span
 								class="is-uppercase">{{ item.fsType || $t('undefined') }}</span>
 								<b-tooltip

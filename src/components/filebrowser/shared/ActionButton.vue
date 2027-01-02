@@ -11,9 +11,9 @@
 <template>
 	<div class="action-btn">
 		<b-dropdown :id="'dr-'+index" ref="dropDown" :position="'is-'+verticalPos+'-left'" animation="fade1" append-to-body
-					aria-role="list" class="file-dropdown" close-on-click>
+					aria-role="list" class="file-dropdown" close-on-click @active-change="menuFocus($refs.dropDown, $event)">
 			<template #trigger>
-				<p role="button">
+				<p v-key-click :aria-label="$t('More actions for {title}', { title: item.name })">
 					<b-icon id="das" custom-size="mdi-18px" icon="dots-horizontal">
 					</b-icon>
 				</p>
@@ -35,6 +35,7 @@
 <script>
 import ShareDetial from './ShareDetial.vue'
 import events      from '@/events/events';
+import { menuFocus } from '@/directives/keyClick';
 
 export default {
 	props: {
@@ -48,6 +49,7 @@ export default {
 		}
 	},
 	methods: {
+		menuFocus,
 		getShareLink(item) {
 			this.$buefy.modal.open({
 				component: ShareDetial,

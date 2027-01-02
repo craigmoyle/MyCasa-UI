@@ -1,13 +1,13 @@
 <template>
 	<div>
 
-		<div :class="{ 'active': active }" class="is-flex list-item new-list-item" @click.prevent="$emit('open')">
+		<div v-key-click :class="{ 'active': active }" class="is-flex list-item new-list-item" @click.prevent="$emit('open')">
 
 			<b-tooltip :active="tipVisible" :triggers="[]" always multilined position="is-top" type="is-dark">
 				<template #content>
 					<div class="is-flex ">
 						{{ $t('Start sharing your files on the local network.') }}
-						<div class="is-clickable ml-1 is-flex is-align-items-center" @click.stop="hideTip">
+						<div v-key-click class="is-clickable ml-1 is-flex is-align-items-center" :aria-label="$t('Close')" @click.stop="hideTip">
 							<b-icon icon="close-xs" pack="casa"></b-icon>
 						</div>
 					</div>
@@ -92,6 +92,16 @@ export default {
 
 .none-click {
 	pointer-events: none;
+}
+
+// The icon sits at the screen's left edge: grow the tip to the right, not around the icon.
+::v-deep .b-tooltip.is-top .tooltip-content {
+	left: -0.5rem;
+	transform: none;
+
+	&::before {
+		left: 1.25rem;
+	}
 }
 </style>
 

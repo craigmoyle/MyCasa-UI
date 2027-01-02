@@ -10,6 +10,7 @@ import business_LinkApp from '@/mixins/app/Business_LinkApp'
 import tipEditorModal from '@/components/Apps/TipEditorModal.vue'
 import commonI18n, { ice_i18n } from '@/mixins/base/common-i18n'
 import { updateLines } from '@/store/imageUpdates'
+import business_CheckThenUpdate from '@/mixins/app/Business_CheckThenUpdate'
 import { updateTracker } from '@/store/updateEvents'
 import { appVersion } from '@/utils/appVersion'
 import { focusFirstItem, menuKeydown } from '@/directives/keyClick'
@@ -20,7 +21,7 @@ export default {
   components: {
     CTooltip: cTooltip,
   },
-  mixins: [business_ShowNewAppTag, business_OpenThirdApp, business_LinkApp, commonI18n],
+  mixins: [business_ShowNewAppTag, business_OpenThirdApp, business_LinkApp, business_CheckThenUpdate, commonI18n],
   inject: ['homeShowFiles', 'openAppStore'],
   props: {
     item: {
@@ -57,9 +58,7 @@ export default {
       const lines = updateLines(this.imageUpdate)
       if (!lines.length)
         return ''
-      const text = lines.map(l => l.kind === 'tag'
-        ? this.$t('{image}: newer version tag {latest} exists (running {current})', l)
-        : this.$t('{image}: {current} → {latest}', l))
+      const text = lines.map(l => this.updateLineText(l))
       if (lines.some(l => l.kind === 'tag'))
         text.push(this.$t('Pinned version tags are not changed by the update button.'))
       return [this.$t('Update available'), ...text].join('\n')
@@ -480,29 +479,7 @@ export default {
 
     checkAppVersion(name) {
       this.isCheckThenUpdate = true
-      this.$openAPI.appManagement.compose.updateComposeApp(name).then((resp) => {
-        // 200:
-        if (resp.status === 200) {
-          // messageBus :: apps_checkThenUpdate
-          this.$messageBus('apps_checkupdate', this.item.name.toString())
-          this.$buefy.toast.open({
-            // value is `In the process of asynchronous updating.` or `compose app `app Name` is up to date`
-            message: resp.data.message,
-            type: 'is-success',
-          })
-        }
-        else {
-          this.$buefy.toast.open({
-            message: this.$t(`No updates are currently available for the application.`),
-            type: 'is-success',
-          })
-        }
-      }).catch(() => {
-        this.$buefy.toast.open({
-          message: this.$t(`Unable to update at the moment!`),
-          type: 'is-danger',
-        })
-      }).finally(() => {
+      this.checkThenUpdate(name).finally(() => {
         this.$refs.dro.isActive = false
         this.isCheckThenUpdate = false
       })
@@ -766,21 +743,23 @@ export default {
             <div class="columns is-gapless _b-bor is-flex">
               <div class="column is-flex is-justify-content-center is-align-items-center">
                 <b-button
-                  :loading="isRestarting" expanded type="is-text" :disabled="item.status !== 'running'" :aria-label="$t('Restart')"
+                  :loading="isRestarting" expanded type="is-text" :disabled="item.status !== 'running'"
                   @click="restartApp"
                 >
                   <b-icon custom-size="is-size-20px" icon="restart-outline" pack="casa" />
+                  <span>{{ $t('Restart') }}</span>
                 </b-button>
               </div>
               <div class="column is-flex is-justify-content-center is-align-items-center">
                 <b-button
                   :class="item.status" :loading="isStarting" class="has-text-red" expanded
-                  type="is-text" :aria-label="item.status === 'running' ? $t('Stop') : $t('Start')" @click="toggle(item)"
+                  type="is-text" @click="toggle(item)"
                 >
                   <b-icon
                     custom-size="is-size-20px" icon="shutdown-outline" pack="casa"
                     :custom-class="shutDownClass"
                   />
+                  <span>{{ item.status === 'running' ? $t('Stop') : $t('Start') }}</span>
                 </b-button>
               </div>
             </div>
@@ -845,7 +824,7 @@ export default {
 
 <style lang="scss">
 .app-version {
-  opacity: 0.6;
+  opacity: 0.9;
 }
 
 .pb-3px {
@@ -983,6 +962,13 @@ export default {
   }
 }
 
+// Restart and Stop: icon and word side by side. Not under .app-card-drop: the menu is appended to <body> without it.
+.dropdown-content ._b-bor .button > span {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
 .in-card.b-tooltip {
   &.is-top .tooltip-content {
     bottom: auto;
@@ -1107,7 +1093,7 @@ export default {
     }
 
     .is-dark {
-      background: hsla(208, 100%, 45%, 1);
+      background: $primary;
     }
   }
 }

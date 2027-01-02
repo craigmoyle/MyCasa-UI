@@ -12,9 +12,9 @@
 	<div class="action-btn">
 		<b-dropdown id="location-drop" ref="dropDown" animation="fade1" append-to-body aria-role="list"
 					class="file-dropdown"
-					close-on-click position="is-bottom-left">
+					close-on-click position="is-bottom-left" @active-change="menuFocus($refs.dropDown, $event)">
 			<template #trigger>
-				<p class=" is-clickable" role="button">
+				<p v-key-click class=" is-clickable" :aria-label="$t('Add')">
 					<b-icon custom-size="mdi-18px" icon="plus"></b-icon>
 				</p>
 			</template>
@@ -39,9 +39,11 @@
 <script>
 import StorageManagerPanel from '@/components/Storage/StorageManagerPanel.vue'
 import NewNetworkStorage   from '@/components/filebrowser/modals/NewNetworkStorage.vue'
+import { menuFocus } from '@/directives/keyClick'
 
 export default {
 	methods: {
+		menuFocus,
 		// Show Disk Management Panel
 		showDiskManagement() {
 			this.$buefy.modal.open({

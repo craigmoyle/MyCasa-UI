@@ -1,6 +1,6 @@
 <template>
 	<div class="li">
-		<div v-if="item.visible" :class="{ 'active': isActived }" class="is-flex list-item new-list-item"
+		<div v-if="item.visible" v-key-click :class="{ 'active': isActived }" class="is-flex list-item new-list-item"
 			@click="open(item.path)">
 			<div class="cover mr-2 is-flex-shrink-0 is-relative is-flex is-align-items-center">
 				<template v-if="item.icon !== 'danger'">
@@ -17,7 +17,8 @@
 				</div>
 			</div>
 			<div class=" is-flex-grow-1 one-line">{{ item.name }}</div>
-			<div v-if="iconName != ''" class=" is-flex-shrink-0 is-flex" @click.stop="rightIconClick">
+			<div v-if="iconName != ''" v-key-click class=" is-flex-shrink-0 is-flex" :aria-label="`${$t('Eject')} ${item.name}`"
+				@click.stop="rightIconClick">
 				<b-icon :icon="iconName" :pack="item.pack" class="casa-color-gray" custom-size="casa-16px"></b-icon>
 			</div>
 		</div>

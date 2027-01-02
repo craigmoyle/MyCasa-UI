@@ -24,7 +24,7 @@
 												{{ $t("Files") }}
 											</h3>
 										</div>
-										<div v-show="hasMergerFunction" class="is-flex-shrink-0 mr-5 is-clickable"
+										<div v-show="hasMergerFunction" v-key-click class="is-flex-shrink-0 mr-5 is-clickable" :aria-label="$t('Storage settings')"
 											@click="showStorageSettingsModal">
 											<b-icon custom-size="mdi-18px" icon="cog-outline"></b-icon>
 										</div>

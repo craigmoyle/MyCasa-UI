@@ -52,7 +52,7 @@
 									</div>
 									<div v-key-click class="text is-flex-grow-1">
 										{{ item.name }}
-										<span v-if="isMobile" class="is-size-7 is-block has-text-grey-light">{{ dateFmt(item.date) }}</span>
+										<span v-if="isMobile" class="is-size-7 is-block has-text-grey-dark">{{ dateFmt(item.date) }}</span>
 									</div>
 									<div class="action-wrapper is-flex-shrink-0">
 										<action-button :class="{ show: isMobile }" :name="item.name" @click.stop="openContextMenu($event, item)" />
