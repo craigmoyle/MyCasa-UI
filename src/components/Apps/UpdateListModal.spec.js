@@ -44,7 +44,7 @@ async function mount(updateComposeApp = vi.fn().mockResolvedValue({ status: 200,
 }
 
 describe('update list', () => {
-	test('one row per app with an update: title, current and latest, its own button', async () => {
+	test('one row per app with an update: title, current and latest, a button only where updating changes something', async () => {
 		const { rows, button } = await mount()
 		expect(rows()).toHaveLength(2)
 		expect(rows()[0].textContent).toContain('Sonarr')
@@ -52,7 +52,9 @@ describe('update list', () => {
 		expect(rows()[1].textContent).toContain('pinned')
 		expect(rows()[1].textContent).toContain('newer version tag 1.3.0 exists (running 1.2.3)')
 		expect(rows()[1].textContent).toContain('Pinned version tags are not changed by the update button.')
-		expect([button(0).textContent, button(1).textContent]).toEqual(['Update', 'Update'])
+		expect(rows()[1].textContent).toContain("To update, change the tag in the app's settings.")
+		expect(button(0).textContent).toBe('Update')
+		expect(button(1)).toBeNull()
 	})
 
 	test('Update runs check-then-update for that app only, and waits for its end or error', async () => {
@@ -63,7 +65,6 @@ describe('update list', () => {
 		expect(toast).toHaveBeenCalledWith({ message: 'started', type: 'is-success' })
 		expect(messageBus).toHaveBeenCalledWith('apps_checkupdate', 'sonarr')
 		expect([button(0).textContent, button(0).disabled]).toEqual(['Update started', true])
-		expect(button(1).disabled).toBe(false)
 		vm.$options.sockets['app:update-error'].call(vm, { Properties: { 'app:name': 'sonarr' } })
 		await flush()
 		expect([button(0).textContent, button(0).disabled]).toEqual(['Update', false])
@@ -75,13 +76,6 @@ describe('update list', () => {
 		await flush()
 		expect(toast).toHaveBeenCalledWith({ message: 'Unable to update at the moment!', type: 'is-danger' })
 		expect(button(0).disabled).toBe(false)
-	})
-
-	test('a pinned tag gets no update events, so its button is not left waiting', async () => {
-		const { button, flush } = await mount()
-		button(1).click()
-		await flush()
-		expect(button(1).disabled).toBe(false)
 	})
 
 	test('says so when nothing is left', async () => {

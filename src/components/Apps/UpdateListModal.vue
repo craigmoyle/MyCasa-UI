@@ -26,11 +26,14 @@ export default {
 		pinned(row) {
 			return row.lines.some((l) => l.kind === 'tag')
 		},
+		// every newer version is a different pinned tag: the update button would change nothing
+		onlyPinned(row) {
+			return row.lines.every((l) => l.kind === 'tag')
+		},
 		async update(row) {
 			this.pending[row.id] = 'asking'
 			const accepted = await this.checkThenUpdate(row.id)
-			// only pinned tags: nothing changes, so no update event would end the wait
-			if (accepted && !row.lines.every((l) => l.kind === 'tag')) this.pending[row.id] = 'started'
+			if (accepted) this.pending[row.id] = 'started'
 			else delete this.pending[row.id]
 		},
 	},
@@ -60,9 +63,10 @@ export default {
 					<div class="is-flex-grow-1 mr-3 versions">
 						<p class="has-text-weight-medium">{{ row.title }}</p>
 						<p v-for="line in row.lines" :key="line.service" class="is-size-7">{{ updateLineText(line) }}</p>
-						<p v-if="pinned(row)" class="is-size-7">{{ $t('Pinned version tags are not changed by the update button.') }}</p>
+						<p v-if="pinned(row)" class="is-size-7">{{ $t('Pinned version tags are not changed by the update button.') }}<span v-if="onlyPinned(row)"> {{ $t("To update, change the tag in the app's settings.") }}</span></p>
 					</div>
 					<b-button
+						v-if="!onlyPinned(row)"
 						class="is-flex-shrink-0" rounded size="is-small" type="is-primary"
 						:aria-label="`${$t('Update')} ${row.title}`"
 						:label="pending[row.id] === 'started' ? $t('Update started') : $t('Update')"

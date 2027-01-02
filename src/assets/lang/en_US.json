@@ -323,6 +323,7 @@
   "Sign in with a Samba account. To create one, run on the server: sudo smbpasswd -a <your user name>": "Sign in with a Samba account. To create one, run on the server: sudo smbpasswd -a <your user name>",
   "Updates": "Updates",
   "Update started": "Update started",
+  "To update, change the tag in the app's settings.": "To update, change the tag in the app's settings.",
   "All apps are up to date.": "All apps are up to date.",
   "Restart the server?": "Restart the server?",
   "Shut down the server?": "Shut down the server?",
