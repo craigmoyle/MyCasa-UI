@@ -227,9 +227,16 @@ export default {
 	font-size: 0.75rem;
 
 	.card {
+		width: min(25rem, 100%);
+		margin-right: 0.5rem; // the parent pads the left side only
+
 		.card-content {
-			padding: 2.5rem;
-			width: 25rem;
+			padding: min(2.5rem, 6vw);
+		}
+
+		// smaller text makes iOS zoom the page when a field gets focus
+		:deep(input) {
+			font-size: 16px;
 		}
 
 		&.card-shadow {

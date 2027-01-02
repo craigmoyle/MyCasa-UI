@@ -1,7 +1,7 @@
 <template>
 	<div>
 
-		<div :style="{ top: y + 'px', left: x + 'px' }" class="action-btn context-menu">
+		<div :style="{ top: y + 'px', left: x + 'px' }" class="action-btn context-menu" @keydown="menuKeydown">
 			<b-dropdown id="dr1" ref="dropDown" :animation="ani" :close-on-click="false" :mobile-modal="false"
 				:position="'is-' + verticalPos + '-' + horizontalPos" aria-role="list" class="file-dropdown"
 				@active-change="dorpActiveChange($event, 'dr1')">
@@ -92,7 +92,7 @@
 							@click="isConfirmed = true">
 							{{ $t('Delete') }}
 						</b-dropdown-item>
-						<b-dropdown-item v-show="isConfirmed" aria-role="menuitem" class="has-text-danger" @click="deleteItem(items)">
+						<b-dropdown-item v-show="isConfirmed" ref="confirmDelete" aria-role="menuitem" class="has-text-danger" @click="deleteItem(items)">
 							{{ $t('Are you sure?') }}
 						</b-dropdown-item>
 					</template>
@@ -108,6 +108,7 @@
 <script>
 import { mixin, wallpaperType } from '@/mixins/mixin';
 import has from 'lodash/has'
+import { focusFirstItem, menuKeydown } from '@/directives/keyClick'
 
 export default {
 	mixins: [mixin],
@@ -155,6 +156,10 @@ export default {
 			},
 			deep: true
 		},
+		isConfirmed(val) {
+			// the pressed "Delete" item is hidden now: keep the keyboard in the menu
+			if (val && this.opener) this.$nextTick(() => this.$refs.confirmDelete.$el.focus())
+		},
 		showDetial(val) {
 			if (!val) {
 				this.assignBtn();
@@ -165,9 +170,15 @@ export default {
 		this.assignBtn();
 	},
 	methods: {
+		menuKeydown,
 		open(event, item) {
 			this.item = item
-			let bounced = event.target.getAttribute('class').includes('dropdown-menu')
+			// a key press has no pointer position: open under the button, and give focus back to it afterwards
+			this.opener = event.detail === 0 && !event.clientX ? event.target : null
+			const box = this.opener?.getBoundingClientRect()
+			const x = box ? box.left : event.clientX
+			const y = box ? box.bottom : event.clientY
+			let bounced = (event.target.getAttribute('class') || '').includes('dropdown-menu')
 			if (!bounced) {
 				this.showDetail = (item != undefined)
 				if (this.showDetail) {
@@ -186,14 +197,15 @@ export default {
 
 				this.$refs.dropDown.isActive = false
 				this.$nextTick(() => {
-					this.x = event.clientX
-					this.y = event.clientY
+					this.x = x
+					this.y = y
 
-					const rightOffset = window.innerWidth - event.clientX - 128
+					const rightOffset = window.innerWidth - x - 128
 					this.horizontalPos = rightOffset > 0 ? "right" : "left"
-					const bottomOffset = window.innerHeight - event.clientY - 270
+					const bottomOffset = window.innerHeight - y - 270
 					this.verticalPos = bottomOffset > 0 ? "bottom" : "top"
 					this.$refs.dropDown.isActive = true;
+					if (this.opener) this.$nextTick(() => focusFirstItem(this.$refs.dropDown.$refs.dropdownMenu))
 				})
 			}
 		},
@@ -206,6 +218,8 @@ export default {
 		dorpActiveChange($event, el) {
 			if ($event) {
 				this.isConfirmed = false
+			} else if (this.opener && this.$refs.dropDown.$refs.dropdownMenu.contains(document.activeElement)) {
+				this.opener.focus()
 			}
 		},
 		rename() {

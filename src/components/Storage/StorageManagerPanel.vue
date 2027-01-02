@@ -7,7 +7,7 @@
 				<div class="is-flex-grow-1">
 					<h3 class="title is-header">{{ title }}</h3>
 				</div>
-				<b-icon class="close-button" icon="close-outline" pack="casa" @click="$emit('close');" />
+				<b-icon class="close-button" icon="close-outline" pack="casa" v-key-click :aria-label="$t('Close')" @click="$emit('close');" />
 			</header>
 
 			<!-- Modal-Card Body Start -->
@@ -255,13 +255,20 @@ export default {
 		this.$EventBus.$on(events.REFRESH_DISKLIST, () => {
 			this.getDiskList()
 		});
+		document.addEventListener('keyup', this.onEscape)
 	},
 
 	beforeUnmount() {
 		this.$EventBus.$off(events.REFRESH_DISKLIST)
+		document.removeEventListener('keyup', this.onEscape)
 	},
 
 	methods: {
+		// Not while creating (the close button is hidden then), nor for a key pressed in a window on top of this one.
+		onEscape(event) {
+			if (event.key !== 'Escape' || this.isCreating) return
+			if (event.target === document.body || event.target.closest('.modal')?.contains(this.$el)) this.$emit('close')
+		},
 		/**
 		 * @description: Get disk list
 		 * @param {}

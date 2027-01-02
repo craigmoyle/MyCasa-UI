@@ -28,6 +28,7 @@
 							<div class="node-card-container">
 								<div :class="{ active: item.isSelected }" class="outer-wrapper">
 									<div
+										v-key-click
 										:class="{ isCutting: getCardState(item) }"
 										class="node-card is-unselectable"
 										@click.stop="onCardClick($event, item, index)"
@@ -55,7 +56,7 @@
 									</b-field>
 									<!-- CheckBox End -->
 
-									<action-button :class="{ show: isMobile }" @click.stop="openContextMenu($event, item)" />
+									<action-button :class="{ show: isMobile }" :name="item.name" @click.stop="openContextMenu($event, item)" />
 								</div>
 							</div>
 						</div>

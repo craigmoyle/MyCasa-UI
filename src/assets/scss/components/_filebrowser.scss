@@ -700,7 +700,6 @@
                                     background-color: white;
                                     transition: all 0.25s;
                                     opacity: 0;
-                                    visibility: hidden;
                                     cursor: pointer;
                                     z-index: auto;
 
@@ -723,6 +722,16 @@
 
                                     .node-card {
                                         background: #f8f8f8;
+                                    }
+                                }
+
+                                &:focus-within .action-btn {
+                                    opacity: 1;
+                                }
+
+                                @media (hover: none) {
+                                    .action-btn {
+                                        opacity: 1;
                                     }
                                 }
 
@@ -1216,7 +1225,6 @@
                 .action-btn {
                     transition: all 0.25s;
                     opacity: 0;
-                    visibility: hidden;
                     cursor: pointer;
                     width: 24px;
                     height: 24px;
@@ -1254,7 +1262,16 @@
 
                 .action-btn {
                     opacity: 0.7;
-                    visibility: visible;
+                }
+            }
+
+            &:focus-within .action-btn {
+                opacity: 1;
+            }
+
+            @media (hover: none) {
+                .action-btn {
+                    opacity: 0.7;
                 }
             }
         }

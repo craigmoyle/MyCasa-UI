@@ -256,7 +256,6 @@
   "Connecting": "Connecting",
   "Open in Files": "Open in Files",
   "Found a new drive": "Found a new drive",
-  "Data cannot be recovered after deletion! <br/>Continue on to uninstall this application?<br/>{divS}Delete userdata ( config folder ){divE}": "Data cannot be recovered after deletion! <br/>Continue on to uninstall this app?<br/>{divS}Delete userdata ( config folder ){divE}",
   "Beta": "Beta",
   "All the checked Storage will be merged into CasaOS HD.": "All the checked Storage will be merged into CasaOS HD.",
   "* This feature is now testing and verifying, enabling it may clear personal data and destroy the installed APPs, so it is recommended to use it only during the startup.": "* This feature is now testing and verifying, enabling it may clear personal data and destroy the installed apps, so it is recommended to use it only during the startup.",
@@ -311,5 +310,15 @@
   "Update finished. Please sign in again.": "Update finished. Please sign in again.",
   "The update is taking longer than expected. The system may still be restarting: reload this page in a minute.": "The update is taking longer than expected. The system may still be restarting: reload this page in a minute.",
   "The update did not complete. Details are in /var/log/casaos-update.log on the server.": "The update did not complete. Details are in /var/log/casaos-update.log on the server.",
-  "Reload": "Reload"
+  "Reload": "Reload",
+  "Uninstall {title}?": "Uninstall {title}?",
+  "Delete {title}?": "Delete {title}?",
+  "Settings are kept unless 'Delete userdata' is ticked. Deleted data cannot be recovered.<br/>{divS}Delete userdata ( config folder ){divE}": "Settings are kept unless 'Delete userdata' is ticked. Deleted data cannot be recovered.<br/>{divS}Delete userdata ( config folder ){divE}",
+  "This removes the link from the dashboard.": "This removes the link from the dashboard.",
+  "Close": "Close",
+  "Stop": "Stop",
+  "Hide Sidebar": "Hide sidebar",
+  "Show SideBar": "Show sidebar",
+  "More actions for {title}": "More actions for {title}",
+  "Sign in with a Samba account. To create one, run on the server: sudo smbpasswd -a <your user name>": "Sign in with a Samba account. To create one, run on the server: sudo smbpasswd -a <your user name>"
 }

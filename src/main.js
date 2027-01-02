@@ -15,6 +15,7 @@ import { asset } from '@/utils/asset.js'
 import sanitizedHtml from '@/directives/sanitizedHtml.js'
 import animate from '@/directives/animate.js'
 import pageFullscreen from '@/directives/pageFullscreen.js'
+import keyClick from '@/directives/keyClick.js'
 
 // Import Styles
 import '@/assets/scss/app.scss'
@@ -38,6 +39,7 @@ messageBusSocket.connect()
 app.directive('animate-css', animate)
 app.directive('page-fullscreen', pageFullscreen)
 app.directive('dompurify-html', sanitizedHtml)
+app.directive('key-click', keyClick)
 
 Object.assign(app.config.globalProperties, {
 	$api: api,
