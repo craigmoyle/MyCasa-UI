@@ -232,7 +232,11 @@ export default {
 			}
 		}
 
+		// a long model name may take a second line, never push the apps off the screen
 		.body-title {
+			display: -webkit-box;
+			-webkit-box-orient: vertical;
+			-webkit-line-clamp: 2;
 			white-space: normal;
 			overflow-wrap: anywhere;
 		}
